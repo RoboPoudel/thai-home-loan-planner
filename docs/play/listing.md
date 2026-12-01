@@ -43,12 +43,19 @@ SMART MONEY
 • Home value and equity tracker
 
 PLAN SMARTER
+• Government schemes check: 0.01% fee cut, 100% LTV, GH Bank special loans – matched to your plan
+• Track your bank applications and pick the best final offer
+• MRTA vs life insurance: is the bank's insurance worth it?
+• Selling to upgrade: seller taxes, cash left and your new loan
 • Loan health score (0–100) with your top 3 actions
 • Debt-free by your chosen age: the extra payment it takes
 • Debt payoff planner for cards and car loans – raise what you can borrow
 • Buy-to-rent calculator: yield, cash flow and total return
 
 OWN YOUR HOME
+• Family sync: co-borrowers see the same plan; who-paid-what split and settle-up
+• App lock with PIN or fingerprint
+• Yearly loan statement PDF for your records and tax
 • Handover inspection checklist with photos and a defect report for the developer
 • Moving-in checklist: electricity, water, house registration (and TM30 for foreigners)
 • Renovation budget and calendar export of every important date
@@ -94,12 +101,19 @@ Developed by Henry Poudel · hennrywebworm@gmail.com · WhatsApp +66 87 407 5116
 • ติดตามมูลค่าบ้านและส่วนที่เป็นของคุณ
 
 วางแผนให้ฉลาดขึ้น
+• ตรวจมาตรการรัฐ: ลดค่าโอน 0.01% LTV 100% สินเชื่อพิเศษ ธอส.
+• ติดตามใบสมัครกู้ทุกธนาคารและเลือกข้อเสนอที่ดีที่สุด
+• MRTA หรือประกันชีวิต แบบไหนคุ้ม
+• ขายบ้านเดิมซื้อหลังใหม่: ภาษีผู้ขายและสินเชื่อใหม่
 • คะแนนสุขภาพสินเชื่อ (0–100) พร้อม 3 สิ่งที่ควรทำ
 • ปลดหนี้ภายในอายุที่ต้องการ: ต้องโปะเพิ่มเท่าไร
 • วางแผนปิดหนี้บัตรและรถ เพื่อกู้บ้านได้มากขึ้น
 • คำนวณซื้อไว้ปล่อยเช่า
 
 ผ่อนบ้าน
+• ซิงก์ครอบครัวและแบ่งจ่ายผู้กู้ร่วม
+• ล็อกแอปด้วย PIN หรือลายนิ้วมือ
+• สรุปสินเชื่อรายปีเป็น PDF
 • ตรวจรับบ้านพร้อมรูปและรายงานจุดชำรุด
 • รายการย้ายเข้า: ไฟ น้ำ ทะเบียนบ้าน
 • งบตกแต่งบ้าน และส่งวันสำคัญเข้าปฏิทิน

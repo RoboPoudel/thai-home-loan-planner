@@ -23,6 +23,9 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -125,6 +128,28 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @JavascriptInterface
+        public boolean bioAvailable() {
+            return BiometricManager.from(MainActivity.this).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK) == BiometricManager.BIOMETRIC_SUCCESS;
+        }
+
+        @JavascriptInterface
+        public void bioAuth(String title) {
+            runOnUiThread(() -> {
+                try {
+                    BiometricPrompt prompt = new BiometricPrompt(MainActivity.this, ContextCompat.getMainExecutor(MainActivity.this), new BiometricPrompt.AuthenticationCallback() {
+                        @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult r) { bioResult(true); }
+                        @Override public void onAuthenticationError(int code, CharSequence msg) { bioResult(false); }
+                    });
+                    prompt.authenticate(new BiometricPrompt.PromptInfo.Builder()
+                            .setTitle(title == null || title.isEmpty() ? "Home Loan Planner" : title)
+                            .setNegativeButtonText("PIN")
+                            .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK)
+                            .build());
+                } catch (Exception e) { bioResult(false); }
+            });
+        }
+
+        @JavascriptInterface
         public void updateWidget(String json) { LoanWidget.save(MainActivity.this, json); }
 
         @JavascriptInterface
@@ -177,5 +202,9 @@ public class MainActivity extends AppCompatActivity {
         catch (Exception e) {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.whatsapp"))); } catch (Exception ignored) { }
         }
+    }
+
+    private void bioResult(boolean ok) {
+        runOnUiThread(() -> web.evaluateJavascript("window.__bioDone&&window.__bioDone(" + ok + ")", null));
     }
 }

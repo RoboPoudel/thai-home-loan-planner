@@ -1,0 +1,9 @@
+{
+  "updated": "2026-12-01",
+  "fee": {"to": "2027-06-30", "cap": 7000000, "src": "https://www.nationthailand.com/news/general/40068133"},
+  "ltv": {"to": "2027-06-30", "src": "https://www.nationthailand.com/business/property/40065415"},
+  "ghb": {"from": "2026-10-15", "to": "2030-12-30", "r": [2.6, 2.6, 3.4, 4.0, 4.0], "mrrm": 2, "term": 40, "src": "https://www.infoquest.co.th/?p=665332"},
+  "h4t": {"src": "https://www.thaigov.go.th/infographic/contents/details/8546"},
+  "nha": {"src": "https://thethaiger.com/th/news/1566373/"},
+  "extra": []
+}

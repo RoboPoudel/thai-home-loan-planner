@@ -1,7 +1,7 @@
 // Checks the planner's calculation engine against figures from the Excel planner and an independent Python model.
 const fs = require('fs'), path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
-eval(html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1] + ';Object.assign(globalThis,{schedule,bankSteps,pit,investVsPrepay,refiCompare,rentVsBuy,trackerReplay,normalizePlan,savingsPlan,dsrBooster,landTax,runningCosts,extraForTarget,debtPlan,rentalCalc});');
+eval(html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1] + ';Object.assign(globalThis,{schedule,bankSteps,pit,investVsPrepay,refiCompare,rentVsBuy,trackerReplay,normalizePlan,savingsPlan,dsrBooster,landTax,runningCosts,extraForTarget,debtPlan,rentalCalc,sellerWHT,sellCosts});');
 let fail = 0;
 const eq = (name, got, want, tol = 0.5) => { const ok = Math.abs(got - want) <= tol; if (!ok) fail++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: ${got} (expected ${want})`); };
 const r = Math.round;
@@ -36,4 +36,10 @@ const two = debtPlan([{ n: 'a', bal: 5000, rate: 20, min: 500 }, { n: 'b', bal: 
 const sn = debtPlan([{ n: 'a', bal: 9000, rate: 20, min: 500 }, { n: 'b', bal: 2000, rate: 5, min: 500 }], 2000, 'snowball'); eq('snowball clears small balance first', sn.order[0].n === 'b' ? 1 : 0, 1);
 const gt = extraForTarget(varp, 120, 1); eq('goal meets target', gt.s.count <= 120 ? 1 : 0, 1); eq('goal is minimal (100 baht steps)', schedule(Object.assign({}, varp, { x2From: 1, x2: gt.extra - 100 })).count > 120 ? 1 : 0, 1);
 const rc0 = rentalCalc({ price: 1e6, down: 1e6, rent: 10000, years: 1 }); eq('gross yield', rc0.gross, .12, 1e-9); eq('rental cash flow', r(rc0.cf1), 10000); eq('break-even rent', r(rc0.breakeven), 0);
+eq('seller withholding tax, 9M appraisal, 3 years', r(sellerWHT(9e6, 3)), 190500);
+const sc1 = sellCosts({ price: 10e6, appraisal: 9e6, years: 3, reg: false, share: .5 }); eq('specific business tax 3.3%', r(sc1.sbt), 330000); eq('no stamp duty with SBT', sc1.stamp, 0);
+const sc2 = sellCosts({ price: 10e6, appraisal: 9e6, years: 6, reg: false, share: .5 }); eq('stamp duty 0.5% after 5 years', r(sc2.stamp), 50000); eq('no SBT after 5 years', sc2.sbt, 0);
+const sc3 = sellCosts({ price: 4e6, appraisal: 3.5e6, years: 2, reg: true, share: .5 }); eq('house registration 1 year waives SBT', sc3.sbt, 0);
+eq('WHT capped at 20% of price', r(sellCosts({ price: 1e5, appraisal: 9e6, years: 1 }).wht), 20000);
+eq('MRTA rate discount lowers interest', schedule(Object.assign({}, varp, { disc: .0025, discY: 3 })).tint < schedule(varp).tint ? 1 : 0, 1);
 if (fail) { console.error(fail + ' check(s) failed'); process.exit(1); } else console.log('all checks passed');

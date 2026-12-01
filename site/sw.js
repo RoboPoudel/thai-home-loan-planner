@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   const sameOrigin = url.origin === location.origin;
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameOrigin && !isFont) return;
-  if (url.pathname.endsWith('/rates.json')) return; // always fresh from the network
+  if (url.pathname.endsWith('/rates.json') || url.pathname.endsWith('/schemes.json')) return; // always fresh from the network
   // network first for the page itself (so updates arrive), cache first for everything else
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; })
