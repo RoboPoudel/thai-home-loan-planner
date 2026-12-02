@@ -1,9 +1,1 @@
-{
-  "updated": "2026-12-01",
-  "fee": {"to": "2027-06-30", "cap": 7000000, "src": "https://www.nationthailand.com/news/general/40068133"},
-  "ltv": {"to": "2027-06-30", "src": "https://www.nationthailand.com/business/property/40065415"},
-  "ghb": {"from": "2026-10-15", "to": "2030-12-30", "r": [2.6, 2.6, 3.4, 4.0, 4.0], "mrrm": 2, "term": 40, "src": "https://www.infoquest.co.th/?p=665332"},
-  "h4t": {"src": "https://www.thaigov.go.th/infographic/contents/details/8546"},
-  "nha": {"src": "https://thethaiger.com/th/news/1566373/"},
-  "extra": []
-}
+{"updated": "2026-12-02", "fee": {"to": "2027-06-30", "cap": 7000000, "src": "https://www.nationthailand.com/news/general/40068133"}, "ltv": {"to": "2027-06-30", "src": "https://www.nationthailand.com/business/property/40065415"}, "ghb": {"from": "2026-10-15", "to": "2030-12-30", "r": [2.6, 2.6, 3.4, 4.0, 4.0], "mrrm": 2, "term": 40, "src": "https://www.infoquest.co.th/?p=665332"}, "h4t": {"src": "https://www.thaigov.go.th/infographic/contents/details/8546"}, "nha": {"src": "https://thethaiger.com/th/news/1566373/"}, "extra": [], "policy": {"rate": 1.0, "date": "2026-10-28", "next": "2026-12-23", "hist": [["2022-08-10", 0.75], ["2022-09-28", 1.0], ["2022-11-30", 1.25], ["2023-01-25", 1.5], ["2023-03-29", 1.75], ["2023-05-31", 2.0], ["2023-08-02", 2.25], ["2023-09-27", 2.5], ["2024-10-16", 2.25], ["2025-02-26", 2.0], ["2025-04-30", 1.75], ["2025-08-13", 1.5], ["2025-12-17", 1.25], ["2026-02-25", 1.0]], "src": "https://www.bot.or.th/en/news-and-media/news/mpc/news-20261028-5FWvBPSf.html"}}
