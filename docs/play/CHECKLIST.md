@@ -35,3 +35,7 @@ Texts and graphics are in `docs/play/listing.md`. Add translations (Thai first) 
 
 ## 6. Every new version
 Push to `main` → the workflow builds a new `-play.aab` with a higher version code → upload it to the testing or production track.
+
+## v1.0.15+ (super-app update)
+- New Android permissions: `ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION` (asked only when the user taps “Use where I am now”). In Play Console → Data safety, declare **Location → Approximate/Precise location: collected = No (processed on device only, not shared)**, and make sure the privacy policy link is current.
+- Voice uses Android's built-in speech recogniser and text-to-speech (no RECORD_AUDIO permission in this app).

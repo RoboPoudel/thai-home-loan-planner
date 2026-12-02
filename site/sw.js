@@ -1,5 +1,5 @@
 // Offline support: cache the app shell, serve it when offline, refresh it in the background.
-const CACHE = 'thlp-v2';
+const CACHE = 'thlp-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {

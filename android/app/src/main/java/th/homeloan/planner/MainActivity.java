@@ -7,6 +7,12 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.speech.RecognizerIntent;
+import android.speech.tts.TextToSpeech;
+import android.webkit.GeolocationPermissions;
+import org.json.JSONObject;
+import java.util.ArrayList;
+import java.util.Locale;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -41,6 +47,24 @@ public class MainActivity extends AppCompatActivity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
+    private TextToSpeech tts;
+    private boolean ttsReady;
+    private String geoOrigin;
+    private GeolocationPermissions.Callback geoCallback;
+    private final ActivityResultLauncher<Intent> voiceLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), r -> {
+                String text = null;
+                if (r.getData() != null) {
+                    ArrayList<String> m = r.getData().getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                    if (m != null && !m.isEmpty()) text = m.get(0);
+                }
+                web.evaluateJavascript("window.__voiceDone&&window.__voiceDone(" + JSONObject.quote(text == null ? "" : text) + ")", null);
+            });
+    private final ActivityResultLauncher<String[]> locPerm =
+            registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), res -> {
+                boolean ok = Boolean.TRUE.equals(res.get(android.Manifest.permission.ACCESS_FINE_LOCATION)) || Boolean.TRUE.equals(res.get(android.Manifest.permission.ACCESS_COARSE_LOCATION));
+                if (geoCallback != null) { geoCallback.invoke(geoOrigin, ok, false); geoCallback = null; }
+            });
     private final ActivityResultLauncher<String> pickFile =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (fileCallback != null) {
@@ -65,6 +89,8 @@ public class MainActivity extends AppCompatActivity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
+        s.setGeolocationEnabled(true);
+        tts = new TextToSpeech(this, st -> ttsReady = st == TextToSpeech.SUCCESS);
 
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .setDomain(HOST)
@@ -96,6 +122,17 @@ public class MainActivity extends AppCompatActivity {
                 pickFile.launch("*/*");
                 return true;
             }
+
+            // "Use my location" in Location score: only asked when the user taps it, only for the app's own page
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
+                if (origin == null || !origin.contains(HOST)) { callback.invoke(origin, false, false); return; }
+                boolean has = checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED
+                        || checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+                if (has) { callback.invoke(origin, true, false); return; }
+                geoOrigin = origin; geoCallback = callback;
+                locPerm.launch(new String[]{android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION});
+            }
         });
 
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
@@ -109,6 +146,12 @@ public class MainActivity extends AppCompatActivity {
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl("https://" + HOST + "/assets/index.html#home");
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tts != null) tts.shutdown();
+        super.onDestroy();
     }
 
     @Override
@@ -149,6 +192,38 @@ public class MainActivity extends AppCompatActivity {
             });
         }
 
+        /** Voice assistant: Android's own speech recogniser (Google app), result goes to window.__voiceDone(text). */
+        @JavascriptInterface
+        public boolean voiceAvailable() {
+            return new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).resolveActivity(getPackageManager()) != null;
+        }
+
+        @JavascriptInterface
+        public void startVoice(String lang, String prompt) {
+            runOnUiThread(() -> {
+                Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                if (lang != null && !lang.isEmpty()) i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+                if (prompt != null && !prompt.isEmpty()) i.putExtra(RecognizerIntent.EXTRA_PROMPT, prompt);
+                try { voiceLauncher.launch(i); }
+                catch (Exception e) { web.evaluateJavascript("window.__voiceDone&&window.__voiceDone(null)", null); }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean speak(String text, String lang) {
+            if (!ttsReady || text == null) return false;
+            if (lang != null && !lang.isEmpty()) {
+                int r = tts.setLanguage(Locale.forLanguageTag(lang));
+                if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) return false;
+            }
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "hlp");
+            return true;
+        }
+
+        @JavascriptInterface
+        public void stopSpeaking() { if (tts != null) tts.stop(); }
+
         @JavascriptInterface
         public void updateWidget(String json) { LoanWidget.save(MainActivity.this, json); }
 
@@ -179,7 +254,8 @@ public class MainActivity extends AppCompatActivity {
                 if (Build.VERSION.SDK_INT >= 29) {
                     ContentValues v = new ContentValues();
                     v.put(MediaStore.Downloads.DISPLAY_NAME, safe);
-                    v.put(MediaStore.Downloads.MIME_TYPE, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+                    String low = safe.toLowerCase(Locale.ROOT);
+                    v.put(MediaStore.Downloads.MIME_TYPE, low.endsWith(".ics") ? "text/calendar" : low.endsWith(".json") ? "application/json" : low.endsWith(".pdf") ? "application/pdf" : low.endsWith(".csv") ? "text/csv" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
                     Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
                     try (OutputStream os = getContentResolver().openOutputStream(uri)) { os.write(data); }
                 } else {
