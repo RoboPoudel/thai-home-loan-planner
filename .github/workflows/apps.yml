@@ -3,7 +3,7 @@ name: Android & Windows apps
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'site/**', '!site/rates.json', 'tools/make_site.py', 'android/**', 'windows/**', '.github/workflows/apps.yml']
+    paths: ['app/**', 'site/**', '!site/rates.json', '!site/schemes.json', 'tools/make_site.py', 'android/**', 'windows/**', '.github/workflows/apps.yml']
   workflow_dispatch:
 
 permissions:
