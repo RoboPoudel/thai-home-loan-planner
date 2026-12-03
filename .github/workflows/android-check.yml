@@ -1,0 +1,22 @@
+name: Android build check (branches)
+
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['android/**', '.github/workflows/android-check.yml']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build site/index.html
+        run: python3 tools/make_site.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: cd android && gradle assembleDebug --no-daemon

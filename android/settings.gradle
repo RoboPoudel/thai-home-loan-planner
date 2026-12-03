@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "ThaiHomeLoanPlanner"
-include ':app'
+include ':app', ':wear'

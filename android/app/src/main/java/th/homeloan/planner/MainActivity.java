@@ -227,6 +227,17 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface
         public void updateWidget(String json) { LoanWidget.save(MainActivity.this, json); }
 
+        /** Sends the summary to a paired Wear OS watch (Data Layer). Does nothing without Google Play services. */
+        @JavascriptInterface
+        public void updateWatch(String json) {
+            try {
+                com.google.android.gms.wearable.PutDataMapRequest r = com.google.android.gms.wearable.PutDataMapRequest.create("/homeloan");
+                r.getDataMap().putString("json", json);
+                r.getDataMap().putLong("t", System.currentTimeMillis());
+                com.google.android.gms.wearable.Wearable.getDataClient(MainActivity.this).putDataItem(r.asPutDataRequest().setUrgent());
+            } catch (Throwable ignored) { }
+        }
+
         @JavascriptInterface
         public boolean pinWidget() { return LoanWidget.pin(MainActivity.this); }
 

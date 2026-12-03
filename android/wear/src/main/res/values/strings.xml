@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Home Loan Planner</string>
+    <string name="comp_label">Next loan payment</string>
+    <string name="dev_by">Developed by Henry Poudel</string>
+    <string name="wait">Open Home Loan Planner on your phone once to send your numbers to the watch.</string>
+    <string name="about">About</string>
+    <string name="version">Version %1$s</string>
+    <string name="email">Email</string>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="on_phone">Opened on your phone</string>
+</resources>

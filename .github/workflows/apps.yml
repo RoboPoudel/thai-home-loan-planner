@@ -38,10 +38,12 @@ jobs:
             export ANDROID_KEYSTORE="$RUNNER_TEMP/release.jks"
             (cd android && gradle assembleRelease --no-daemon)
             cp android/app/build/outputs/apk/release/app-release.apk HomeLoanPlanner-${VERSION_NAME}.apk
+            cp android/wear/build/outputs/apk/release/wear-release.apk HomeLoanPlanner-Watch-${VERSION_NAME}.apk
           else
             echo "::warning::ANDROID_KEYSTORE_B64 secret not set - building a debug-signed APK"
             (cd android && gradle assembleDebug --no-daemon)
             cp android/app/build/outputs/apk/debug/app-debug.apk HomeLoanPlanner-${VERSION_NAME}.apk
+            cp android/wear/build/outputs/apk/debug/wear-debug.apk HomeLoanPlanner-Watch-${VERSION_NAME}.apk
           fi
       - name: Build Google Play bundle (.aab, needs the signing secrets)
         if: ${{ env.HAS_KEY == 'yes' }}
@@ -54,6 +56,7 @@ jobs:
           STORE=play python3 tools/make_site.py
           (cd android && gradle bundleRelease --no-daemon)
           cp android/app/build/outputs/bundle/release/app-release.aab HomeLoanPlanner-${VERSION_NAME}-play.aab
+          cp android/wear/build/outputs/bundle/release/wear-release.aab HomeLoanPlanner-Watch-${VERSION_NAME}-play.aab
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
@@ -107,6 +110,7 @@ jobs:
           make_latest: 'true'
           body: |
             **Android:** download the `.apk`, open it on your phone and allow installing from this source.
+            **Wear OS watch:** `HomeLoanPlanner-Watch-….apk` – install it on the watch (Wear OS 3+) with the phone app on the paired phone; open the phone app once and your next payment, balance and bills appear on the watch, plus a watch-face complication.
             **Google Play:** `-play.aab` is the bundle to upload in Play Console (only built when the signing secrets are set).
             **Windows:** `-setup.exe` installs it with a Start-menu shortcut and updates itself; `-portable.exe` runs without installing and tells you when a new version is out. Windows SmartScreen may warn because the app isn't code-signed – choose *More info → Run anyway*.
             Developed by Henry Poudel · hennrywebworm@gmail.com · WhatsApp +66 87 407 5116 (https://wa.me/66874075116)
