@@ -32,9 +32,12 @@ jobs:
           node tools/enginetest.js
           node tools/check_rates.js site/rates.json
           node tools/check_schemes.js site/schemes.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Screen tests – every tool, 8 languages, phone and desktop
         run: |
-          pip install playwright==1.48.0
+          pip install playwright
           python -m playwright install --with-deps chromium
           python3 tests/smoke.py
       - uses: actions/configure-pages@v5
