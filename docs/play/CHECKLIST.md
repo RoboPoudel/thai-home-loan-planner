@@ -29,9 +29,16 @@
 Texts and graphics are in `docs/play/listing.md`. Add translations (Thai first) under *Store listing → Manage translations*.
 
 ## 5. Testing (new personal developer accounts)
+- Use the real-device test plan (Claude doc *Home Loan Planner – Real-device test plan*) for the same 14 days – the testers give feedback with **Report a problem** in the app.
 - Personal accounts created after Nov 2023 must run a **closed test with at least 12 testers for 14 days in a row** before production access.
 - Create *Testing → Closed testing → track*, upload the `.aab`, add testers by e-mail list (family and friends with Android phones), share the opt-in link, and ask them to keep the app installed for 14 days.
 - Then apply for production access (questions about the test) – review usually takes a few days.
+
+## 5b. Wear OS watch app in the same listing
+- Play Console → **Test and release → Advanced settings → Form factors → + Add form factor → Wear OS**, accept the Wear OS terms.
+- Upload `HomeLoanPlanner-Watch-1.0.N-play.aab` to the **same track** as the phone `.aab` (it shares the package name `th.homeloan.planner`, so Play pairs them).
+- Store listing → Wear OS: at least 1 screenshot, square 384×384 or larger, of the watch app itself (take it on the watch: `adb exec-out screencap -p > watch.png`), no device frame.
+- Wear OS review checks: dark background, text readable on a round screen, works without the phone open after the first sync. The watch app meets these; Google may still ask for changes.
 
 ## 6. Every new version
 Push to `main` → the workflow builds a new `-play.aab` with a higher version code → upload it to the testing or production track.

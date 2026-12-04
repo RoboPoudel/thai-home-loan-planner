@@ -3,7 +3,7 @@ name: Website (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'site/**', 'tools/**', '.github/workflows/pages.yml']
+    paths: ['src/**', 'app/**', 'site/**', 'tools/**', 'tests/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check app/index.html matches the modules in src/
+        run: python3 tools/build_app.py --check
       - name: Build site/index.html from app/index.html
         run: python3 tools/make_site.py
       - name: Check the calculation engine and the bank rates
@@ -30,6 +32,11 @@ jobs:
           node tools/enginetest.js
           node tools/check_rates.js site/rates.json
           node tools/check_schemes.js site/schemes.json
+      - name: Screen tests – every tool, 8 languages, phone and desktop
+        run: |
+          pip install playwright==1.48.0
+          python -m playwright install --with-deps chromium
+          python3 tests/smoke.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

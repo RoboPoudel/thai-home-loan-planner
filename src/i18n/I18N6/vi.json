@@ -1,0 +1,419 @@
+{
+ "t_goal": "Hết nợ ở tuổi",
+ "t_debts": "Nợ khác",
+ "t_rental": "Cho thuê",
+ "t_inspect": "Kiểm tra bàn giao",
+ "t_movein": "Dọn vào",
+ "t_reno": "Sửa sang",
+ "t_cal": "Lịch",
+ "t_health": "Sức khỏe khoản vay",
+ "gl_ok": "Trả thêm {x} mỗi tháng và căn nhà là của bạn ở tuổi {a} – sớm hơn {y}, tiết kiệm {s} tiền lãi.",
+ "gl_al": "Đã đúng hướng: khoản vay kết thúc ở tuổi {a}.",
+ "gl_no": "Mục tiêu quá sớm – trả thêm nhiều cũng không kịp. Hãy chọn tuổi muộn hơn.",
+ "gl_old": "Hiện khoản vay kết thúc ở tuổi {a}. Nhiều ngân hàng muốn trả xong trước 65–70.",
+ "gl_x": "Trả thêm mỗi tháng",
+ "gl_new": "Tổng mỗi tháng mới",
+ "gl_end": "Hết nợ ở tuổi",
+ "gl_save": "Tiền lãi tiết kiệm",
+ "gl_yrs": "{n} năm",
+ "gl_lump": "Hoặc trả một lần ngay",
+ "gl_age": "Tuổi {a}",
+ "db_n0": "Tên",
+ "db_bal": "Dư nợ",
+ "db_rate": "Lãi %",
+ "db_min": "Tối thiểu / tháng",
+ "db_free": "Hết nợ sau",
+ "db_int": "Tiền lãi phải trả",
+ "db_minall": "Khoản tối thiểu hiện tại",
+ "db_boost": "Vay mua nhà thêm khi trả xong",
+ "db_ok": "Hết mọi khoản nợ sau {m} tháng, trả {x} tiền lãi. Sau đó ngân hàng có thể cho vay thêm khoảng {b}.",
+ "db_none": "Thêm thẻ tín dụng, vay mua xe và các khoản nợ khác.",
+ "db_stuck": "Khoản trả quá nhỏ, nợ sẽ không bao giờ hết – hãy tăng khoản trả thêm.",
+ "db_mo": "tháng {m}",
+ "db_dsr": "Nợ/thu nhập hiện tại → sau",
+ "db_sug": [
+  [
+   "Thẻ tín dụng",
+   30000,
+   16,
+   3000
+  ],
+  [
+   "Vay mua xe",
+   250000,
+   4.5,
+   6500
+  ],
+  [
+   "Vay tiêu dùng",
+   50000,
+   22,
+   2500
+  ]
+ ],
+ "rx_gross": "Tỷ suất gộp",
+ "rx_net": "Tỷ suất ròng (trước khoản vay)",
+ "rx_cf": "Dòng tiền mỗi tháng (năm 1)",
+ "rx_coc": "Lợi nhuận trên tiền mặt bỏ ra",
+ "rx_be": "Giá thuê hòa vốn",
+ "rx_tot": "Tổng lãi sau {n} năm",
+ "rx_good": "Đầu tư tốt: tỷ suất ròng {y} và tiền thuê trả đủ khoản vay, còn dư {x} mỗi tháng.",
+ "rx_neg": "Tiền thuê không đủ chi phí: năm đầu phải bù {x} mỗi tháng. Vẫn có thể có lãi nếu giá tăng – tổng lãi sau {n} năm: {t}.",
+ "rx_bad": "Thương vụ yếu: phải bù {x} mỗi tháng và lỗ sau {n} năm ({t}). Hãy tìm giá thấp hơn hoặc tiền thuê cao hơn.",
+ "in_ok": "Đạt",
+ "in_bad": "Lỗi",
+ "in_na": "Không có",
+ "in_note": "Có vấn đề gì?",
+ "in_ai": "✦ Mô tả từ ảnh",
+ "in_aiw": "Đang xem…",
+ "in_photo": "📷",
+ "in_checked": "Đã kiểm tra",
+ "in_defects": "Lỗi",
+ "in_left": "Chưa kiểm tra",
+ "in_none": "Chưa thấy lỗi nào.",
+ "in_title": "Danh sách lỗi",
+ "in_to": "Gửi: chủ đầu tư / ban quản lý",
+ "in_by": "Người lập",
+ "in_copied": "Đã sao chép.",
+ "in_new": "Bắt đầu kiểm tra mới? Kết quả hiện tại sẽ bị xóa.",
+ "in_areas": {
+  "living": "Phòng khách",
+  "bed": "Phòng ngủ {n}",
+  "bath": "Phòng tắm {n}",
+  "kitchen": "Bếp",
+  "balcony": "Ban công",
+  "outside": "Bên ngoài & mái",
+  "system": "Toàn bộ nhà"
+ },
+ "in_items": {
+  "walls": "Tường và trần – không nứt, ố hay sơn loang",
+  "floor": "Sàn – gõ gạch: không kêu bộp, mẻ hay mạch lệch",
+  "door": "Cửa đóng, mở và khóa êm",
+  "window": "Cửa sổ và cửa trượt – không hở, không rò, khóa không kẹt",
+  "sock": "Mọi ổ cắm hoạt động (dùng bút thử điện hoặc sạc điện thoại)",
+  "light": "Đèn và công tắc hoạt động",
+  "ac": "Máy lạnh mát và thoát nước tốt",
+  "tiles": "Gạch ốp tường – thẳng, không nứt, đủ keo chà ron",
+  "slope": "Sàn dốc về lỗ thoát – không đọng nước",
+  "tap": "Vòi và sen – áp lực, nước nóng, không rò",
+  "toilet": "Bồn cầu xả, cấp nước và không rò",
+  "drain": "Lỗ thoát – đổ nước, thoát nhanh",
+  "heater": "Bình nóng lạnh hoạt động và có chống giật",
+  "sink": "Bồn rửa và ống bên dưới – không rò",
+  "cab": "Tủ và mặt bếp – chắc chắn, cánh thẳng",
+  "hood": "Máy hút mùi hoạt động",
+  "rail": "Lan can chắc và sàn thoát nước sau khi thử",
+  "roof": "Mái và trần – không có vết thấm (xem sau mưa)",
+  "gutter": "Máng xối và ống xả không tắc",
+  "fence": "Hàng rào, cổng và lối xe – không nứt, không lún",
+  "ext": "Tường ngoài – không nứt, sơn đều",
+  "panel": "Tủ điện có nhãn; cầu dao chống giật hoạt động",
+  "meter": "Đồng hồ nước không quay khi khóa hết vòi (rò ngầm)",
+  "net": "Ổ internet / TV / điện thoại hoạt động",
+  "keys": "Đã nhận đủ chìa khóa, thẻ và điều khiển"
+ },
+ "mv_items": [
+  [
+   -14,
+   "pack",
+   "Đặt dịch vụ chuyển nhà và bắt đầu đóng gói",
+   ""
+  ],
+  [
+   -7,
+   "elec",
+   "Chuyển đồng hồ điện sang tên bạn (MEA / PEA)",
+   "CMND hoặc hộ chiếu, hợp đồng mua bán hoặc sổ đỏ, bản sao sổ hộ khẩu"
+  ],
+  [
+   -7,
+   "water",
+   "Chuyển đồng hồ nước (MWA / PWA)",
+   "CMND hoặc hộ chiếu, sổ đỏ hoặc hợp đồng mua bán"
+  ],
+  [
+   -7,
+   "net",
+   "Đăng ký internet và TV",
+   ""
+  ],
+  [
+   0,
+   "keys",
+   "Nhận đủ chìa khóa, thẻ, điều khiển và tem gửi xe; chụp ảnh chỉ số đồng hồ",
+   ""
+  ],
+  [
+   0,
+   "lock",
+   "Đổi ổ khóa hoặc mã cửa",
+   ""
+  ],
+  [
+   1,
+   "jur",
+   "Đăng ký với ban quản lý và thiết lập thanh toán phí quản lý",
+   "Bản sao sổ đỏ, CMND"
+  ],
+  [
+   1,
+   "ins",
+   "Bắt đầu bảo hiểm cháy và tài sản trong nhà",
+   ""
+  ],
+  [
+   1,
+   "tm30",
+   "Chủ nhà nộp TM30 (nơi ở của người nước ngoài) trong 24 giờ",
+   "Hộ chiếu, trang TM6 / visa, sổ đỏ",
+   "f"
+  ],
+  [
+   15,
+   "reg",
+   "Nhập tên vào sổ hộ khẩu (ทะเบียนบ้าน) tại văn phòng quận – trong 15 ngày",
+   "CMND, sổ hộ khẩu, giấy tờ chuyển nhượng"
+  ],
+  [
+   15,
+   "yellow",
+   "Xin sổ hộ khẩu vàng (ทร.13) tại văn phòng quận",
+   "Hộ chiếu, giấy phép lao động, sổ đỏ, 2 người làm chứng",
+   "f"
+  ],
+  [
+   30,
+   "addr",
+   "Cập nhật địa chỉ: ngân hàng, công ty, bảo hiểm xã hội, bảo hiểm, xe",
+   "Sổ hộ khẩu"
+  ],
+  [
+   30,
+   "90d",
+   "Cập nhật địa chỉ cho báo cáo 90 ngày và giấy phép lao động",
+   "Hộ chiếu, biên nhận TM30",
+   "f"
+  ],
+  [
+   30,
+   "auto",
+   "Thiết lập tự động thanh toán điện, nước, internet và khoản vay",
+   ""
+  ],
+  [
+   60,
+   "warr",
+   "Báo lỗi cho chủ đầu tư trong thời gian bảo hành",
+   "Biên bản kiểm tra của bạn"
+  ]
+ ],
+ "mv_done": "Đã xong {d}/{t}",
+ "mv_due": "hạn {d}",
+ "mv_docs": "Mang theo",
+ "rn_job": "Hạng mục",
+ "rn_room": "Phòng",
+ "rn_quote": "Báo giá",
+ "rn_paid": "Đã trả",
+ "rn_total": "Tổng ngân sách",
+ "rn_paidt": "Đã trả",
+ "rn_left": "Còn phải trả",
+ "rn_need": "Cần vay",
+ "rn_month": "Trả vay mỗi tháng",
+ "rn_dsr": "Nợ/thu nhập khi thêm",
+ "rn_ok": "Tiền mặt đủ – không cần vay.",
+ "rn_loan": "Vay {x}: khoảng {m} mỗi tháng trong {y} năm. Nợ/thu nhập thành {d}.",
+ "rn_hi": "Vay {x}: khoảng {m} mỗi tháng – nợ/thu nhập lên {d}, vượt giới hạn ngân hàng. Hãy chia nhỏ hạng mục hoặc tiết kiệm trước.",
+ "rn_sug": [
+  [
+   "Tủ quần áo âm tường",
+   "Phòng ngủ",
+   60000
+  ],
+  [
+   "Mặt bếp và tủ bếp",
+   "Bếp",
+   90000
+  ],
+  [
+   "Máy lạnh (2 máy)",
+   "Toàn bộ nhà",
+   50000
+  ],
+  [
+   "Rèm cửa",
+   "Toàn bộ nhà",
+   25000
+  ],
+  [
+   "Bình nóng lạnh và lọc nước",
+   "Phòng tắm",
+   12000
+  ],
+  [
+   "Lưới chống muỗi",
+   "Toàn bộ nhà",
+   15000
+  ],
+  [
+   "Nội thất",
+   "Phòng khách",
+   80000
+  ]
+ ],
+ "cl_how": [
+  "Tải tệp xuống.",
+  "Google Calendar trên máy tính: Cài đặt → Nhập & xuất → Nhập, chọn tệp.",
+  "iPhone / Mac: mở tệp và bấm Thêm tất cả.",
+  "Android: mở bằng Google Calendar hoặc ứng dụng lịch."
+ ],
+ "cl_done": "Đã lưu tệp lịch: {f}",
+ "cl_n": "{n} sự kiện",
+ "cl_pmt": "Kỳ trả vay nhà #{k}",
+ "cl_ratech": "Lãi suất đổi thành {r}",
+ "cl_promo": "Lãi ưu đãi sắp hết – xin giữ chân hoặc tái cấp vốn",
+ "cl_cert": "Lấy giấy xác nhận lãi vay mua nhà để khai thuế",
+ "cl_file": "Hạn chót nộp thuế thu nhập (giấy)",
+ "cl_more": "…và {n} mục khác",
+ "hs_grades": [
+  [
+   85,
+   "Xuất sắc"
+  ],
+  [
+   70,
+   "Khỏe mạnh"
+  ],
+  [
+   55,
+   "Cần chú ý"
+  ],
+  [
+   0,
+   "Có rủi ro"
+  ]
+ ],
+ "hs_go": "Khắc phục",
+ "hs_f": {
+  "dsr": [
+   "Khả năng chi trả",
+   "Khoản trả bằng {p} thu nhập (giới hạn ngân hàng {l})",
+   "Giảm nợ/thu nhập – trả các khoản nợ nhỏ trước"
+  ],
+  "rate": [
+   "Lãi suất",
+   "Kế hoạch của bạn tốn hơn ngân hàng rẻ nhất {x} tiền lãi",
+   "So sánh ngân hàng hoặc xin giảm lãi suất"
+  ],
+  "em": [
+   "Quỹ khẩn cấp",
+   "Đã để dành {n} tháng chi tiêu",
+   "Để dành ít nhất 3–6 tháng chi tiêu"
+  ],
+  "ltv": [
+   "Phần sở hữu",
+   "Bạn còn nợ {p} giá trị căn nhà",
+   "Trả xuống dưới 80% tỷ lệ nợ/giá trị"
+  ],
+  "extra": [
+   "Trả thêm",
+   "{t}",
+   "Trả thêm một ít mỗi tháng"
+  ],
+  "track": [
+   "Đúng kế hoạch",
+   "{t}",
+   "Ghi các khoản trả và bù phần chậm"
+  ],
+  "promo": [
+   "Hết ưu đãi",
+   "{t}",
+   "Lên kế hoạch giữ chân hoặc tái cấp vốn trước khi hết ưu đãi"
+  ],
+  "care": [
+   "Nhà & bảo hiểm",
+   "{t}",
+   "Thiết lập chăm sóc nhà: bảo hiểm, thuế, bảo trì"
+  ]
+ },
+ "hs_t": {
+  "ex1": "Bạn đang trả thêm – rất tốt",
+  "ex0": "Chỉ trả kỳ tối thiểu",
+  "tr1": "Đã cập nhật",
+  "tr0": "Chậm hơn kế hoạch {x}",
+  "tr2": "Khoản vay chưa bắt đầu",
+  "pr1": "Không có ưu đãi sắp hết",
+  "pr0": "Ưu đãi hết {d}",
+  "ca1": "Đã thiết lập và cập nhật",
+  "ca0": "{n} mục quá hạn",
+  "ca2": "Chưa thiết lập"
+ },
+ "gl_h": "Hết nợ ở tuổi…",
+ "gl_s": "Chọn tuổi bạn muốn sở hữu hoàn toàn căn nhà – xem cần trả thêm bao nhiêu",
+ "gl_agen": "Tuổi hiện tại",
+ "gl_tgt": "Hết nợ ở tuổi",
+ "gl_n": "Khoản thêm được trả mỗi tháng từ bây giờ, cộng vào kỳ trả. Ngân hàng Thái thường muốn trả xong trước 65–70 tuổi.",
+ "gl_apply": "Dùng khoản trả thêm này trong kế hoạch",
+ "gl_c": "Dư nợ theo tuổi",
+ "gl_lnow": "Hiện tại",
+ "gl_lgoal": "Có trả thêm",
+ "db_h": "Kế hoạch trả nợ",
+ "db_s": "Trả thẻ, vay xe và vay tiêu dùng theo thứ tự tốt nhất – và vay mua nhà được nhiều hơn",
+ "db_add": "+ Thêm khoản nợ",
+ "db_extra": "Có thể trả thêm mỗi tháng",
+ "db_m": "Cách",
+ "db_av": "Lãi cao nhất trước (tiết kiệm nhất)",
+ "db_sn": "Dư nợ nhỏ nhất trước (thấy kết quả nhanh)",
+ "db_use": "Dùng các khoản tối thiểu này làm nợ khác của tôi",
+ "db_o": "Thứ tự trả",
+ "rx_h": "Mua để cho thuê",
+ "rx_s": "Tỷ suất cho thuê, dòng tiền hàng tháng và tổng lợi nhuận – có đáng không?",
+ "rx_rent": "Tiền thuê mỗi tháng",
+ "rx_vac": "Số tháng trống mỗi năm",
+ "rx_mgmt": "Môi giới / quản lý (% tiền thuê)",
+ "rx_maint": "Sửa chữa & nội thất (% giá mỗi năm)",
+ "rx_tax": "Thuế thu nhập trên tiền thuê (%)",
+ "rx_up": "Tăng tiền thuê mỗi năm (%)",
+ "rx_g": "Thay đổi giá mỗi năm (%)",
+ "rx_yrs": "Giữ trong (năm)",
+ "rx_n": "Dùng giá, tiền trả trước và kỳ trả của kế hoạch, phí quản lý và bảo hiểm ở Chi phí sinh hoạt, và thuế đất cho nhà thứ hai. Tiền thuê chịu thuế sau khi trừ khoán 30%. Chỉ là ước tính.",
+ "rx_c": "Dòng tiền mỗi năm",
+ "in_h": "Kiểm tra bàn giao",
+ "in_s": "Kiểm tra từng phòng trước khi nhận chìa – rồi gửi danh sách lỗi cho chủ đầu tư",
+ "in_proj": "Dự án / căn",
+ "in_date": "Ngày kiểm tra",
+ "in_bed": "Phòng ngủ",
+ "in_bath": "Phòng tắm",
+ "in_n": "Mang theo: sạc điện thoại hoặc bút thử điện, đèn pin, đồng xu để gõ gạch, băng keo đánh dấu lỗi và xô nước thử thoát nước. Đi ban ngày và sau mưa nếu được.",
+ "in_rep": "Báo cáo lỗi",
+ "in_copy": "Sao chép dạng chữ",
+ "in_reset": "Bắt đầu kiểm tra mới",
+ "mv_h": "Danh sách dọn vào",
+ "mv_s": "Điện, nước, hộ khẩu, chìa khóa và đổi địa chỉ – tính từ ngày chuyển nhượng",
+ "mv_day": "Ngày chuyển nhượng / nhận chìa",
+ "mv_kind": "Loại nhà",
+ "mv_fgn": "Tôi là người nước ngoài",
+ "mv_n": "MEA phục vụ Bangkok, Nonthaburi và Samut Prakan; PEA phần còn lại. Nước: MWA ở vùng Bangkok, PWA nơi khác. Quy định có thể thay đổi – hãy kiểm tra trước.",
+ "rn_h": "Ngân sách sửa sang & nội thất",
+ "rn_s": "Báo giá, đã trả và cách trả phần còn lại",
+ "rn_add": "+ Thêm hạng mục",
+ "rn_sugg": "Thêm hạng mục thường gặp",
+ "rn_fin": "Thanh toán",
+ "rn_cash": "Tiền mặt có thể dùng",
+ "rn_rate": "Lãi vay bổ sung / sửa nhà (%)",
+ "rn_yrs": "Số năm vay",
+ "rn_c": "Ngân sách theo phòng",
+ "cl_h": "Thêm ngày vào lịch",
+ "cl_s": "Mọi kỳ trả và ngày quan trọng vào Google Calendar, điện thoại hoặc Outlook – nhắc trước 1 ngày",
+ "cl_pay": "Kỳ trả hàng tháng (24 kỳ tới)",
+ "cl_rate": "Đổi lãi suất và hết ưu đãi",
+ "cl_care": "Chăm sóc nhà",
+ "cl_jr": "Các bước mua nhà",
+ "cl_mv": "Việc dọn vào",
+ "cl_tax": "Nộp thuế (giấy xác nhận lãi và hạn chót)",
+ "cl_dl": "⬇ Tải tệp lịch (.ics)",
+ "cl_prev": "Sẽ được thêm",
+ "hs_h": "Điểm sức khỏe khoản vay",
+ "hs_s": "Một con số cho biết khoản vay nhà khỏe đến đâu – và điều gì giúp tăng điểm",
+ "hs_top": "3 việc nên làm",
+ "hs_parts": "Điểm được tính thế nào"
+}

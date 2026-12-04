@@ -1,0 +1,14 @@
+{
+ "sf_report": "Báo lỗi",
+ "sf_report_s": "Cho Henry biết điều gì không ổn",
+ "sf_what": "Chuyện gì đã xảy ra? Bạn mong đợi điều gì?",
+ "sf_tech": "Kèm thông tin kỹ thuật (phiên bản, điện thoại, màn hình, lỗi gần đây – không có số tiền hay tên)",
+ "sf_toast": "Có lỗi xảy ra ở màn hình này.",
+ "sf_auto": "Sao lưu tự động trên thiết bị này",
+ "sf_auto_s": "Ứng dụng giữ một bản dữ liệu của 7 ngày gần nhất bạn dùng. Dùng nó khi có sự cố.",
+ "sf_none": "Chưa có bản sao lưu tự động – mỗi ngày bạn mở ứng dụng sẽ tạo một bản.",
+ "sf_restore": "Khôi phục",
+ "sf_confirm": "Thay toàn bộ dữ liệu trên thiết bị này bằng bản sao lưu tự động ngày {d}? Dữ liệu hôm nay sẽ được sao lưu trước.",
+ "sf_done": "Đã khôi phục – đang tải lại…",
+ "sf_subject": "Home Loan Planner – báo lỗi"
+}

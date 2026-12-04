@@ -1,0 +1,229 @@
+{
+ "t_scen": "Kịch bản",
+ "t_outlook": "Triển vọng lãi suất",
+ "sr_open": "Tìm kiếm",
+ "sr_none": "Không tìm thấy – thử từ khác.",
+ "sr_go": "Mở",
+ "sr_acts": {
+  "logpay": "Ghi một khoản trả",
+  "backup": "Sao lưu dữ liệu",
+  "excel": "Xuất tất cả ra Excel",
+  "report": "Báo cáo PDF cho ngân hàng",
+  "wizard": "Hướng dẫn bắt đầu",
+  "simple": "Bật/tắt chế độ đơn giản",
+  "lock": "Khóa ứng dụng ngay"
+ },
+ "sg_h": "Bạn đang ở giai đoạn nào?",
+ "sg_st": {
+  "dream": "Mơ ước",
+  "hunt": "Đang tìm nhà",
+  "apply": "Đang nộp hồ sơ",
+  "bought": "Vừa mua",
+  "pay": "Đang trả nợ"
+ },
+ "sg_next": "Bước tiếp theo",
+ "sg_simple": "Chế độ đơn giản",
+ "sg_plain": "Nói đơn giản: bạn trả {m} mỗi tháng trong {y} năm. Tổng cộng bạn trả {t}, trong đó {i} là lãi. Bạn hết nợ vào {d}.",
+ "sg_tools": {
+  "dream": [
+   [
+    "savings",
+    "Tiết kiệm tiền trả trước"
+   ],
+   [
+    "afford",
+    "Vay được bao nhiêu?"
+   ],
+   [
+    "loans",
+    "Thử giá và lãi suất"
+   ],
+   [
+    "schemes",
+    "Hỗ trợ của chính phủ"
+   ],
+   [
+    "debts",
+    "Trả hết nợ khác trước"
+   ]
+  ],
+  "hunt": [
+   [
+    "hunt",
+    "So sánh các nhà đã xem"
+   ],
+   [
+    "banks",
+    "Lãi suất ngân hàng tốt nhất"
+   ],
+   [
+    "costs",
+    "Phí và thuế"
+   ],
+   [
+    "area",
+    "Giá có hợp lý?"
+   ],
+   [
+    "rental",
+    "Hay mua để cho thuê?"
+   ]
+  ],
+  "apply": [
+   [
+    "docs",
+    "Giấy tờ cần chuẩn bị"
+   ],
+   [
+    "apps",
+    "Theo dõi hồ sơ vay"
+   ],
+   [
+    "contract",
+    "Kiểm tra hợp đồng"
+   ],
+   [
+    "mrta",
+    "MRTA hay bảo hiểm nhân thọ?"
+   ],
+   [
+    "report",
+    "Báo cáo cho ngân hàng"
+   ]
+  ],
+  "bought": [
+   [
+    "inspect",
+    "Kiểm tra bàn giao"
+   ],
+   [
+    "movein",
+    "Danh sách dọn vào"
+   ],
+   [
+    "journey",
+    "Các bước ngày sang tên"
+   ],
+   [
+    "reno",
+    "Ngân sách sửa nhà"
+   ],
+   [
+    "care",
+    "Lịch bảo trì nhà"
+   ]
+  ],
+  "pay": [
+   [
+    "tracker",
+    "Ghi các khoản trả"
+   ],
+   [
+    "health",
+    "Điểm sức khỏe khoản vay"
+   ],
+   [
+    "refi",
+    "Tái cấp vốn hay giữ chân"
+   ],
+   [
+    "bonus",
+    "Có tiền dư?"
+   ],
+   [
+    "tax",
+    "Nhận hoàn thuế"
+   ]
+  ]
+ },
+ "sn_now": "Kế hoạch hiện tại",
+ "sn_def": "Kịch bản {n}",
+ "sn_del": "Xóa",
+ "sn_rows": {
+  "price": "Giá",
+  "down": "Trả trước",
+  "loan": "Khoản vay",
+  "years": "Năm",
+  "rate": "Lãi suất",
+  "first": "Kỳ đầu",
+  "max": "Kỳ cao nhất",
+  "tint": "Tổng lãi",
+  "total": "Tổng trả",
+  "free": "Hết nợ",
+  "dsr": "Nợ trên thu nhập",
+  "c3": "Chi phí 3 năm"
+ },
+ "sn_best": "Thấp nhất",
+ "sn_saved": "Đã lưu “{n}”.",
+ "sn_load": "Tải",
+ "hh_shot": "📷 Từ ảnh chụp tin rao",
+ "hh_reading": "Đang đọc tin rao…",
+ "hh_got": "Đã thêm “{n}” – kiểm tra chi tiết.",
+ "hh_fail": "Không đọc được tin – thử ảnh rõ hơn.",
+ "ol_now": "Lãi suất chính sách hiện tại",
+ "ol_last": "Quyết định gần nhất",
+ "ol_next": "Kỳ họp tới",
+ "ol_trend": "Từ 10/2024",
+ "ol_cut": "Tổng cộng giảm {x} điểm phần trăm",
+ "ol_chg_l": "Thay đổi lãi suất chính sách: {x}",
+ "ol_new": "Kỳ trả mới",
+ "ol_diff": "Thay đổi mỗi tháng",
+ "ol_tdiff": "Thay đổi tổng lãi",
+ "ol_when": "Từ",
+ "ol_up": "Nếu lãi suất chính sách tăng {x}, kỳ trả của bạn tăng khoảng {d} mỗi tháng từ {w}.",
+ "ol_down": "Nếu lãi suất chính sách giảm {x}, kỳ trả của bạn giảm khoảng {d} mỗi tháng từ {w}.",
+ "ol_none": "Lãi suất của bạn cố định suốt khoản vay – không bị ảnh hưởng.",
+ "ol_zero": "Không thay đổi.",
+ "ol_src": "Nguồn: Ngân hàng Trung ương Thái Lan, quyết định đến {d}.",
+ "xl_btn": "⬇ Xuất tất cả ra Excel",
+ "xl_done": "Đã lưu tệp Excel: {f}",
+ "xl_sheets": {
+  "sum": "Tóm tắt",
+  "sched": "Lịch trả",
+  "loans": "Khoản vay",
+  "scen": "Kịch bản",
+  "budget": "Ngân sách gia đình",
+  "apps": "Hồ sơ vay",
+  "homes": "Nhà",
+  "care": "Bảo trì nhà",
+  "debts": "Nợ khác",
+  "reno": "Sửa nhà",
+  "split": "Ai trả gì",
+  "tracker": "Khoản đã ghi"
+ },
+ "xl_cols": {
+  "k": "#",
+  "date": "Ngày",
+  "rate": "Lãi %",
+  "pay": "Thanh toán",
+  "prin": "Gốc",
+  "int": "Lãi",
+  "extra": "Trả thêm",
+  "bal": "Dư nợ",
+  "src": "Nguồn",
+  "name": "Tên",
+  "value": "Giá trị"
+ },
+ "sn_h": "So sánh kịch bản",
+ "sn_s": "Lưu các phiên bản kế hoạch – “Căn hộ ngay”, “Nhà sau 2 năm” – và so sánh cạnh nhau",
+ "sn_name": "Tên cho kế hoạch hiện tại",
+ "sn_save": "Lưu thành kịch bản",
+ "sn_n": "Chọn tối đa 4 để so sánh. Kế hoạch hiện tại luôn hiện trước.",
+ "sn_cmp": "Cạnh nhau",
+ "sn_c": "Dư nợ theo thời gian",
+ "ol_h": "Triển vọng lãi suất",
+ "ol_s": "Lãi suất chính sách của Ngân hàng Trung ương Thái Lan – và tác động của việc giảm hay tăng",
+ "ol_what": "Nếu lãi suất chính sách thay đổi?",
+ "ol_chg": "Thay đổi",
+ "ol_pt": "Ngân hàng chuyển vào MRR bao nhiêu (%)",
+ "ol_fix": "Lãi suất của tôi cố định thêm (năm)",
+ "ol_n": "Lãi suất thả nổi theo MRR, mà ngân hàng điều chỉnh sau khi lãi suất chính sách thay đổi – thường ít hơn và chậm vài tuần. Các năm cố định hoặc khuyến mãi không bị ảnh hưởng. Đây là giả định, không phải dự báo.",
+ "ol_grid": "Kỳ trả của bạn ở các mức lãi",
+ "ol_hist": "Lịch sử lãi suất chính sách",
+ "sr_h": "Tìm kiếm",
+ "sr_tip": "Mẹo: nhấn / hoặc Ctrl+K ở bất kỳ đâu để tìm.",
+ "hm_notyet": "bắt đầu {d}",
+ "bn_val": "{c} – giá trị sau {n} năm",
+ "hh_open": "Mở tin rao",
+ "hh_used": "Đã dùng giá và phí trong kế hoạch."
+}

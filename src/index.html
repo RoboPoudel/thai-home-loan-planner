@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Loan Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+<!--@css app.css-->
+</style>
+<script>try{if(localStorage.getItem('thlp_lock'))document.documentElement.classList.add('locked')}catch(e){}</script>
+<script>/* safety net: remember errors from the very start; if the app never finishes starting, offer a way out */
+(function(){ var E=window.__ERRS=[]; function add(m,src,l){ try{ E.push({m:String(m).slice(0,300),s:String(src||'').split('/').pop().slice(0,60),l:l||0,t:Date.now(),v:(location.hash||'').slice(0,20)}); if(E.length>30) E.shift(); }catch(e){} }
+ window.addEventListener('error',function(e){ add(e.message||'error',e.filename,e.lineno); });
+ window.addEventListener('unhandledrejection',function(e){ add('promise: '+((e.reason&&e.reason.message)||e.reason)); });
+ setTimeout(function(){ if(window.__R||document.getElementById('crash')) return; var m=document.getElementById('ab-mail'), w=document.getElementById('ab-wa'), mail=m?m.getAttribute('href').split('?')[0]:'', wa=w?w.getAttribute('href'):'';
+  var info=encodeURIComponent((E.map(function(x){return x.m+' ('+x.s+':'+x.l+')';}).join('\n')||'no details')+'\n'+navigator.userAgent);
+  var d=document.createElement('div'); d.id='crash';
+  d.innerHTML='<div style="position:fixed;inset:0;z-index:9999;background:#0b1220;color:#fff;display:grid;place-items:center;padding:24px;font:16px system-ui,sans-serif;text-align:center"><div style="max-width:420px"><div style="font-size:48px">⚠️</div><h1 style="font-size:22px">Home Loan Planner could not start</h1><p>Your data is still safe on this device. Try reloading. If it keeps happening, restore the last automatic backup or tell Henry.</p><p><button id="cr-re" style="font:inherit;padding:10px 18px;border-radius:10px;border:0;margin:4px">Reload</button> <button id="cr-rs" style="font:inherit;padding:10px 18px;border-radius:10px;border:0;margin:4px">Restore last backup</button></p><p><a style="color:#9cf" id="cr-m">Email Henry</a> · <a style="color:#9cf" id="cr-w">WhatsApp</a></p></div></div>';
+  document.body.appendChild(d); document.getElementById('cr-re').onclick=function(){ location.reload(); }; document.getElementById('cr-rs').onclick=function(){ location.hash='#restore-auto'; location.reload(); };
+  document.getElementById('cr-m').href=mail+'?subject='+encodeURIComponent('Home Loan Planner could not start')+'&body='+info; document.getElementById('cr-w').href=wa; },8000); })();</script>
+</head>
+<body>
+<div id="splash" role="presentation"><img src="data:image/png;base64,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" alt="" width="112" height="112"><div class="sp-name">Home Loan Planner</div><div class="sp-by"><span data-t="dev_by">Developed by</span> Henry Poudel</div></div>
+<header class="app">
+  <div class="bar">
+    <div class="brand"><h1>Home Loan Planner</h1><span data-t="tag">Plan, compare banks, stress-test and prepare your application</span></div>
+    <div class="spacer"></div>
+    <button class="btn" id="wiz-open" data-t="wz_open">Start here</button>
+    <button class="iconbtn" id="set-open" aria-label="Settings" title="Settings">⚙</button>
+    <select id="lang" class="langsel" aria-label="Language"><option value="en">English</option><option value="th">ไทย</option><option value="my">မြန်မာ</option><option value="ne">नेपाली</option><option value="hi">हिन्दी</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ja">日本語</option></select>
+  </div>
+  <div id="upd" class="updbar" hidden></div>
+  <nav class="groups" id="groups" aria-label="Main sections">
+    <a href="#home" data-g="home"><i aria-hidden="true">⌂</i><span data-t="g_home">Home</span><b class="dot" id="g-alerts" hidden></b></a>
+    <a href="#plan" data-g="plan"><i aria-hidden="true">📊</i><span data-t="g_plan">Plan</span></a>
+    <a href="#banks" data-g="compare"><i aria-hidden="true">⇄</i><span data-t="g_compare">Compare</span></a>
+    <a href="#journey" data-g="buy"><i aria-hidden="true">🔑</i><span data-t="g_buy">Buy</span></a>
+    <a href="#tracker" data-g="own"><i aria-hidden="true">🏠</i><span data-t="g_own">Own</span></a>
+    <a href="#advisor" data-g="tools"><i aria-hidden="true">✦</i><span data-t="g_tools">Tools</span></a>
+  </nav>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#loans" data-t="t_loans">My loans</a><a href="#savings" data-t="t_savings">Savings goal</a><a href="#plan" data-t="t_plan">Plan</a><a href="#banks" data-t="t_banks">Bank rates</a><a href="#area" data-t="t_area">Area check</a><a href="#afford" data-t="t_afford">Affordability</a>
+    <a href="#costs" data-t="t_costs">Costs &amp; tax</a><a href="#living" data-t="t_living">Living costs</a><a href="#stress" data-t="t_stress">Stress test</a><a href="#invest" data-t="t_invest">Invest vs prepay</a>
+    <a href="#docs" data-t="t_docs">Documents</a><a href="#whatif" data-t="t_whatif">What-if</a><a href="#journey" data-t="t_journey">Journey</a>
+    <a href="#tracker" data-t="t_tracker">Tracker</a><a href="#progress" data-t="t_progress">🏆 Progress</a><a href="#refi" data-t="t_refi">Refinance</a><a href="#rentbuy" data-t="t_rentbuy">Rent vs buy</a>
+    <a href="#apply" data-t="t_apply">Apply</a><a href="#contract" data-t="t_contract">Contract check</a><a href="#budget" data-t="t_budget">Family budget</a><a href="#advisor" data-t="t_advisor">✦ Advisor</a><a href="#share" data-t="t_share">Share &amp; sync</a><a href="#summary" data-t="t_summary">Summary</a><a href="#backup" data-t="t_backup">Backup</a><a href="#report" data-t="t_report" hidden>Report</a>
+  </nav>
+</header>
+<main>
+<!-- PLAN -->
+<section class="view" id="v-plan">
+  <div class="stack">
+    <div class="panel">
+      <h2 data-t="loan">Your loan</h2><p class="sub" data-t="loan_s">Blue fields are yours to change</p>
+      <div class="field"><label for="price" data-t="price">Property price (THB)</label><input id="price" type="number" step="10000" value="4000000"></div>
+      <div class="field"><label for="down" data-t="down">Down payment (THB)</label><input id="down" type="number" step="10000" value="1000000"></div>
+      <div class="row2">
+        <div class="field"><label for="years" data-t="years">Term (years)</label><input id="years" type="number" min="1" max="40" value="15"></div>
+        <div class="field"><label for="start" data-t="start">First payment</label><input id="start" type="month" value="2027-01"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2 data-t="rate">Interest rate</h2><p class="sub" data-t="rate_s">Fixed, your own steps, or a bank's offer</p>
+      <div class="field"><label for="rmode" data-t="rmode">Rate type</label>
+        <select id="rmode"><option value="fixed" data-t="o_fixed">Fixed – one rate</option><option value="steps" data-t="o_steps" selected>Variable – my own steps</option><option value="bank" data-t="o_bank">Variable – a bank's offer</option></select></div>
+      <div class="field" id="f-fixed"><label for="frate" data-t="frate">Annual rate (%)</label><input id="frate" type="number" step="0.01" value="5"></div>
+      <div id="f-steps"><div class="steps" id="steps"></div><button class="btn" id="addstep" data-t="addstep">+ Add a period</button><p class="hint" data-t="steps_h">"From year 3" = the rate starts with the first payment of year 3. Up to 20 periods.</p></div>
+      <div class="field" id="f-bank"><label for="bank" data-t="bank">Bank</label><select id="bank"></select><span class="hint" id="bankinfo"></span></div>
+    </div>
+    <div class="panel">
+      <h2 data-t="extra">Extra payments</h2><p class="sub" data-t="extra_s">Pay more to finish sooner and save interest</p>
+      <div class="row2">
+        <div class="field"><label for="xtype" data-t="xtype">Type</label><select id="xtype"><option value="amount" data-t="o_amt">Fixed amount</option><option value="pinst" data-t="o_pinst">% of installment</option><option value="pbal" data-t="o_pbal">% of balance</option></select></div>
+        <div class="field"><label for="xfreq" data-t="xfreq">How often</label><select id="xfreq"><option value="every" data-t="o_every">Every month</option><option value="yearly" data-t="o_yearly">Once a year</option></select></div>
+      </div>
+      <div class="field"><label for="xval" id="xval-l" data-t="xval">Amount (THB)</label><input id="xval" type="number" step="100" value="2000"></div>
+      <div class="row2">
+        <div class="field"><label for="lump" data-t="lump">One-time lump sum</label><input id="lump" type="number" step="10000" value="0"></div>
+        <div class="field"><label for="lumpat" data-t="lumpat">With payment #</label><input id="lumpat" type="number" min="1" value="12"></div>
+      </div>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="tiles" id="plan-tiles"></div>
+    <div class="panel"><h2 data-t="bal">Loan balance over time</h2><p class="sub" data-t="bal_s">With vs without your extra payments</p><div id="ch-balance"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i><span data-t="lg_with">With extra</span></span><span><i style="background:var(--chart-2)"></i><span data-t="lg_without">Without extra</span></span></div></div>
+    <div class="panel"><h2 data-t="split">What each year's payments go to</h2><p class="sub" data-t="split_s">Interest shrinks as the balance falls</p><div id="ch-split"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i><span data-t="lg_prin">Principal</span></span><span><i style="background:var(--chart-3)"></i><span data-t="lg_int">Interest</span></span></div></div>
+    <div class="panel"><h2 data-t="cmp">With vs without extra payments</h2><div class="scroll"><table class="num" id="cmp"></table></div></div>
+  </div>
+</section>
+<!-- BANKS -->
+<section class="view wide" id="v-banks">
+  <div class="panel"><h2 data-t="banks_h">Compare Thai bank home-loan offers</h2>
+    <p class="sub" data-t="banks_s">For your loan amount and term, without extra payments. Tap "Use" to plan with that bank.</p>
+    <div class="scroll"><table class="num" id="banktbl"></table></div>
+    <p class="hint" data-t="banks_n">Published promotional rates as of 3 Nov 2026 (bank-rate table on sansiri.com; ttb from ttbbank.com). "After year 3" = MRR + margin; the −1.25% margin is an assumption unless the bank states one. ttb's MRR is an estimate (average of the others). UOB/ICBC rows are estimates for foreign buyers. Promotions have conditions and end dates – confirm with the bank.</p>
+  </div>
+  <div class="panel"><h2 data-t="banks_c">Total interest by bank</h2><div id="ch-banks"></div></div>
+  <div class="panel" id="scanpanel"><h2 data-t="sc_h">Check an offer you received</h2><p class="sub" data-t="sc_s">Got an offer letter or rate sheet from a bank? Take a photo and let AI read it, or type the rates in.</p>
+    <div class="scanrow"><label class="btn solid" id="sc-pick-l"><span data-t="sc_pick">📷 Photo of the offer</span><input id="sc-file" type="file" accept="image/*" capture="environment" hidden></label><span class="hint" id="sc-msg"></span></div>
+    <div class="row2"><div class="field"><label for="of-bank" data-t="of_bank">Bank</label><input id="of-bank" type="text" maxlength="40"></div>
+    <div class="field"><label for="of-after" data-t="of_after">Rate after the promotion (%)</label><input id="of-after" type="number" step="0.01"></div></div>
+    <div class="row3"><div class="field"><label for="of-y1" data-t="b_y1">Year 1</label><input id="of-y1" type="number" step="0.01"></div>
+    <div class="field"><label for="of-y2" data-t="b_y2">Year 2</label><input id="of-y2" type="number" step="0.01"></div>
+    <div class="field"><label for="of-y3" data-t="b_y3">Year 3</label><input id="of-y3" type="number" step="0.01"></div></div>
+    <div class="row3"><div class="field"><label for="of-fees" data-t="of_fees">Fees (one-time)</label><input id="of-fees" type="number" step="500"></div>
+    <div class="field"><label for="of-pen" data-t="of_pen">Early-repayment penalty (%)</label><input id="of-pen" type="number" step="0.5"></div>
+    <div class="field"><label for="of-peny" data-t="of_peny">Penalty for (years)</label><input id="of-peny" type="number" step="1"></div></div>
+    <div class="field"><label for="of-cond" data-t="of_cond">Conditions (insurance, salary account…)</label><input id="of-cond" type="text" maxlength="200"></div>
+    <div id="of-res"></div>
+    <p><button class="btn solid" id="of-use" data-t="of_use">Use this offer in my plan</button> <button class="btn" id="of-save" data-t="of_save">Save to compare</button></p>
+    <div class="scroll"><table class="num" id="oftbl"></table></div>
+    <p class="hint" data-t="sc_n">AI reading works inside Claude; always check the numbers against the letter. Elsewhere, type the rates in. Photos are not stored.</p></div>
+</section>
+<!-- AREA CHECK -->
+<section class="view" id="v-area">
+  <div class="panel"><h2 data-t="ar_h">Is the price fair?</h2><p class="sub" data-t="ar_s">Compare the price per square metre with the area and with similar listings</p>
+    <div class="field"><label for="ar-zone" data-t="ar_zone">Area</label><select id="ar-zone"></select></div>
+    <div class="row2"><div class="field"><label for="ar-price" data-t="price">Property price</label><input id="ar-price" type="number" step="10000"></div>
+    <div class="field"><label for="sqm" data-t="ar_sqm">Usable area (sqm)</label><input id="sqm" type="number" step="1" value="35"></div></div>
+    <div class="field"><label for="ar-dist" data-t="ar_dist">Walk to BTS / MRT station (metres)</label><input id="ar-dist" type="number" step="50" value="500"></div>
+    <div class="secthead" data-t="ar_comp">Similar listings nearby (price per sqm, optional)</div>
+    <div class="row3"><div class="field"><input id="ar-c1" type="number" step="1000" aria-label="Listing 1" placeholder="1"></div><div class="field"><input id="ar-c2" type="number" step="1000" aria-label="Listing 2" placeholder="2"></div><div class="field"><input id="ar-c3" type="number" step="1000" aria-label="Listing 3" placeholder="3"></div></div>
+    <p class="hint" data-t="ar_comp_n">Find them on DDproperty, Hipflat or Livinginsider: same building or within 1 km, similar age.</p></div>
+  <div class="stack"><div id="ar-banner" class="banner"></div><div class="tiles" id="ar-tiles"></div>
+    <div class="panel"><h2 data-t="ar_c">Your price vs the area</h2><div id="ch-area"></div><dl class="kv num" id="ar-kv"></dl>
+      <p class="hint" data-t="ar_src">Area ranges are rounded from Knight Frank Bangkok condominium reports (Q2 2025, Q1 2026), Thansettakij (2026), The Thaiger and Superagent (rents, Apr 2026); some are estimates. New-project asking prices – resale is often lower. Use them as a guide, not a valuation.</p></div></div>
+</section>
+<!-- LIVING COSTS -->
+<section class="view" id="v-living">
+  <div class="panel"><h2 data-t="lv_h">The real monthly cost of owning</h2><p class="sub" data-t="lv_s">Everything besides the installment</p>
+    <div class="row2"><div class="field"><label for="lv-sqm" data-t="ar_sqm">Usable area (sqm)</label><input id="lv-sqm" type="number" step="1" disabled></div>
+    <div class="field"><label for="lv-cfee" data-t="lv_cfee">Common fee per sqm a month</label><input id="lv-cfee" type="number" step="5" value="50"></div></div>
+    <div class="row2"><div class="field"><label for="lv-sink" data-t="lv_sink">Sinking fund per sqm (one-time)</label><input id="lv-sink" type="number" step="50" value="600"></div>
+    <div class="field"><label for="lv-ins" data-t="lv_ins">Home insurance per year</label><input id="lv-ins" type="number" step="500" value="2000"></div></div>
+    <div class="row3"><div class="field"><label for="lv-elec" data-t="lv_elec">Electricity / month</label><input id="lv-elec" type="number" step="100" value="1500"></div>
+    <div class="field"><label for="lv-water" data-t="lv_water">Water / month</label><input id="lv-water" type="number" step="50" value="200"></div>
+    <div class="field"><label for="lv-net" data-t="lv_net">Internet & phone / month</label><input id="lv-net" type="number" step="100" value="600"></div></div>
+    <div class="row2"><div class="field"><label for="lv-rep" data-t="lv_rep">Repairs per year (% of price)</label><input id="lv-rep" type="number" step="0.1" value="0.5"></div>
+    <div class="field"><label for="lv-tax" data-t="lv_tax">Land & building tax</label><select id="lv-tax"><option value="primary" data-t="lv_t1">My main home – I own land + building (or condo)</option><option value="building" data-t="lv_t2">My main home – building only</option><option value="other" data-t="lv_t3">Second home or rented out</option></select></div></div>
+    <p class="hint" data-t="lv_n">Condo common fees are often 30–80 per sqm a month. Tax is on the official appraised value: main homes are tax-free up to 50M (10M building only), other homes pay 0.02% up to 50M.</p>
+    <button class="btn" id="lv-use" data-t="lv_use">Use as my yearly owning costs</button> <span class="hint" id="lv-msg"></span></div>
+  <div class="stack"><div class="tiles" id="lv-tiles"></div>
+    <div class="panel"><h2 data-t="lv_c">Where the money goes each month</h2><div id="ch-living"></div></div>
+    <div class="panel"><dl class="kv num" id="lv-kv"></dl></div></div>
+</section>
+<!-- SAVINGS GOAL -->
+<section class="view" id="v-savings">
+  <div class="panel"><h2 data-t="sv_h">Save for your down payment</h2><p class="sub" data-t="sv_s">How long until you have the cash for transfer day?</p>
+    <div class="field"><label for="sv-target" data-t="sv_target">Goal</label><input id="sv-target" type="number" step="10000"></div>
+    <p><button class="btn" id="sv-fromplan" data-t="sv_fromplan">Use my plan: down payment + transfer costs</button></p>
+    <div class="row2"><div class="field"><label for="sv-have" data-t="sv_have">Saved so far</label><input id="sv-have" type="number" step="1000" value="0"></div>
+    <div class="field"><label for="sv-month" data-t="sv_month">I can save each month</label><input id="sv-month" type="number" step="1000" value="15000"></div></div>
+    <div class="row2"><div class="field"><label for="sv-rate" data-t="sv_rate">Interest on savings (% a year)</label><input id="sv-rate" type="number" step="0.1" value="1.5"></div>
+    <div class="field"><label for="sv-by" data-t="sv_by">I want it by</label><input id="sv-by" type="month"></div></div>
+    <div class="secthead" data-t="sv_log">Add to savings</div>
+    <div class="ask"><input id="sv-dep" type="number" step="1000" aria-label="Amount" style="flex:1"><button class="btn solid" id="sv-add" data-t="sv_add">Add</button></div>
+    <ul class="rmlist" id="sv-list"></ul></div>
+  <div class="stack"><div id="sv-banner" class="banner"></div><div class="tiles" id="sv-tiles"></div>
+    <div class="prog big"><b id="sv-prog"></b></div>
+    <div class="panel"><h2 data-t="sv_c">Your savings path</h2><div id="ch-savings"></div></div></div>
+</section>
+<!-- AFFORD -->
+<section class="view" id="v-afford">
+  <div class="panel"><h2 data-t="fin">Your finances</h2><p class="sub" data-t="fin_s">Monthly amounts in THB</p>
+    <div class="field"><label for="inc" data-t="inc">Your monthly income</label><input id="inc" type="number" step="1000" value="80000"></div>
+    <div class="field"><label for="coinc" data-t="coinc">Co-borrower monthly income</label><input id="coinc" type="number" step="1000" value="0"></div>
+    <div class="field"><label for="debts" data-t="debts">Other monthly debt payments</label><input id="debts" type="number" step="500" value="5000"></div>
+    <div class="row2"><div class="field"><label for="dsr" data-t="dsr">DSR limit (%)</label><input id="dsr" type="number" step="1" value="40"></div>
+    <div class="field"><label for="trate" data-t="trate">Bank's test rate (%)</label><input id="trate" type="number" step="0.1" value="6"></div></div>
+    <div class="field"><label for="living" data-t="living">Money you need for living</label><input id="living" type="number" step="1000" value="20000"></div>
+    <div class="row2"><div class="field"><label for="inccur" data-t="inccur">Income paid in</label><select id="inccur"></select></div>
+    <div class="field"><label for="fxrate" id="fx-l">Exchange rate</label><input id="fxrate" type="number" step="0.0001" value="1"></div></div>
+    <p class="hint" id="fx-msg"></p><p><button class="btn" id="fx-live" data-t="fx_live" hidden>Get today's rate</button></p>
+    <p class="hint" data-t="dsr_h">DSR = all monthly debt payments ÷ monthly income. Each bank sets its own limit and test rate – ask yours.</p>
+  </div>
+  <div class="stack"><div id="aff-banner" class="banner"></div><div class="tiles" id="aff-tiles"></div>
+    <div class="panel"><dl class="kv num" id="aff-kv"></dl></div>
+    <div class="panel"><h2 data-t="bo_h">🚀 Get the bank to say yes</h2><p class="sub" data-t="bo_s">Each of these on its own brings you within the bank's debt-to-income limit</p>
+      <ul class="boost" id="boost"></ul><details class="tips"><summary data-t="bo_tips">Tips that help with any bank</summary><ul id="bo-tips"></ul></details></div></div>
+</section>
+<!-- COSTS -->
+<section class="view" id="v-costs">
+  <div class="panel"><h2 data-t="costs_h">Buying &amp; owning</h2><p class="sub" data-t="costs_s">THB</p>
+    <div class="field"><label for="apprais" data-t="apprais">Official appraised value</label><input id="apprais" type="number" step="10000" value="4000000"></div>
+    <div class="row2"><div class="field"><label for="tdate" data-t="tdate">Transfer date</label><input id="tdate" type="date" value="2026-12-15"></div>
+    <div class="field"><label for="thai" data-t="thai">Thai individual?</label><select id="thai"><option value="yes" data-t="yes">Yes</option><option value="no" data-t="no">No</option></select></div></div>
+    <div class="row2"><div class="field"><label for="share" data-t="share">Your share of transfer fee (%)</label><input id="share" type="number" value="50"></div>
+    <div class="field"><label for="other1" data-t="other1">Appraisal & other one-time</label><input id="other1" type="number" step="500" value="3000"></div></div>
+    <div class="field"><label for="yearly" data-t="yearlyc">Insurance & common fees per year</label><input id="yearly" type="number" step="500" value="3000"></div>
+    <div class="row2"><div class="field"><label for="taxinc" data-t="taxinc">Taxable income per year</label><input id="taxinc" type="number" step="10000" value="600000"></div>
+    <div class="field"><label for="borrowers" data-t="borrowers">Borrowers</label><input id="borrowers" type="number" min="1" value="1"></div></div>
+  </div>
+  <div class="stack"><div class="tiles" id="cost-tiles"></div>
+    <div class="panel"><dl class="kv num" id="cost-kv"></dl><p class="hint" data-t="fee_n">0.01% transfer and mortgage fees (normally 2% and 1%) run until 30 Jun 2027 for homes up to 7M THB bought by Thai individuals; the mortgage-fee cut needs the mortgage registered on the transfer day. Home-loan interest is tax-deductible up to 100,000 THB a year, split between co-borrowers.</p></div>
+    <div class="panel"><h2 data-t="taxy">Tax saved year by year</h2><div class="scroll"><table class="num" id="taxtbl"></table></div></div></div>
+</section>
+<!-- STRESS -->
+<section class="view" id="v-stress">
+  <div class="panel"><h2 data-t="stress_h">If rates rise</h2><p class="sub" data-t="stress_s">Includes your extra payments, like the plan</p>
+    <div class="field"><label for="sfrom" data-t="sfrom">Rates rise from year</label><input id="sfrom" type="number" min="1" value="4"></div>
+    <div class="field"><label for="scustom" data-t="scustom">Your own test: rise of (%)</label><input id="scustom" type="number" step="0.5" value="4"></div>
+    <p class="hint" data-t="stress_n">The rise is added to every rate from that year (usually when the promotion ends). Debt-to-income uses the Affordability tab.</p></div>
+  <div class="stack"><div id="st-banner" class="banner"></div><div class="panel"><div class="scroll"><table class="num" id="sttbl"></table></div></div>
+    <div class="panel"><h2 data-t="st_c">Highest installment by scenario</h2><div id="ch-stress"></div></div></div>
+</section>
+<!-- INVEST -->
+<section class="view" id="v-invest">
+  <div class="panel"><h2 data-t="inv_h">Invest or prepay?</h2><p class="sub" data-t="inv_s">Same monthly budget both ways</p>
+    <div class="field"><label for="ix" data-t="ix">Extra money each month</label><input id="ix" type="number" step="500" value="5000"></div>
+    <div class="row2"><div class="field"><label for="iret" data-t="iret">Return per year (%)</label><input id="iret" type="number" step="0.5" value="5"></div>
+    <div class="field"><label for="itax" data-t="itax">Tax on returns (%)</label><input id="itax" type="number" step="1" value="0"></div></div>
+    <p class="hint" data-t="inv_n">Prepay puts the extra on the loan and, once it is paid off, invests the whole budget. Invest pays the normal installment and invests the extra from day one. Uses your rate plan, without the Plan tab's extra payments.</p></div>
+  <div class="stack"><div id="iv-banner" class="banner"></div><div class="tiles" id="iv-tiles"></div>
+    <div class="panel"><h2 data-t="iv_c">Investments over time</h2><div id="ch-invest"></div>
+      <div class="legend"><span><i style="background:var(--good)"></i><span data-t="lg_prepay">Prepay, then invest</span></span><span><i style="background:var(--chart-3)"></i><span data-t="lg_inv">Invest from day one</span></span></div></div></div>
+</section>
+<!-- DOCS -->
+<section class="view" id="v-docs">
+  <div class="panel"><h2 data-t="docs_h">Documents checklist</h2><p class="sub" data-t="docs_s">What Thai banks ask for – tick as you collect</p>
+    <div class="field"><label for="atype" data-t="atype">I am a</label><select id="atype">
+      <option value="S" data-t="a_s">Thai – employee</option><option value="B" data-t="a_b">Thai – business owner</option><option value="F" data-t="a_f">Thai – freelancer</option><option value="W" data-t="a_w">Foreigner – working in Thailand</option><option value="N" data-t="a_n">Foreigner – non-resident</option></select></div>
+    <p id="docprog-t" class="num" style="font-weight:600;margin:4px 0"></p><div class="prog"><b id="docprog"></b></div>
+    <div class="secthead" data-t="fx_h">Foreign buyers – key facts</div>
+    <ul class="hint" style="padding-left:18px;margin:4px 0">
+      <li data-t="fx1">Foreigners can own condos within the 49% foreign quota, not land.</li>
+      <li data-t="fx2">Few banks lend to foreigners (UOB, ICBC; others usually need a work permit or a Thai spouse). Expect about 5–8% interest and 30–50% down.</li>
+      <li data-t="fx3">Bring money in as foreign currency; get an FET form for transfers above USD 50,000.</li>
+      <li data-t="fx4">Foreign buyers don't get the 0.01% fee cut – budget the normal 2% transfer fee.</li></ul>
+  </div>
+  <div class="panel" id="doclist"></div>
+</section>
+<!-- WHAT-IF -->
+<section class="view" id="v-whatif">
+  <div class="stack">
+    <div class="panel"><h2 data-t="wi_h">What if…?</h2><p class="sub" data-t="wi_s">Drag to see the effect instantly. Your plan stays unchanged until you apply.</p>
+      <div class="sl"><div class="top"><span data-t="wi_price">Property price</span><b id="wv-price"></b></div><input type="range" id="w-price" min="500000" max="20000000" step="50000" aria-label="Property price"></div>
+      <div class="sl"><div class="top"><span data-t="wi_down">Down payment</span><b id="wv-down"></b></div><input type="range" id="w-down" min="0" max="70" step="1" aria-label="Down payment %"></div>
+      <div class="sl"><div class="top"><span data-t="wi_rate">Rates up / down</span><b id="wv-rate"></b></div><input type="range" id="w-rate" min="-2" max="4" step="0.25" aria-label="Rate change"></div>
+      <div class="sl"><div class="top"><span data-t="wi_years">Term</span><b id="wv-years"></b></div><input type="range" id="w-years" min="5" max="40" step="1" aria-label="Term"></div>
+      <div class="sl"><div class="top"><span data-t="wi_extra">Extra every month</span><b id="wv-extra"></b></div><input type="range" id="w-extra" min="0" max="50000" step="500" aria-label="Extra each month"></div>
+      <p><button class="btn" id="w-reset" data-t="wi_reset">Reset to my plan</button> <button class="btn solid" id="w-apply" data-t="wi_apply">Apply to my plan</button></p>
+    </div>
+    <div class="panel"><h2 data-t="sp_h">Save this plan</h2><p class="sub" data-t="sp_s">Keep versions and compare them side by side</p>
+      <div class="field"><label for="sp-name" data-t="sp_name">Name</label><input id="sp-name" type="text" maxlength="40" placeholder="e.g. Condo Onnut, KBank"></div>
+      <button class="btn solid" id="sp-save" data-t="sp_save">Save what-if as a plan</button></div>
+  </div>
+  <div class="stack"><div class="tiles" id="wi-tiles"></div>
+    <div class="panel"><h2 data-t="wi_c">Balance: what-if vs your plan</h2><div id="ch-whatif"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i><span data-t="lg_wi">What-if</span></span><span><i style="background:var(--chart-2)"></i><span data-t="lg_plan">Your plan</span></span></div></div>
+    <div class="panel"><h2 data-t="sp_list">Saved plans</h2><div class="scroll"><table class="num" id="sptbl"></table></div><p class="hint" id="sp-empty" data-t="sp_empty">No saved plans yet.</p></div>
+  </div>
+</section>
+<!-- JOURNEY -->
+<section class="view" id="v-journey">
+  <div class="panel"><h2 data-t="jr_h">Your home-buying journey</h2><p class="sub" data-t="jr_s">Dates count back from your transfer date</p>
+    <div class="field"><label for="jdate" data-t="tdate">Transfer date</label><input id="jdate" type="date"></div>
+    <p id="jr-prog-t" class="num" style="font-weight:600;margin:4px 0"></p><div class="prog"><b id="jr-prog"></b></div>
+    <p class="hint" data-t="jr_n">Typical Thai timings – your developer and bank set the real ones. Approval usually takes 2–4 weeks after a complete application.</p>
+    <div id="jr-next" class="banner good" style="margin-top:12px"></div></div>
+  <div class="panel"><ol class="tl" id="tl"></ol></div>
+  <div class="panel" style="grid-column:1/-1"><h2 data-t="rm_h">Reminders</h2><p class="sub" data-t="rm_s">Payments, rate changes, the end of your promotion and tax time</p>
+    <div class="field" style="max-width:220px"><label for="payday" data-t="rm_day">Payment day of the month</label><input id="payday" type="number" min="1" max="28" value="1"></div>
+    <ul class="rmlist" id="rmlist"></ul>
+    <p><button class="btn solid" id="rm-ics" data-t="rm_ics">Add to my calendar (.ics)</button> <button class="btn" id="rm-phone" data-t="rm_phone" hidden>Turn on phone reminders</button></p>
+    <p class="hint" id="rm-msg"></p>
+    <p class="hint" data-t="rm_n">The calendar file works with Google Calendar, Outlook and iPhone: open it after downloading. Each reminder pops up the day before.</p></div>
+</section>
+<!-- APPLY -->
+<section class="view wide" id="v-apply">
+  <div class="panel noprint"><h2 data-t="ap_h">Apply to a bank</h2><p class="sub" data-t="ap_s">Official home-loan pages of banks in Thailand and Myanmar. Each bank's own application form is on its website or at a branch.</p>
+    <div class="seg cty" role="group" aria-label="Country"><button id="cty-th" aria-pressed="true" data-t="cty_th">Thailand</button><button id="cty-mm" aria-pressed="false" data-t="cty_mm">Myanmar</button></div>
+    <div class="bankcards" id="bankcards"></div>
+    <p class="hint" id="ap-note"></p></div>
+  <div class="panel" id="sheetpanel"><h2 class="noprint" data-t="sh_h">Ready-to-bring information sheet</h2>
+    <p class="sub noprint" data-t="sh_s">Your loan details, pre-filled from this planner. It is not a bank form – print it, fill in the blanks, and bring it with your documents so the bank's form takes minutes.</p>
+    <div class="sheet" id="sheet"></div>
+    <p class="noprint" style="margin-top:12px"><button class="btn solid" id="print" data-t="print">Print / save as PDF</button></p></div>
+</section>
+<!-- ADVISOR -->
+<section class="view" id="v-advisor">
+  <div class="panel"><h2 data-t="ai_h">✦ AI loan advisor</h2><p class="sub" data-t="ai_s">Ask anything about your plan. Claude sees the numbers from this planner.</p>
+    <div class="chips" id="ai-chips"></div>
+    <p class="hint" data-t="ai_n">General guidance, not financial advice. Rates and rules change – confirm with your bank. Your numbers are sent to Claude only when you ask.</p></div>
+  <div class="panel"><div class="chat" id="chat" aria-live="polite"></div>
+    <div class="ask"><button class="iconbtn mic" id="ai-mic" aria-label="Speak" title="Speak" hidden>🎤</button><textarea id="ai-q" rows="2" aria-label="Your question" placeholder="Ask about your loan…"></textarea><button class="btn solid" id="ai-send" data-t="ai_send">Ask</button></div>
+    <p class="hint" id="ai-status"></p><label class="hint" id="ai-auto-l" hidden><input type="checkbox" id="ai-auto"> <span data-t="ai_auto">Read answers aloud</span></label></div>
+</section>
+<!-- TRACKER -->
+<section class="view" id="v-tracker">
+  <div class="stack">
+    <div class="panel"><h2 data-t="tr_h">Payment tracker</h2><p class="sub" data-t="tr_s">Log what you really pay each month</p>
+      <div class="row2"><div class="field"><label for="tr-k" data-t="tr_k">Payment #</label><input id="tr-k" type="number" min="1" value="1"></div>
+      <div class="field"><label for="tr-amt" data-t="tr_amt">Amount paid (THB)</label><input id="tr-amt" type="number" step="100"></div></div>
+      <p><button class="btn solid" id="tr-log" data-t="tr_log">Log payment</button> <button class="btn" id="tr-plan" data-t="tr_plan">Paid as planned</button></p>
+      <p class="hint" data-t="tr_n">Months you skip in between count as paid as planned. Type in the table to correct any month; clear a cell to remove it.</p>
+      <p class="hint" id="tr-sync"></p></div>
+    <div id="tr-banner" class="banner"></div>
+  </div>
+  <div class="stack"><div class="tiles" id="tr-tiles"></div>
+    <div class="panel"><h2 data-t="tr_tbl">Month by month</h2><div class="scroll" style="max-height:560px;overflow-y:auto"><table class="num" id="trtbl"></table></div></div></div>
+</section>
+<!-- REFINANCE -->
+<section class="view" id="v-refi">
+  <div class="stack">
+    <div class="panel"><h2 data-t="rf_h">Refinance or retention?</h2><p class="sub" data-t="rf_s">From your plan without extra payments</p>
+      <div class="field"><label for="rf-at" data-t="rf_at">Switch after (years)</label><input id="rf-at" type="number" min="0.5" step="0.5" value="3"></div>
+      <div class="secthead" data-t="rf_ret">Retention – stay with your bank</div>
+      <div class="row2"><div class="field"><label for="rf-rr" data-t="rf_rr">New rate offered (%)</label><input id="rf-rr" type="number" step="0.05" value="4.5"></div>
+      <div class="field"><label for="rf-rf" data-t="rf_rf">Retention fee (THB)</label><input id="rf-rf" type="number" step="500" value="0"></div></div>
+      <div class="secthead" data-t="rf_ref">Refinance – move to another bank</div>
+      <div class="field"><label for="rf-bank" data-t="bank">Bank</label><select id="rf-bank"></select></div>
+      <div class="row2"><div class="field"><label for="rf-pp" data-t="rf_pp">Early-repayment penalty (%)</label><input id="rf-pp" type="number" step="0.5" value="3"></div>
+      <div class="field"><label for="rf-py" data-t="rf_py">Penalty applies within (years)</label><input id="rf-py" type="number" step="1" value="3"></div></div>
+      <div class="row2"><div class="field"><label for="rf-reg" data-t="rf_reg">Mortgage registration (%)</label><input id="rf-reg" type="number" step="0.01" value="1"></div>
+      <div class="field"><label for="rf-oth" data-t="rf_oth">Appraisal & other (THB)</label><input id="rf-oth" type="number" step="500" value="3000"></div></div>
+      <p class="hint" data-t="rf_n">Refinance adds 0.05% stamp duty (max 10,000). Most contracts charge the penalty only in the first 3 years – check yours.</p></div>
+    <div class="panel"><h2 data-t="tu_h">Top-up loan / second mortgage</h2><p class="sub" data-t="tu_s">Borrow more against the house</p>
+      <div class="field"><label for="tu-amt" data-t="tu_amt">Extra amount (THB)</label><input id="tu-amt" type="number" step="10000" value="0"></div>
+      <div class="row2"><div class="field"><label for="tu-r" data-t="tu_r">Rate (%)</label><input id="tu-r" type="number" step="0.1" value="6.5"></div>
+      <div class="field"><label for="tu-y" data-t="tu_y">Years</label><input id="tu-y" type="number" min="1" value="10"></div></div></div>
+  </div>
+  <div class="stack"><div id="rf-banner" class="banner"></div><div class="panel"><div class="scroll"><table class="num" id="rftbl"></table></div><p class="hint" id="rf-bal"></p></div>
+    <div class="panel"><h2 data-t="rf_c">Remaining cost by option</h2><div id="ch-refi"></div></div>
+    <div class="tiles" id="tu-tiles"></div></div>
+</section>
+<!-- RENT VS BUY -->
+<section class="view" id="v-rentbuy">
+  <div class="stack">
+    <div class="panel"><h2 data-t="rb_h">Rent or buy?</h2><p class="sub" data-t="rb_s">Same money both ways: the renter invests the down payment and any monthly difference</p>
+      <div class="row2"><div class="field"><label for="rb-rent" data-t="rb_rent">Rent for a similar home (THB/month)</label><input id="rb-rent" type="number" step="500" value="15000"></div>
+      <div class="field"><label for="rb-up" data-t="rb_up">Rent increase per year (%)</label><input id="rb-up" type="number" step="0.5" value="3"></div></div>
+      <div class="row2"><div class="field"><label for="rb-y" data-t="rb_y">Compare over (years)</label><input id="rb-y" type="number" min="1" max="40" value="10"></div>
+      <div class="field"><label for="rb-g" data-t="rb_g">Home price growth per year (%)</label><input id="rb-g" type="number" step="0.5" value="2"></div></div>
+      <div class="row2"><div class="field"><label for="rb-r" data-t="rb_r">Investment return per year (%)</label><input id="rb-r" type="number" step="0.5" value="5"></div>
+      <div class="field"><label for="rb-sell" data-t="rb_sell">Cost to sell (%)</label><input id="rb-sell" type="number" step="0.5" value="3"></div></div>
+      <p class="hint" data-t="rb_n">Uses your loan without extra payments, plus the yearly costs and transfer-day fees from Costs & tax.</p></div>
+    <div class="panel"><h2 data-t="ry_h">Rent it out instead?</h2><p class="sub" data-t="ry_s">Yield if you buy this home to let</p>
+      <div class="field"><label for="rb-vac" data-t="rb_vac">Empty months / vacancy (%)</label><input id="rb-vac" type="number" step="1" value="8"></div></div>
+  </div>
+  <div class="stack"><div id="rb-banner" class="banner"></div><div class="tiles" id="rb-tiles"></div>
+    <div class="panel"><h2 data-t="rb_c">Wealth over time</h2><div id="ch-rb"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i><span data-t="lg_buy">Buy</span></span><span><i style="background:var(--chart-3)"></i><span data-t="lg_rent">Rent and invest</span></span></div></div>
+    <div class="tiles" id="ry-tiles"></div></div>
+</section>
+<!-- SHARE & SYNC -->
+<section class="view" id="v-share">
+  <div class="stack">
+    <div class="panel"><h2 data-t="fm_h">Family plan</h2><p class="sub" data-t="fm_s">Share plans and notes with your co-borrower and family</p>
+      <div id="fm-on" hidden>
+        <div class="field"><label for="fm-name" data-t="sp_name">Name</label><input id="fm-name" type="text" maxlength="40"></div>
+        <button class="btn solid" id="fm-share" data-t="fm_share">Share my current plan</button>
+        <div class="secthead" data-t="fm_notes">Family notes</div>
+        <div class="ask"><textarea id="fm-note" rows="2" maxlength="500" aria-label="Note"></textarea><button class="btn solid" id="fm-post" data-t="fm_post">Post</button></div>
+        <div id="fm-notes"></div></div>
+      <p class="hint" id="fm-off" data-t="fm_off">Family sharing works when this planner is open in Claude: share it with your family from the Share button, and everyone sees the same plans and notes. Anywhere else, use “Copy plan link” below.</p>
+      <p class="hint" id="fm-status"></p></div>
+    <div class="panel"><h2 data-t="lk_h">Plan link</h2><p class="sub" data-t="lk_s">A link that opens this planner with your numbers – send it by LINE or e-mail</p>
+      <button class="btn solid" id="lk-copy" data-t="lk_copy">Copy plan link</button> <span class="hint" id="lk-msg"></span></div>
+  </div>
+  <div class="stack">
+    <div class="panel"><h2 data-t="fm_plans">Shared plans</h2><div class="scroll"><table class="num" id="fmtbl"></table></div><p class="hint" id="fm-empty"></p></div>
+    <div class="panel"><h2 data-t="xl_h">Excel planner sync</h2><p class="sub" data-t="xl_s">Works with the Mortgage_Planner.xlsx file from Claude</p>
+      <div class="field"><label for="xl-in" data-t="xl_in">Import: load my numbers from an Excel planner</label><input id="xl-in" type="file" accept=".xlsx"></div>
+      <div class="field"><label for="xl-out" data-t="xl_out">Export: write this plan into an Excel planner and download it</label><input id="xl-out" type="file" accept=".xlsx"></div>
+      <p class="hint" id="xl-msg"></p>
+      <p class="hint" data-t="xl_n">Syncs price, down payment, term, first payment, rate plan (up to 20 steps), extra payments, lump sum, affordability and costs inputs. The file stays on your device. Excel recalculates when you open the exported file.</p></div>
+    <div class="panel"><h2 data-t="ins_h">Get the app</h2><p class="sub" data-t="ins_s">Phone, Windows, or any browser</p>
+      <div class="bankcards" id="ins"></div></div>
+  </div>
+</section>
+<!-- HOME -->
+<section class="view wide" id="v-home">
+  <div class="hero panel"><div><p class="sub" id="hm-hello"></p><h2 class="big" id="hm-loan"></h2></div>
+    <div class="hm-ring"><div id="hm-ring"></div><div id="hm-ring-t"></div></div></div>
+  <div class="tiles" id="hm-tiles"></div>
+  <div class="panel"><h2 data-t="al_h">Needs your attention</h2><ul class="alerts" id="alerts"></ul></div>
+  <div class="panel"><h2 data-t="hm_quick">Quick actions</h2><div class="quick" id="quick"></div></div>
+  <div class="panel"><h2 data-t="bal">Loan balance over time</h2><div id="ch-home"></div></div>
+</section>
+<!-- CONTRACT CHECK -->
+<section class="view" id="v-contract">
+  <div class="panel"><h2 data-t="ct_h">Loan contract check</h2><p class="sub" data-t="ct_s">Photograph each page of the loan contract or approval letter. AI explains the key terms, fees and anything risky in plain language.</p>
+    <div class="scanrow"><label class="btn solid"><span data-t="ct_add">📷 Add pages</span><input id="ct-file" type="file" accept="image/*" capture="environment" multiple hidden></label><button class="btn" id="ct-clear" data-t="ct_clear">Clear</button></div>
+    <div class="thumbs" id="ct-thumbs"></div>
+    <p><button class="btn solid" id="ct-run" data-t="ct_run">Check the contract</button> <span class="hint" id="ct-msg"></span></p>
+    <p class="hint" data-t="ct_n">Works inside Claude. Up to 8 pages. Photos are sent to Claude only when you press Check, and are not stored. This is not legal advice – ask the bank or a lawyer about anything unclear before you sign.</p></div>
+  <div class="stack" id="ct-out"></div>
+</section>
+<!-- FAMILY BUDGET -->
+<section class="view" id="v-budget">
+  <div class="stack">
+    <div class="panel"><h2 data-t="fb_h">Household income</h2><p class="sub" data-t="fb_s">Everyone who adds to the household – monthly, after tax</p>
+      <div id="fb-people"></div><button class="btn" id="fb-addp" data-t="fb_addp">+ Add a person</button>
+      <div class="field" style="margin-top:12px"><label for="fb-size" data-t="fb_size">People living in the home</label><input id="fb-size" type="number" min="1" value="4"></div></div>
+    <div class="panel"><h2 data-t="fb_sp">Monthly spending</h2><div id="fb-cats"></div>
+      <div class="field"><label for="fb-emerg" data-t="fb_emerg">Emergency savings now</label><input id="fb-emerg" type="number" step="1000" value="0"></div>
+      <p class="hint" data-t="fb_n">Housing comes from your plan's installment plus Living costs. Banks only count the borrowers' income; this page shows whether the whole household is comfortable.</p></div>
+  </div>
+  <div class="stack"><div id="fb-banner" class="banner"></div><div class="tiles" id="fb-tiles"></div>
+    <div class="panel"><h2 data-t="fb_c">Where the household money goes</h2><div id="ch-budget"></div></div></div>
+</section>
+<!-- SLIP SCAN -->
+<section class="view" id="v-slip">
+  <div class="panel"><h2 data-t="sl_h">Scan payment slips</h2><p class="sub" data-t="sl_s">Photo or screenshot of your bank transfer slip – the payment is logged in the Tracker for you</p>
+    <p><label class="btn solid"><span data-t="sl_add">📷 Add slips</span><input id="sl-file" type="file" accept="image/*" multiple hidden></label> <button class="btn" id="sl-clear" data-t="ct_clear">Clear</button></p>
+    <div class="thumbs" id="sl-thumbs"></div>
+    <p><button class="btn solid" id="sl-run" data-t="sl_run">Read slips</button> <span class="hint" id="sl-msg"></span></p>
+    <p class="hint" data-t="sl_n">Works inside Claude. Up to 12 slips at a time. Each slip is matched to the installment of its month; check the amounts, then tap Log. Photos are not kept.</p></div>
+  <div class="stack"><div class="panel"><h2 data-t="sl_found">Found on the slips</h2><div id="sl-out"><p class="hint" data-t="sl_empty">Nothing read yet.</p></div></div></div>
+</section>
+<!-- TAX REFUND -->
+<section class="view" id="v-tax">
+  <div class="panel"><h2 data-t="tx_h">Tax refund from your home loan</h2><p class="sub" data-t="tx_s">Home-loan interest is deductible up to 100,000 a year – see what it is worth to you</p>
+    <div class="row2"><div class="field"><label for="tx-sal" data-t="tx_sal">Salary and bonus per year</label><input id="tx-sal" type="number" step="10000"></div>
+    <div class="field"><label for="tx-oth" data-t="tx_oth">Other income per year</label><input id="tx-oth" type="number" step="10000" value="0"></div></div>
+    <div class="row2"><div class="field"><label for="tx-sso" data-t="tx_sso">Social security paid per year</label><input id="tx-sso" type="number" step="500" value="9000"></div>
+    <div class="field"><label for="tx-ins" data-t="tx_ins">Life & health insurance, funds, other allowances</label><input id="tx-ins" type="number" step="5000" value="0"></div></div>
+    <div class="row2"><div class="field"><label for="tx-fam" data-t="tx_fam">Spouse, children and parents allowances</label><input id="tx-fam" type="number" step="30000" value="0"></div>
+    <div class="field"><label for="tx-yr" data-t="tx_yr">Tax year</label><select id="tx-yr"></select></div></div>
+    <p class="hint" data-t="tx_n">Uses the 2026 tax rates: 50% expense deduction (max 100,000), 60,000 personal allowance, then 0–35%. Joint borrowers share the 100,000 cap equally (Borrowers is set in Costs). Estimates only – rules can change; check with the Revenue Department.</p>
+    <p><button class="btn" id="tx-apply" data-t="tx_apply">Use this taxable income in Costs</button></p></div>
+  <div class="stack"><div id="tx-banner" class="banner good"></div><div class="tiles" id="tx-tiles"></div>
+    <div class="panel"><h2 data-t="tx_c">Tax saved each year</h2><div id="ch-tax"></div></div>
+    <div class="panel"><h2 data-t="tx_how">How to claim it</h2><ol class="steps" id="tx-steps"></ol></div></div>
+</section>
+<!-- BONUS -->
+<section class="view" id="v-bonus">
+  <div class="panel"><h2 data-t="bn_h">Got extra money?</h2><p class="sub" data-t="bn_s">A bonus, a gift or savings – pay down the loan, keep it safe or invest it?</p>
+    <div class="field"><label for="bn-amt" data-t="bn_amt">Amount</label><input id="bn-amt" type="number" step="10000" value="100000"></div>
+    <div class="row2"><div class="field"><label for="bn-dep" data-t="bn_depr">Savings account / deposit rate (%)</label><input id="bn-dep" type="number" step="0.1" value="1.5"></div>
+    <div class="field"><label for="bn-inv" data-t="bn_invr">Expected investment return (%)</label><input id="bn-inv" type="number" step="0.5" value="5"></div></div>
+    <div class="row2"><div class="field"><label for="bn-em" data-t="bn_eml">Emergency savings now</label><input id="bn-em" type="number" step="10000"></div>
+    <div class="field"><label for="bn-yrs" data-t="bn_yrs">Compare over (years)</label><input id="bn-yrs" type="number" min="1" max="40" value="10"></div></div>
+    <p class="hint" data-t="bn_n">Paying down the loan "earns" your loan rate with no risk, minus any tax refund you lose. Deposit interest is taxed 15%. Investments can also lose money. Prepaying part of a loan usually has no fee; closing or refinancing within 3 years often costs about 3%.</p></div>
+  <div class="stack"><div id="bn-banner" class="banner"></div><div class="tiles" id="bn-tiles"></div>
+    <div class="panel"><h2 data-t="bn_c">What each choice is worth after {n} years</h2><div id="ch-bonus"></div></div></div>
+</section>
+<!-- HOME VALUE -->
+<section class="view" id="v-value">
+  <div class="panel"><h2 data-t="hv_h">Home value & equity</h2><p class="sub" data-t="hv_s">What your home is worth, what you owe, and what is yours</p>
+    <div class="row2"><div class="field"><label for="hv-now" data-t="hv_now">Value today (estimate or appraisal)</label><input id="hv-now" type="number" step="50000"></div>
+    <div class="field"><label for="hv-g" data-t="hv_g">Price change per year (%)</label><input id="hv-g" type="number" step="0.5" value="2"></div></div>
+    <p><button class="btn" id="hv-log" data-t="hv_log">Save today's value to history</button></p>
+    <div class="secthead" data-t="hv_nw">Net worth (optional)</div>
+    <div class="row2"><div class="field"><label for="hv-assets" data-t="hv_assets">Savings and other assets</label><input id="hv-assets" type="number" step="10000" value="0"></div>
+    <div class="field"><label for="hv-debts" data-t="hv_debts">Other debts (car, cards…)</label><input id="hv-debts" type="number" step="10000" value="0"></div></div>
+    <ul class="hint" id="hv-hist" style="padding-left:18px"></ul></div>
+  <div class="stack"><div id="hv-banner" class="banner good"></div><div class="tiles" id="hv-tiles"></div>
+    <div class="panel"><h2 data-t="hv_c">Value, loan and your equity</h2><div id="ch-value"></div>
+      <div class="legend"><span><i style="background:var(--good)"></i><span data-t="hv_lv">Home value</span></span><span><i style="background:var(--bad)"></i><span data-t="hv_lb">Loan balance</span></span></div></div></div>
+</section>
+<!-- HOUSE HUNTING -->
+<section class="view wide" id="v-hunt">
+  <div class="panel"><h2 data-t="hh_h">House hunting board</h2><p class="sub" data-t="hh_s">Every home you are looking at, with its real monthly cost</p>
+    <p><button class="btn solid" id="hh-add" data-t="hh_add">+ Add a home</button> <select id="hh-sort" class="langsel" aria-label="Sort"><option value="score" data-t="hh_bys">Best match first</option><option value="month" data-t="hh_bym">Lowest monthly cost</option><option value="sqm" data-t="hh_byq">Lowest price per m²</option><option value="new" data-t="hh_byn">Newest</option></select></p>
+    <div id="hh-list" class="hhgrid"></div>
+    <p class="hint" data-t="hh_n">Monthly cost = installment with your current rate plan and down payment, plus common fee. "Can afford" uses your income and the bank's debt-to-income limit.</p></div>
+</section>
+<dialog id="hhdlg" class="dlg wide" aria-labelledby="hh-dh">
+  <h2 id="hh-dh" data-t="hh_edit">Home details</h2>
+  <div class="row2"><div class="field"><label for="hh-name" data-t="hh_name">Name / project</label><input id="hh-name" maxlength="60"></div>
+  <div class="field"><label for="hh-type" data-t="hh_type">Type</label><select id="hh-type"><option value="condo" data-t="hh_condo">Condo</option><option value="town" data-t="hh_town">Townhouse</option><option value="house" data-t="hh_house">House</option><option value="land" data-t="hh_land">Land</option></select></div></div>
+  <div class="row2"><div class="field"><label for="hh-price" data-t="hh_price">Price</label><input id="hh-price" type="number" step="50000"></div>
+  <div class="field"><label for="hh-size" data-t="hh_size">Size (m²)</label><input id="hh-size" type="number" step="1"></div></div>
+  <div class="row2"><div class="field"><label for="hh-fee" data-t="hh_fee">Common fee per month</label><input id="hh-fee" type="number" step="100" value="0"></div>
+  <div class="field"><label for="hh-beds" data-t="hh_beds">Bedrooms</label><input id="hh-beds" type="number" min="0" value="2"></div></div>
+  <div class="row2"><div class="field"><label for="hh-area" data-t="hh_area">Area / location</label><input id="hh-area" maxlength="60"></div>
+  <div class="field"><label for="hh-st" data-t="hh_st">Status</label><select id="hh-st"><option value="want" data-t="hh_want">Want to see</option><option value="seen" data-t="hh_seen">Visited</option><option value="offer" data-t="hh_offer">Made an offer</option><option value="no" data-t="hh_no">Not for us</option></select></div></div>
+  <div class="field"><label data-t="hh_rate">How much do we like it?</label><div class="stars" id="hh-stars" role="radiogroup"></div></div>
+  <div class="field"><label for="hh-link" data-t="hh_link">Listing link</label><input id="hh-link" type="url" maxlength="300" placeholder="https://"></div>
+  <div class="field"><label for="hh-notes" data-t="hh_notes">Notes (travel time, noise, flooding, school…)</label><textarea id="hh-notes" rows="3" maxlength="1000"></textarea></div>
+  <p><label class="btn"><span data-t="hh_photo">📷 Add photos</span><input id="hh-pf" type="file" accept="image/*" multiple hidden></label></p>
+  <div class="thumbs" id="hh-photos"></div>
+  <p class="wznav"><button class="btn" id="hh-del" data-t="vt_del">Delete</button><span class="spacer"></span><button class="btn" id="hh-use" data-t="hh_use">Use in my plan</button> <button class="btn solid" id="hh-save" data-t="hh_save">Save</button></p>
+</dialog>
+<!-- LETTERS -->
+<section class="view" id="v-letters">
+  <div class="panel"><h2 data-t="lt_h">Letters to the bank</h2><p class="sub" data-t="lt_s">Ready to send – fill in once, copy, print or share</p>
+    <div class="field"><label for="lt-type" data-t="lt_type">I want to</label><select id="lt-type"></select></div>
+    <div class="row2"><div class="field"><label for="lt-lang" data-t="lt_lang">Letter language</label><select id="lt-lang"><option value="th">ไทย</option><option value="en">English</option></select></div>
+    <div class="field"><label for="lt-bank" data-t="lt_bank">Bank</label><input id="lt-bank" maxlength="60"></div></div>
+    <div class="row2"><div class="field"><label for="lt-name" data-t="lt_name">Your full name</label><input id="lt-name" maxlength="80"></div>
+    <div class="field"><label for="lt-acc" data-t="lt_acc">Loan account number</label><input id="lt-acc" maxlength="30"></div></div>
+    <div class="row2"><div class="field"><label for="lt-phone" data-t="rp_phone">Phone</label><input id="lt-phone" maxlength="30"></div>
+    <div class="field"><label for="lt-amt" data-t="lt_amt">Amount (if any)</label><input id="lt-amt" type="number" step="10000"></div></div>
+    <p class="hint" data-t="lt_n">Your details stay on this device. Most banks accept letters at the branch, by e-mail or in their app's message centre – ask which they prefer.</p></div>
+  <div class="stack"><div class="panel"><h2 data-t="lt_prev">Your letter</h2><pre class="letter" id="lt-out" tabindex="0"></pre>
+    <p><button class="btn solid" id="lt-copy" data-t="lt_copy">Copy</button> <button class="btn" id="lt-share" data-t="lt_share">Share</button> <button class="btn" id="lt-mail" data-t="lt_mail">E-mail</button> <button class="btn" id="lt-print" data-t="lt_print">Print</button> <button class="btn" id="lt-ai" data-t="lt_ai" hidden>✦ Polish with AI</button> <span class="hint" id="lt-msg"></span></p></div></div>
+</section>
+<!-- HOME CARE -->
+<section class="view wide" id="v-care">
+  <div class="panel"><h2 data-t="hc_h">Home care calendar</h2><p class="sub" data-t="hc_s">Insurance, taxes, fees and upkeep – never miss one</p>
+    <div id="hc-list"></div>
+    <p><button class="btn" id="hc-add" data-t="hc_add">+ Add an item</button> <button class="btn" id="hc-sugg" data-t="hc_sugg">Add the usual items</button></p>
+    <p class="hint" data-t="hc_n">"Every" is in months (12 = yearly, 0 = once). Due items show on Home and, in the Android app, as phone reminders when you turn them on in Reminders.</p></div>
+  <div class="stack"><div class="tiles" id="hc-tiles"></div>
+    <div class="panel"><h2 data-t="hc_next">Coming up</h2><ul class="alerts" id="hc-next"></ul></div></div>
+</section>
+
+<!-- PAYOFF GOAL -->
+<section class="view" id="v-goal">
+  <div class="panel"><h2 data-t="gl_h">Debt-free by…</h2><p class="sub" data-t="gl_s">Pick the age you want to own your home outright – see the extra payment it takes</p>
+    <div class="row2"><div class="field"><label for="gl-age" data-t="gl_agen">Your age now</label><input id="gl-age" type="number" min="18" max="80" value="35"></div>
+    <div class="field"><label for="gl-tgt" data-t="gl_tgt">Debt-free at age</label><input id="gl-tgt" type="number" min="19" max="90" value="50"></div></div>
+    <input id="gl-range" type="range" min="19" max="90" value="50" aria-label="Debt-free at age" style="width:100%">
+    <p class="hint" data-t="gl_n">The extra is paid every month from now on top of your installment. Banks in Thailand usually want the loan finished by age 65–70.</p>
+    <p><button class="btn" id="gl-apply" data-t="gl_apply">Use this extra payment in my plan</button></p></div>
+  <div class="stack"><div id="gl-banner" class="banner good"></div><div class="tiles" id="gl-tiles"></div>
+    <div class="panel"><h2 data-t="gl_c">Loan balance by your age</h2><div id="ch-goal"></div>
+    <div class="legend"><span><i style="background:var(--chart-2)"></i><span data-t="gl_lnow">Now</span></span><span><i style="background:var(--good)"></i><span data-t="gl_lgoal">With the extra payment</span></span></div></div></div>
+</section>
+<!-- DEBT PAYOFF -->
+<section class="view wide" id="v-debts">
+  <div class="panel"><h2 data-t="db_h">Debt payoff planner</h2><p class="sub" data-t="db_s">Clear cards, car and personal loans in the best order – and raise the home loan you can get</p>
+    <div id="db-list"></div><p><button class="btn" id="db-add" data-t="db_add">+ Add a debt</button></p>
+    <div class="row2"><div class="field"><label for="db-extra" data-t="db_extra">Extra I can pay each month</label><input id="db-extra" type="number" step="500" value="3000"></div>
+    <div class="field"><label for="db-m" data-t="db_m">Method</label><select id="db-m"><option value="avalanche" data-t="db_av">Highest interest first (saves most)</option><option value="snowball" data-t="db_sn">Smallest balance first (quick wins)</option></select></div></div>
+    <p><button class="btn" id="db-use" data-t="db_use">Use these minimum payments as my other debts</button></p></div>
+  <div class="stack"><div id="db-banner" class="banner good"></div><div class="tiles" id="db-tiles"></div>
+    <div class="panel"><h2 data-t="db_o">Pay-off order</h2><ol class="steps" id="db-order"></ol></div></div>
+</section>
+<!-- RENTAL -->
+<section class="view" id="v-rental">
+  <div class="panel"><h2 data-t="rx_h">Buy to rent out</h2><p class="sub" data-t="rx_s">Rental yield, monthly cash flow and total return – is it worth it?</p>
+    <div class="row2"><div class="field"><label for="rt-rent" data-t="rx_rent">Rent per month</label><input id="rt-rent" type="number" step="500" value="15000"></div>
+    <div class="field"><label for="rt-vac" data-t="rx_vac">Empty months per year</label><input id="rt-vac" type="number" step="0.5" min="0" max="12" value="1"></div></div>
+    <div class="row2"><div class="field"><label for="rt-mgmt" data-t="rx_mgmt">Agent / management (% of rent)</label><input id="rt-mgmt" type="number" step="1" value="0"></div>
+    <div class="field"><label for="rt-maint" data-t="rx_maint">Repairs & furniture (% of price a year)</label><input id="rt-maint" type="number" step="0.1" value="0.5"></div></div>
+    <div class="row2"><div class="field"><label for="rt-tax" data-t="rx_tax">Your income tax rate on rent (%)</label><select id="rt-tax"><option value="0">0%</option><option value="0.05">5%</option><option value="0.1" selected>10%</option><option value="0.15">15%</option><option value="0.2">20%</option><option value="0.25">25%</option><option value="0.3">30%</option><option value="0.35">35%</option></select></div>
+    <div class="field"><label for="rt-up" data-t="rx_up">Rent increase per year (%)</label><input id="rt-up" type="number" step="0.5" value="2"></div></div>
+    <div class="row2"><div class="field"><label for="rt-g" data-t="rx_g">Price change per year (%)</label><input id="rt-g" type="number" step="0.5" value="2"></div>
+    <div class="field"><label for="rt-yrs" data-t="rx_yrs">Hold for (years)</label><input id="rt-yrs" type="number" min="1" max="40" value="10"></div></div>
+    <p class="hint" data-t="rx_n">Uses your plan's price, down payment and installments, the common fee and insurance from Living costs, and land tax for a second home. Rent is taxed after a 30% flat expense deduction. Estimates only.</p></div>
+  <div class="stack"><div id="rt-banner" class="banner"></div><div class="tiles" id="rt-tiles"></div>
+    <div class="panel"><h2 data-t="rx_c">Cash flow each year</h2><div id="ch-rental"></div></div></div>
+</section>
+<!-- INSPECTION -->
+<section class="view" id="v-inspect">
+  <div class="panel"><h2 data-t="in_h">Handover inspection</h2><p class="sub" data-t="in_s">Check the new home room by room before you sign for the keys – then send the defect list to the developer</p>
+    <div class="row2"><div class="field"><label for="in-proj" data-t="in_proj">Project / unit</label><input id="in-proj" maxlength="80"></div>
+    <div class="field"><label for="in-date" data-t="in_date">Inspection date</label><input id="in-date" type="date"></div></div>
+    <div class="row2"><div class="field"><label for="in-bed" data-t="in_bed">Bedrooms</label><input id="in-bed" type="number" min="0" max="8" value="2"></div>
+    <div class="field"><label for="in-bath" data-t="in_bath">Bathrooms</label><input id="in-bath" type="number" min="1" max="8" value="2"></div></div>
+    <p class="hint" data-t="in_n">Bring: a phone charger or socket tester, a torch, a coin or small stick for tapping tiles, masking tape to mark defects, and a bucket of water for drains. Go in daylight and after rain if you can.</p>
+    <div class="tiles" id="in-tiles"></div>
+    <p><button class="btn solid" id="in-rep" data-t="in_rep">Defect report</button> <button class="btn" id="in-copy" data-t="in_copy">Copy as text</button> <button class="btn" id="in-reset" data-t="in_reset">Start a new inspection</button> <span class="hint" id="in-msg"></span></p></div>
+  <div class="stack"><div id="in-areas"></div></div>
+  <div id="in-report" class="panel" hidden></div>
+</section>
+<!-- MOVING IN -->
+<section class="view" id="v-movein">
+  <div class="panel"><h2 data-t="mv_h">Moving-in checklist</h2><p class="sub" data-t="mv_s">Utilities, house registration, keys and address changes – dated from your transfer day</p>
+    <div class="row2"><div class="field"><label for="mv-day" data-t="mv_day">Transfer / key day</label><input id="mv-day" type="date"></div>
+    <div class="field"><label for="mv-kind" data-t="mv_kind">Home type</label><select id="mv-kind"><option value="condo" data-t="hh_condo">Condo</option><option value="house" data-t="hh_house">House</option></select></div></div>
+    <label class="chk"><input type="checkbox" id="mv-fgn"> <span data-t="mv_fgn">I am a foreigner</span></label>
+    <p class="hint" data-t="mv_n">MEA serves Bangkok, Nonthaburi and Samut Prakan; PEA the rest of Thailand. Water: MWA in Bangkok area, PWA elsewhere. Rules and offices can change – check before you go.</p>
+    <div class="prog" style="margin-top:8px"><b id="mv-prog"></b></div><p class="hint num" id="mv-pt"></p></div>
+  <div class="stack"><div class="panel"><ul class="mvlist" id="mv-list"></ul></div></div>
+</section>
+<!-- RENOVATION -->
+<section class="view wide" id="v-reno">
+  <div class="panel"><h2 data-t="rn_h">Renovation & fit-out budget</h2><p class="sub" data-t="rn_s">Quotes, what is paid and how to pay for the rest</p>
+    <div id="rn-list"></div><p><button class="btn" id="rn-add" data-t="rn_add">+ Add a job</button> <button class="btn" id="rn-sugg" data-t="rn_sugg">Add common jobs</button></p>
+    <div class="secthead" data-t="rn_fin">Paying for it</div>
+    <div class="row2"><div class="field"><label for="rn-cash" data-t="rn_cash">Cash I can use</label><input id="rn-cash" type="number" step="10000" value="100000"></div>
+    <div class="field"><label for="rn-rate" data-t="rn_rate">Top-up / renovation loan rate (%)</label><input id="rn-rate" type="number" step="0.1" value="6.5"></div></div>
+    <div class="field"><label for="rn-yrs" data-t="rn_yrs">Loan years</label><input id="rn-yrs" type="number" min="1" max="30" value="10"></div></div>
+  <div class="stack"><div id="rn-banner" class="banner"></div><div class="tiles" id="rn-tiles"></div>
+    <div class="panel"><h2 data-t="rn_c">Budget by room</h2><div id="ch-reno"></div></div></div>
+</section>
+<!-- CALENDAR -->
+<section class="view" id="v-cal">
+  <div class="panel"><h2 data-t="cl_h">Add dates to your calendar</h2><p class="sub" data-t="cl_s">Every payment and important date in Google Calendar, your phone or Outlook – with a reminder the day before</p>
+    <div class="chklist">
+      <label class="chk"><input type="checkbox" id="cl-pay" checked> <span data-t="cl_pay">Monthly payments (next 24)</span></label>
+      <label class="chk"><input type="checkbox" id="cl-rate" checked> <span data-t="cl_rate">Rate changes and promotion end</span></label>
+      <label class="chk"><input type="checkbox" id="cl-care" checked> <span data-t="cl_care">Home care items</span></label>
+      <label class="chk"><input type="checkbox" id="cl-jr" checked> <span data-t="cl_jr">Buying journey steps</span></label>
+      <label class="chk"><input type="checkbox" id="cl-mv" checked> <span data-t="cl_mv">Moving-in tasks</span></label>
+      <label class="chk"><input type="checkbox" id="cl-tax" checked> <span data-t="cl_tax">Tax filing (interest certificate and deadline)</span></label></div>
+    <p><button class="btn solid" id="cl-dl" data-t="cl_dl">⬇ Download calendar file (.ics)</button> <span class="hint" id="cl-msg"></span></p>
+    <ol class="steps hint" id="cl-how"></ol></div>
+  <div class="stack"><div class="panel"><h2 data-t="cl_prev">What will be added</h2><ul class="alerts" id="cl-list"></ul></div></div>
+</section>
+<!-- HEALTH -->
+<section class="view" id="v-health">
+  <div class="panel"><h2 data-t="hs_h">Loan health score</h2><p class="sub" data-t="hs_s">One number for how healthy your home loan is – and what would raise it</p>
+    <div class="hs-ring"><div id="hs-ring"></div><div id="hs-num"></div></div>
+    <p id="hs-grade" style="text-align:center;font-weight:700;font-size:18px;margin:6px 0 0"></p></div>
+  <div class="stack"><div class="panel"><h2 data-t="hs_top">Top 3 things to do</h2><ol class="steps" id="hs-top"></ol></div>
+    <div class="panel"><h2 data-t="hs_parts">How the score is made</h2><div id="hs-parts"></div></div></div>
+</section>
+
+<!-- FAMILY SYNC -->
+<section class="view" id="v-sync">
+  <div class="panel"><h2 data-t="fs_h">Family sync</h2><p class="sub" data-t="fs_s">Co-borrowers and family see the same plan on their own phones</p>
+    <div id="fs-live" hidden>
+      <div class="secthead" data-t="fs_live">Live sync</div>
+      <p class="hint" data-t="fs_live_n">Everyone you share this planner with in Claude sees the same plan. Changes are sent automatically.</p>
+      <div class="field"><label for="fs-name" data-t="fs_name">Your name (shown to family)</label><input id="fs-name" maxlength="30"></div>
+      <label class="chk"><input type="checkbox" id="fs-on"> <span data-t="fs_on">Keep this device in sync</span></label>
+      <p><button class="btn solid" id="fs-push" data-t="fs_push">Send my plan now</button> <button class="btn" id="fs-pull" data-t="fs_pull">Get the family plan</button></p>
+      <p class="hint" id="fs-status"></p></div>
+    <div class="secthead" data-t="fs_code">Share by link or code</div>
+    <p class="hint" data-t="fs_code_n">Works in every version – the website, Android and Windows apps. Send the link in LINE or WhatsApp; the other person opens it, or pastes the code under “Import”.</p>
+    <p><button class="btn solid" id="fs-make" data-t="fs_make">Create share link</button> <button class="btn" id="fs-share" data-t="lt_share" hidden>Share</button> <button class="btn" id="fs-copy" data-t="lt_copy" hidden>Copy</button></p>
+    <textarea id="fs-out" rows="3" readonly hidden aria-label="Share link"></textarea>
+    <div class="field" style="margin-top:12px"><label for="fs-in" data-t="fs_in">Import a code or link</label><textarea id="fs-in" rows="3"></textarea></div>
+    <p><button class="btn" id="fs-imp" data-t="fs_imp">Import</button> <span class="hint" id="fs-msg"></span></p>
+    <p class="hint" data-t="fs_n">The link contains your plan’s numbers (not document photos). Send it only to people you trust. Importing replaces the plan on that device – it keeps its own language, PIN and photos.</p></div>
+  <div class="stack"><div class="panel"><h2 data-t="fs_who">What is shared</h2><ul class="hint" id="fs-what" style="padding-left:18px"></ul></div></div>
+</section>
+<!-- APP LOCK -->
+<section class="view" id="v-lock">
+  <div class="panel"><h2 data-t="lk_h7">App lock</h2><p class="sub" data-t="lk_s7">Ask for a PIN or fingerprint when the planner opens</p>
+    <div id="lk-off"><div class="row2"><div class="field"><label for="lk-p1" data-t="lk_p1">New PIN (4–8 digits)</label><input id="lk-p1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></div>
+    <div class="field"><label for="lk-p2" data-t="lk_p2">Repeat PIN</label><input id="lk-p2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></div></div>
+    <p><button class="btn solid" id="lk-set" data-t="lk_set">Turn on app lock</button></p></div>
+    <div id="lk-on" hidden><p class="banner good" data-t="lk_is_on">App lock is on.</p>
+      <div class="field"><label for="lk-after" data-t="lk_after">Lock again after leaving the app</label><select id="lk-after"><option value="0" data-t="lk_now">Immediately</option><option value="60" data-t="lk_1m">After 1 minute</option><option value="300" data-t="lk_5m">After 5 minutes</option><option value="900" data-t="lk_15m">After 15 minutes</option></select></div>
+      <label class="chk" id="lk-bio-l" hidden><input type="checkbox" id="lk-bio"> <span data-t="lk_bio">Unlock with fingerprint / face</span></label>
+      <p><button class="btn" id="lk-lock" data-t="lk_lock">Lock now</button> <button class="btn" id="lk-change" data-t="lk_change">Change PIN</button> <button class="btn" id="lk-offb" data-t="lk_offb">Turn off</button></p></div>
+    <p class="hint" id="lk-msg"></p>
+    <p class="hint" data-t="lk_n">The lock keeps other people who use this phone or computer out of your plan. It is not encryption. If you forget the PIN, the only way back in is to erase this device’s data – keep a backup.</p></div>
+</section>
+<div id="lockscr" hidden role="dialog" aria-modal="true" aria-labelledby="ls-t">
+  <div class="ls-box"><div class="ls-logo">🏠</div><h2 id="ls-t">Home Loan Planner</h2><p data-t="ls_enter">Enter your PIN</p>
+    <div class="ls-dots" id="ls-dots" aria-live="polite"></div>
+    <input id="ls-pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN">
+    <div class="ls-pad" id="ls-pad"></div>
+    <p class="ls-msg" id="ls-msg" aria-live="assertive"></p>
+    <p><button class="btn" id="ls-bio" hidden data-t="ls_bio">Use fingerprint</button> <button class="linkbtn" id="ls-forgot" data-t="ls_forgot">Forgot PIN?</button></p></div>
+</div>
+<!-- BANK APPLICATIONS -->
+<section class="view wide" id="v-apps">
+  <div class="panel"><h2 data-t="ap_h7">Bank applications</h2><p class="sub" data-t="ap_s7">Apply to two or three banks, track each one, and pick the best final offer</p>
+    <p><button class="btn solid" id="ap-add" data-t="ap_add">+ Add a bank application</button></p>
+    <div id="ap-list" class="aplist"></div></div>
+  <div class="panel" id="ap-cmpp"><h2 data-t="ap_cmp">Compare the offers</h2><div class="scroll" id="ap-cmp"></div><p class="hint" data-t="ap_cmp_n">3-year cost = installments for the first 3 years plus fees and insurance the bank requires. Lower is better.</p></div>
+</section>
+<dialog id="apdlg" class="dlg wide" aria-labelledby="ap-dh">
+  <h2 id="ap-dh" data-t="ap_edit">Bank application</h2>
+  <div class="row2"><div class="field"><label for="ap-bank" data-t="lt_bank">Bank</label><input id="ap-bank" list="ap-banks" maxlength="60"><datalist id="ap-banks"></datalist></div>
+  <div class="field"><label for="ap-stage" data-t="ap_stage">Stage</label><select id="ap-stage"></select></div></div>
+  <div class="row2"><div class="field"><label for="ap-off" data-t="ap_off">Loan officer</label><input id="ap-off" maxlength="60"></div>
+  <div class="field"><label for="ap-tel" data-t="rp_phone">Phone</label><input id="ap-tel" type="tel" maxlength="30"></div></div>
+  <div class="row2"><div class="field"><label for="ap-date" data-t="ap_date">Applied on</label><input id="ap-date" type="date"></div>
+  <div class="field"><label for="ap-until" data-t="ap_until">Offer valid until</label><input id="ap-until" type="date"></div></div>
+  <div class="secthead" data-t="ap_offer">The offer</div>
+  <div class="row2"><div class="field"><label for="ap-amt" data-t="ap_amt">Approved amount</label><input id="ap-amt" type="number" step="10000"></div>
+  <div class="field"><label for="ap-yrs" data-t="ap_yrs">Years</label><input id="ap-yrs" type="number" min="1" max="40"></div></div>
+  <div class="row4"><div class="field"><label for="ap-r1" data-t="ap_r1">Year 1 %</label><input id="ap-r1" type="number" step="0.01"></div><div class="field"><label for="ap-r2" data-t="ap_r2">Year 2 %</label><input id="ap-r2" type="number" step="0.01"></div><div class="field"><label for="ap-r3" data-t="ap_r3">Year 3 %</label><input id="ap-r3" type="number" step="0.01"></div><div class="field"><label for="ap-r4" data-t="ap_r4">After %</label><input id="ap-r4" type="number" step="0.01"></div></div>
+  <div class="row2"><div class="field"><label for="ap-fee" data-t="ap_fee">Fees (appraisal, other)</label><input id="ap-fee" type="number" step="500" value="0"></div>
+  <div class="field"><label for="ap-ins" data-t="ap_ins">Insurance the bank requires (MRTA)</label><input id="ap-ins" type="number" step="1000" value="0"></div></div>
+  <div class="field"><label for="ap-notes" data-t="hh_notes">Notes</label><textarea id="ap-notes" rows="2" maxlength="800"></textarea></div>
+  <p class="wznav"><button class="btn" id="ap-del" data-t="vt_del">Delete</button><span class="spacer"></span><button class="btn" id="ap-cancel" data-t="cancel">Cancel</button> <button class="btn solid" id="ap-save" data-t="hh_save">Save</button></p>
+</dialog>
+<!-- YEARLY STATEMENT -->
+<section class="view" id="v-stmt">
+  <div class="panel"><h2 data-t="st_h7">Yearly loan statement</h2><p class="sub" data-t="st_s">Everything you paid in a year – for your records and your tax return</p>
+    <div class="field"><label for="st-yr" data-t="tx_yr">Year</label><select id="st-yr"></select></div>
+    <p class="hint" data-t="st_n">Uses the payments you logged in the Tracker, and your plan for months you did not log. Your bank’s own statement and interest certificate are the official records.</p>
+    <p><button class="btn solid" id="st-print" data-t="st_print">Print / save as PDF</button></p></div>
+  <div class="stack"><div class="panel stmt" id="st-doc"></div></div>
+</section>
+<!-- MRTA -->
+<section class="view" id="v-mrta">
+  <div class="panel"><h2 data-t="mr_h">MRTA or life insurance?</h2><p class="sub" data-t="mr_s">Is the bank’s loan insurance worth it? Compare it with a term life policy</p>
+    <div class="row2"><div class="field"><label for="mr-prem" data-t="mr_prem">MRTA premium (one payment, from the bank’s quote)</label><input id="mr-prem" type="number" step="1000"></div>
+    <div class="field"><label for="mr-cov" data-t="mr_cov">MRTA covers (years)</label><input id="mr-cov" type="number" min="1" max="40" value="20"></div></div>
+    <label class="chk"><input type="checkbox" id="mr-fin" checked> <span data-t="mr_fin">Premium is added to the loan</span></label>
+    <div class="row2"><div class="field"><label for="mr-disc" data-t="mr_disc">Rate discount if I take MRTA (%)</label><input id="mr-disc" type="number" step="0.05" value="0.25"></div>
+    <div class="field"><label for="mr-dy" data-t="mr_dy">Discount for (years)</label><input id="mr-dy" type="number" min="0" max="40" value="3"></div></div>
+    <div class="row2"><div class="field"><label for="mr-life" data-t="mr_life">Term life premium per year (same cover)</label><input id="mr-life" type="number" step="500"></div>
+    <div class="field"><label for="mr-tax" data-t="mr_tax">My income tax rate</label><select id="mr-tax"><option value="0">0%</option><option value="0.05">5%</option><option value="0.1" selected>10%</option><option value="0.15">15%</option><option value="0.2">20%</option><option value="0.25">25%</option><option value="0.3">30%</option><option value="0.35">35%</option></select></div></div>
+    <p class="hint" data-t="mr_n">MRTA pays the bank what you still owe, so the cover shrinks every year. A term life policy pays your family the full amount, and life premiums for policies of 10 years or more can be deducted from tax (up to 100,000 a year). MRTA is optional: a bank cannot make it a condition of the loan, but it may offer a lower rate with it. Get real quotes – these are estimates.</p></div>
+  <div class="stack"><div id="mr-banner" class="banner"></div><div class="tiles" id="mr-tiles"></div>
+    <div class="panel"><h2 data-t="mr_c">Who is protected</h2><div id="ch-mrta"></div><div class="legend"><span><i style="background:var(--accent)"></i><span data-t="mr_lm">MRTA cover (pays the bank)</span></span><span><i style="background:var(--good)"></i><span data-t="mr_ll">Term life cover (pays your family)</span></span></div></div></div>
+</section>
+<!-- SCHEMES -->
+<section class="view wide" id="v-schemes">
+  <div class="panel"><h2 data-t="sc_h7">Government schemes for you</h2><p class="sub" data-t="sc_s7">Fee cuts, loan rules and special loans in Thailand – checked against your plan</p>
+    <div class="row3"><label class="chk"><input type="checkbox" id="sc-thai" checked> <span data-t="sc_thai">I am a Thai citizen</span></label><label class="chk"><input type="checkbox" id="sc-first" checked> <span data-t="sc_first">This is my first home</span></label><label class="chk"><input type="checkbox" id="sc-new"> <span data-t="sc_newh">Brand-new home from a developer</span></label></div>
+    <p class="hint" id="sc-asof"></p></div>
+  <div id="sc-list" class="sclist"></div>
+</section>
+<!-- CO-BORROWER SPLIT -->
+<section class="view" id="v-split">
+  <div class="panel"><h2 data-t="sp_h7">Co-borrower split</h2><p class="sub" data-t="sp_s7">Who paid what, everyone’s fair share and who owes whom</p>
+    <div id="sp-people"></div><p><button class="btn" id="sp-addp" data-t="fb_addp">+ Add a person</button> <button class="btn" id="sp-byinc" data-t="sp_byinc">Shares by income</button></p>
+    <div class="secthead" data-t="sp_led">Payments</div>
+    <div class="row3"><div class="field"><label for="sp-who" data-t="sp_who">Paid by</label><select id="sp-who"></select></div><div class="field"><label for="sp-amt" data-t="sl_amt">Amount</label><input id="sp-amt" type="number" step="100"></div><div class="field"><label for="sp-what" data-t="sp_what">For</label><select id="sp-what"><option value="inst" data-t="sp_inst">Installment</option><option value="down" data-t="sp_down">Down payment</option><option value="fees" data-t="sp_fees">Fees & taxes</option><option value="home" data-t="sp_home">Repairs & furniture</option><option value="other" data-t="sp_other">Other</option></select></div></div>
+    <p><button class="btn solid" id="sp-add" data-t="sp_add">Add payment</button> <button class="btn" id="sp-imp" data-t="sp_imp">Add Tracker payments for this person</button></p>
+    <ul class="hint" id="sp-led" style="padding-left:18px;max-height:260px;overflow:auto"></ul></div>
+  <div class="stack"><div id="sp-banner" class="banner"></div><div class="tiles" id="sp-tiles"></div>
+    <div class="panel"><h2 data-t="sp_settle">To settle up</h2><ul class="alerts" id="sp-settle"></ul></div></div>
+</section>
+<!-- UPGRADE -->
+<section class="view" id="v-upgrade">
+  <div class="panel"><h2 data-t="ug_h">Sell and buy a bigger home</h2><p class="sub" data-t="ug_s">What you get from selling, what you owe the tax office, and the new loan</p>
+    <div class="secthead" data-t="ug_sell">Selling my home</div>
+    <div class="row2"><div class="field"><label for="ug-sp" data-t="ug_sp">Sale price</label><input id="ug-sp" type="number" step="50000"></div><div class="field"><label for="ug-ap" data-t="ug_ap">Official appraisal value</label><input id="ug-ap" type="number" step="50000"></div></div>
+    <div class="row2"><div class="field"><label for="ug-held" data-t="ug_held">Years owned</label><input id="ug-held" type="number" min="0" step="1" value="3"></div><div class="field"><label for="ug-agent" data-t="ug_agent">Agent fee (%)</label><input id="ug-agent" type="number" step="0.5" value="3"></div></div>
+    <label class="chk"><input type="checkbox" id="ug-reg" checked> <span data-t="ug_reg">My name has been in its house registration for 1 year or more</span></label>
+    <div class="row2"><div class="field"><label for="ug-owe" data-t="ug_owe">Loan still owed</label><input id="ug-owe" type="number" step="10000"></div><div class="field"><label for="ug-pen" data-t="ug_pen">Early-repayment penalty (%)</label><input id="ug-pen" type="number" step="0.5" value="0"></div></div>
+    <div class="row2"><div class="field"><label for="ug-tsplit" data-t="ug_tsplit">I pay this share of the transfer fee (%)</label><input id="ug-tsplit" type="number" min="0" max="100" step="50" value="50"></div><div class="field"><label for="ug-buyer" data-t="ug_buyer">Buyer gets the 0.01% fee cut</label><select id="ug-buyer"><option value="1" data-t="yes">Yes</option><option value="0" data-t="no">No</option></select></div></div>
+    <div class="secthead" data-t="ug_buy">Buying the new home</div>
+    <div class="row2"><div class="field"><label for="ug-np" data-t="ug_np">New home price</label><input id="ug-np" type="number" step="100000"></div><div class="field"><label for="ug-cash" data-t="ug_cash">Extra cash I add</label><input id="ug-cash" type="number" step="10000" value="0"></div></div>
+    <div class="row2"><div class="field"><label for="ug-yrs" data-t="ug_yrs">New loan years</label><input id="ug-yrs" type="number" min="1" max="40" value="30"></div><div class="field"><label for="ug-bridge" data-t="ug_bridge">Months paying both loans (buy before selling)</label><input id="ug-bridge" type="number" min="0" max="24" value="0"></div></div>
+    <p class="hint" data-t="ug_n">Seller taxes: withholding income tax on the appraisal value (expense deduction by years owned), specific business tax 3.3% if sold within 5 years unless your name was in the house registration for a year, otherwise stamp duty 0.5%. Uses your current rate plan for the new loan. Estimates – the land office calculates the exact tax.</p></div>
+  <div class="stack"><div id="ug-banner" class="banner"></div><div class="tiles" id="ug-tiles"></div>
+    <div class="panel"><h2 data-t="ug_c">Where the sale money goes</h2><div id="ch-upg"></div></div></div>
+</section>
+
+<!-- SCENARIOS -->
+<section class="view wide" id="v-scen">
+  <div class="panel"><h2 data-t="sn_h">Compare scenarios</h2><p class="sub" data-t="sn_s">Save versions of your plan – “Condo now”, “House in 2 years” – and compare them side by side</p>
+    <div class="row3"><div class="field"><label for="sn-name" data-t="sn_name">Name for the current plan</label><input id="sn-name" maxlength="40"></div><div class="field" style="align-self:end"><button class="btn solid" id="sn-save" data-t="sn_save">Save as scenario</button></div></div>
+    <div id="sn-list" class="snlist"></div><p class="hint" data-t="sn_n">Tick up to 4 to compare. Your current plan is always shown first.</p></div>
+  <div class="panel"><h2 data-t="sn_cmp">Side by side</h2><div class="scroll" id="sn-cmp"></div></div>
+  <div class="panel"><h2 data-t="sn_c">Loan balance over time</h2><div id="ch-scen"></div><div class="legend" id="sn-leg"></div></div>
+</section>
+<!-- RATE OUTLOOK -->
+<section class="view" id="v-outlook">
+  <div class="panel"><h2 data-t="ol_h">Interest rate outlook</h2><p class="sub" data-t="ol_s">The Bank of Thailand policy rate – and what a cut or a hike would do to your payments</p>
+    <div class="tiles" id="ol-tiles"></div>
+    <div class="secthead" data-t="ol_what">What if the policy rate changes?</div>
+    <div class="field"><label for="ol-chg" id="ol-chg-l" data-t="ol_chg">Change</label><input id="ol-chg" type="range" min="-1.5" max="2" step="0.25" value="0.5" style="width:100%"></div>
+    <div class="row2"><div class="field"><label for="ol-pt" data-t="ol_pt">How much banks pass on to MRR (%)</label><input id="ol-pt" type="number" min="0" max="150" step="10" value="70"></div>
+    <div class="field"><label for="ol-fix" data-t="ol_fix">My rate is fixed for (more years)</label><input id="ol-fix" type="number" min="0" max="10" step="1"></div></div>
+    <p class="hint" data-t="ol_n">Floating home-loan rates follow MRR, which banks move after policy-rate changes – usually by less, and some weeks later. Fixed or promotion years are not affected. This is a what-if, not a forecast.</p></div>
+  <div class="stack"><div id="ol-banner" class="banner"></div><div class="tiles" id="ol-res"></div>
+    <div class="panel"><h2 data-t="ol_grid">Your installment at different rates</h2><div class="scroll" id="ol-grid"></div></div>
+    <div class="panel"><h2 data-t="ol_hist">Policy rate history</h2><div id="ch-policy"></div><p class="hint" id="ol-src"></p></div></div>
+</section>
+<dialog id="srchdlg" class="dlg srch" aria-labelledby="sr-h">
+  <h2 id="sr-h" class="sr-only" data-t="sr_h">Search</h2>
+  <div class="srbox"><span aria-hidden="true">🔍</span><input id="sr-in" type="search" autocomplete="off" data-tp="sr_ph" placeholder="Search tools – tax, refinance, ค่าโอน…" aria-label="Search" aria-controls="sr-list"></div>
+  <ul id="sr-list" class="srlist" role="listbox" aria-label="Results"></ul>
+  <p class="hint" data-t="sr_tip">Tip: press / or Ctrl+K anywhere to search.</p>
+</dialog>
+<!-- FOREIGN BUYER -->
+<section class="view" id="v-foreign">
+  <div class="stack">
+    <div class="panel"><h2 data-t="fo_h">Buying as a foreigner</h2><p class="sub" data-t="fo_s">What a non-Thai buyer can own, how to bring the money in, and what it costs</p>
+      <div class="field"><label for="fo-who" data-t="fo_who">I am buying as</label><select id="fo-who"><option value="thai" data-t="fo_thai">A Thai national</option><option value="foreign" data-t="fo_for">A foreigner</option><option value="spouse" data-t="fo_sp">A foreigner married to a Thai</option></select></div>
+      <div id="fo-banner" class="banner"></div>
+      <ul class="facts" id="fo-facts"></ul><p class="hint" data-t="fo_law">General information, not legal advice. Laws change – check with the Land Office or a Thai lawyer before you pay.</p></div>
+    <div class="panel"><h2 data-t="fo_q">Is there foreign quota left?</h2><p class="sub" data-t="fo_qs">Ask the condo’s juristic office for these numbers (they are in square metres, not units)</p>
+      <div class="row3"><div class="field"><label for="fo-tot" data-t="fo_tot">Total floor area of all units (m²)</label><input id="fo-tot" type="number" min="0" step="10"></div>
+      <div class="field"><label for="fo-used" data-t="fo_used">Already owned by foreigners (m²)</label><input id="fo-used" type="number" min="0" step="10"></div>
+      <div class="field"><label for="fo-unit" data-t="fo_unit">Your unit (m²)</label><input id="fo-unit" type="number" min="0" step="1"></div></div>
+      <div id="fo-qres"></div></div>
+  </div>
+  <div class="stack">
+    <div class="panel"><h2 data-t="fo_m">Bringing the money in</h2><p class="sub" data-t="fo_ms">Freehold condo money must come from abroad in foreign currency</p>
+      <div class="row3"><div class="field"><label for="fo-cur" data-t="fo_cur">Currency you send</label><select id="fo-cur"></select></div>
+      <div class="field"><label for="fo-rate" id="fo-rate-l">THB per 1 unit</label><input id="fo-rate" type="number" min="0" step="0.0001"></div>
+      <div class="field"><label for="fo-n" data-t="fo_n">Number of transfers</label><input id="fo-n" type="number" min="1" max="12" step="1" value="1"></div></div>
+      <p><button class="btn" id="fo-live" data-t="fo_live">Get today's rate</button> <span class="hint" id="fo-fxmsg"></span></p>
+      <div class="tiles" id="fo-tiles"></div><div id="fo-fet" class="banner"></div>
+      <div class="secthead" data-t="fo_purp">Write this as the purpose of the transfer</div>
+      <div class="field"><label for="fo-proj" data-t="fo_proj">Condo name, unit and floor</label><input id="fo-proj" maxlength="80"></div>
+      <div class="field"><label for="fo-name" data-t="fo_name">Your full name as in your passport</label><input id="fo-name" maxlength="80"></div>
+      <pre class="purp" id="fo-purp"></pre><button class="btn" id="fo-copy" data-t="fo_copy">Copy</button> <span class="hint" id="fo-cmsg"></span></div>
+    <div class="panel"><h2 data-t="fo_fees">Fees for you</h2><div class="tiles" id="fo-fee"></div><p class="hint" id="fo-feen"></p></div>
+    <div class="panel"><h2 data-t="fo_cl">Foreign buyer checklist</h2><ul class="checks" id="fo-cl"></ul></div>
+  </div>
+</section>
+<!-- TITLE DEED -->
+<section class="view" id="v-deed">
+  <div class="stack">
+    <div class="panel"><h2 data-t="de_h">Title deed checker</h2><p class="sub" data-t="de_s">Take a photo of the land title (front and back) – or pick the type – to see what it means and what to check</p>
+      <p id="de-ai"><label class="btn solid" id="de-shot-l"><span data-t="de_shot">📷 Read a title deed photo</span><input id="de-shot" type="file" accept="image/*" multiple hidden></label> <span class="hint" id="de-msg"></span></p>
+      <p class="hint" data-t="de_priv">The photo is read once and not saved. Names and ID numbers are not kept.</p>
+      <div class="field"><label for="de-type" data-t="de_type">Document type</label><select id="de-type"></select></div>
+      <div id="de-card"></div></div>
+    <div class="panel"><h2 data-t="de_area">Land area</h2>
+      <div class="row3"><div class="field"><label for="de-rai" data-t="de_rai">Rai</label><input id="de-rai" type="number" min="0" step="1"></div>
+      <div class="field"><label for="de-ngan" data-t="de_ngan">Ngan</label><input id="de-ngan" type="number" min="0" max="3" step="1"></div>
+      <div class="field"><label for="de-wa" data-t="de_wa">Square wa</label><input id="de-wa" type="number" min="0" step="0.1"></div></div>
+      <div class="tiles" id="de-atiles"></div><p class="hint" data-t="de_an">1 rai = 4 ngan = 400 square wa = 1,600 m². 1 square wa = 4 m².</p></div>
+  </div>
+  <div class="stack"><div class="panel" id="de-read" hidden><h2 data-t="de_found">What the photo shows</h2><div id="de-out"></div></div>
+    <div class="panel"><h2 data-t="de_cl">Check at the Land Office before paying</h2><ul class="checks" id="de-cl"></ul></div></div>
+</section>
+<!-- LOCATION -->
+<section class="view wide" id="v-loc">
+  <div class="stack">
+    <div class="panel"><h2 data-t="lo_h">Location score</h2><p class="sub" data-t="lo_s">How close is the home to the train, and what will the daily trip cost?</p>
+      <div class="field"><label for="lo-home" data-t="lo_home">Home – paste a Google Maps link or “latitude, longitude”</label><input id="lo-home" placeholder="13.7151, 100.5913"></div>
+      <p><button class="btn" id="lo-gps" data-t="lo_gps">📍 Use where I am now</button> <select id="lo-hst" aria-label="Station"></select> <span class="hint" id="lo-msg"></span></p>
+      <div class="field"><label for="lo-work" data-t="lo_work">Work or school – link, coordinates or a station</label><input id="lo-work" placeholder="13.7456, 100.5346"></div>
+      <p><select id="lo-wst" aria-label="Station"></select></p>
+      <div class="row3"><div class="field"><label for="lo-mode" data-t="lo_mode">I usually travel by</label><select id="lo-mode"><option value="rail" data-t="lo_rail">Train (BTS/MRT)</option><option value="car" data-t="lo_car">Car</option><option value="moto" data-t="lo_moto">Motorbike</option><option value="bus" data-t="lo_bus">Bus / van</option></select></div>
+      <div class="field"><label for="lo-days" data-t="lo_days">Days a month</label><input id="lo-days" type="number" min="0" max="31" value="22"></div>
+      <div class="field"><label for="lo-trip" data-t="lo_trip">Cost of one trip (THB, blank = estimate)</label><input id="lo-trip" type="number" min="0" step="1"></div></div>
+      <div class="secthead" data-t="lo_area">The area (tick what is true)</div><div class="checks2" id="lo-chk"></div></div>
+    <div class="panel"><h2 data-t="lo_save">Save to a home you are looking at</h2><div class="row2"><div class="field"><label for="lo-hh" data-t="lo_hh">Home</label><select id="lo-hh"></select></div><div class="field" style="align-self:end"><button class="btn" id="lo-hsave" data-t="lo_hsave">Save location</button></div></div><div class="scroll" id="lo-hlist"></div></div>
+  </div>
+  <div class="stack"><div id="lo-banner" class="banner"></div><div class="tiles" id="lo-tiles"></div>
+    <div class="panel"><h2 data-t="lo_near">Nearest stations</h2><div id="lo-near"></div></div>
+    <div class="panel"><h2 data-t="lo_map">Map</h2><div id="lo-map" class="lomap"></div><p class="hint"><span data-t="lo_osm">Station locations © OpenStreetMap contributors (ODbL). Distances are straight-line estimates.</span></p></div></div>
+</section>
+<!-- STATEMENT IMPORT -->
+<section class="view" id="v-stmtimp">
+  <div class="stack"><div class="panel"><h2 data-t="si_h">Import a bank statement</h2><p class="sub" data-t="si_s">Photos or screenshots of your home-loan statement or the bank app – the planner reads the balance, rate and payments</p>
+      <p id="si-ai"><label class="btn solid"><span data-t="si_pick">📄 Choose statement pages</span><input id="si-files" type="file" accept="image/*" multiple hidden></label> <span class="hint" id="si-msg"></span></p>
+      <p class="hint" data-t="si_pdf">Got a PDF? Take screenshots of its pages first. Up to 8 pages.</p>
+      <div class="secthead" data-t="si_man">Or type it in</div>
+      <div class="row3"><div class="field"><label for="si-date" data-t="si_date">Statement date</label><input id="si-date" type="date"></div>
+      <div class="field"><label for="si-bal" data-t="si_bal">Balance owed (THB)</label><input id="si-bal" type="number" min="0" step="100"></div>
+      <div class="field"><label for="si-rate" data-t="si_rate">Rate now (%)</label><input id="si-rate" type="number" min="0" max="30" step="0.01"></div></div></div></div>
+  <div class="stack"><div id="si-banner" class="banner"></div><div class="tiles" id="si-tiles"></div>
+    <div class="panel" id="si-rows-p" hidden><h2 data-t="si_rows">Payments found</h2><div class="scroll" id="si-rows"></div><p><button class="btn solid" id="si-log" data-t="si_log">Add ticked payments to my tracker</button></p></div>
+    <div class="panel"><p><button class="btn" id="si-userate" data-t="si_userate">Use this rate in my plan from now</button> <span class="hint" id="si-amsg"></span></p></div></div>
+</section>
+<!-- BILLS -->
+<section class="view wide" id="v-bills">
+  <div class="stack">
+    <div class="panel"><h2 data-t="bl_h">Bills &amp; utilities</h2><p class="sub" data-t="bl_s">Electricity, water, internet, common fee… one list, with reminders and a fair split</p>
+      <div class="row3"><div class="field"><label for="bl-month" data-t="bl_month">Month</label><input id="bl-month" type="month"></div></div>
+      <div id="bl-list"></div>
+      <p><button class="btn" id="bl-add" data-t="bl_add">+ Add a bill</button> <button class="btn" id="bl-std" data-t="bl_std">Add the usual ones</button></p></div>
+    <div class="panel"><h2 data-t="bl_who">Who shares the bills</h2><p class="sub" data-t="bl_whos">Give each person a share – 1 each splits equally</p><div id="bl-people"></div><p><button class="btn" id="bl-padd" data-t="bl_padd">+ Add person</button></p></div>
+  </div>
+  <div class="stack"><div class="tiles" id="bl-tiles"></div>
+    <div class="panel"><h2 data-t="bl_split">Each person’s share this month</h2><div class="scroll" id="bl-splitt"></div></div>
+    <div class="panel"><h2 data-t="bl_hist">Last 12 months</h2><div id="ch-bills"></div></div></div>
+</section>
+<!-- INSTALL -->
+<section class="view" id="v-install">
+  <div class="stack"><div class="panel"><h2 data-t="in9_h">Install the app</h2><p class="sub" data-t="in9_s">Put Home Loan Planner on your phone or computer – it works offline</p>
+    <div id="in9-now" class="banner"></div><p><button class="btn solid" id="in9-btn" hidden data-t="in9_btn">⬇ Install now</button></p>
+    <div class="chips" id="in9-tabs" role="tablist"></div><div id="in9-steps"></div></div></div>
+  <div class="stack"><div class="panel"><h2 data-t="in9_links">Downloads</h2><div id="in9-links" class="dllinks"></div><p class="hint" data-t="in9_n">Your data stays on each device. To move it, use Backup &amp; restore or a plan link.</p></div></div>
+</section>
+<dialog id="vadlg" class="dlg va" aria-labelledby="va-h">
+  <h2 id="va-h" data-t="va_h">Voice assistant</h2>
+  <button class="vamic" id="va-mic" aria-label="Speak">🎤</button>
+  <p class="vaheard" id="va-heard" aria-live="polite"></p><p class="vaans" id="va-ans" aria-live="polite"></p>
+  <div class="ask"><input id="va-q" type="text" data-tp="va_ph" placeholder="Or type: how much do I still owe?" aria-label="Question"><button class="btn solid" id="va-go" data-t="va_go">Ask</button></div>
+  <div class="chips" id="va-ex"></div>
+  <p class="hint" id="va-msg"></p><p class="dlgbtns"><button class="btn" id="va-undo" hidden data-t="va_undo">Undo</button> <button class="btn" id="va-close" data-t="close">Close</button></p>
+</dialog>
+<dialog id="ncdlg" class="dlg" aria-labelledby="nc-h"><h2 id="nc-h" data-t="nc_h">Notifications</h2><ul class="alerts" id="nc-list"></ul>
+  <p class="dlgbtns"><button class="btn" id="nc-read" data-t="nc_read">Mark all as read</button> <button class="btn" id="nc-close" data-t="close">Close</button></p></dialog>
+<dialog id="hcdlg" class="dlg" aria-labelledby="hc9-h"><h2 id="hc9-h" data-t="hc9_h">Customize Home</h2><p class="sub" data-t="hc9_s">Choose the cards you want and their order</p><ul class="hclist" id="hc9-list"></ul>
+  <div class="secthead" data-t="hc9_pins">Pinned tools</div><div id="hc9-pins"></div><p class="hint" data-t="hc9_pinh">Pin tools with ☆ in search (🔍).</p>
+  <p class="dlgbtns"><button class="btn" id="hc9-reset" data-t="hc9_reset">Reset</button> <button class="btn solid" id="hc9-close" data-t="close">Close</button></p></dialog>
+<!-- SOLAR -->
+<section class="view" id="v-solar">
+  <div class="stack"><div class="panel"><h2 data-t="so_h">Solar panel payback</h2><p class="sub" data-t="so_s">Will rooftop solar pay for itself on your home – and how fast?</p>
+    <div class="row3"><div class="field"><label for="so-bill" data-t="so_bill">Electricity bill per month (THB)</label><input id="so-bill" type="number" min="0" step="100" value="3000"></div>
+    <div class="field"><label for="so-tar" data-t="so_tar">Price per unit (THB/kWh)</label><input id="so-tar" type="number" min="0" step="0.01" value="3.95"></div>
+    <div class="field"><label for="so-day" data-t="so_day">Share used in daytime (%)</label><input id="so-day" type="number" min="0" max="100" step="5" value="45"></div></div>
+    <div class="row3"><div class="field"><label for="so-kw" data-t="so_kw">System size (kWp, blank = suggest)</label><input id="so-kw" type="number" min="0" max="10" step="0.5"></div>
+    <div class="field"><label for="so-cpk" data-t="so_cpk">Cost per kWp installed (THB)</label><input id="so-cpk" type="number" min="0" step="1000" value="45000"></div>
+    <div class="field"><label for="so-yld" data-t="so_yld">Sun yield (kWh per kWp per day)</label><input id="so-yld" type="number" min="0" step="0.1" value="4"></div></div>
+    <div class="row3"><div class="field"><label for="so-buy" data-t="so_buy">Selling price to MEA/PEA (THB/kWh)</label><input id="so-buy" type="number" min="0" step="0.01" value="2.2"></div>
+    <div class="field"><label for="so-sell" data-t="so_sell">I will sell extra power</label><select id="so-sell"><option value="yes" data-t="yes">Yes</option><option value="no" data-t="no">No</option></select></div>
+    <div class="field"><label for="so-tax" data-t="so_tax">Use the solar tax deduction</label><select id="so-tax"><option value="yes" data-t="yes">Yes</option><option value="no" data-t="no">No</option></select></div></div>
+    <ul class="facts" id="so-facts"></ul></div></div>
+  <div class="stack"><div id="so-banner" class="banner"></div><div class="tiles" id="so-tiles"></div>
+    <div class="panel"><h2 data-t="so_ch">Money saved over 20 years</h2><div id="ch-solar"></div></div>
+    <div class="panel"><h2 data-t="so_fin">Pay for it with your home loan?</h2><div class="tiles" id="so-fin"></div><p class="hint" data-t="so_finn">Adding the cost to your loan at your plan’s rate for the remaining years. Ask your bank about a top-up or a green loan.</p></div></div>
+</section>
+<!-- LANDLORD -->
+<section class="view wide" id="v-landlord">
+  <div class="stack"><div class="panel"><h2 data-t="ll_h">Landlord</h2><p class="sub" data-t="ll_s">Tenants, rent each month, deposits, receipts and your rental income for tax</p>
+    <div class="row2"><div class="field"><label for="ll-month" data-t="bl_month">Month</label><input id="ll-month" type="month"></div><div class="field"><label for="ll-me" data-t="ll_me">Landlord name on receipts</label><input id="ll-me" maxlength="60"></div></div>
+    <div id="ll-list"></div><p><button class="btn" id="ll-add" data-t="ll_add">+ Add tenant</button></p></div></div>
+  <div class="stack"><div class="tiles" id="ll-tiles"></div>
+    <div class="panel"><h2 data-t="ll_tax">Rental income for tax</h2><div class="row2"><div class="field"><label for="ll-yr" data-t="ll_yr">Tax year</label><select id="ll-yr"></select></div></div><div class="tiles" id="ll-taxt"></div><p class="hint" data-t="ll_taxn">Rent is income under Section 40(5). Most people take the flat 30% expense deduction. Add the taxable part to your other income when you file.</p></div>
+    <div class="panel"><h2 data-t="ll_hist">Rent received – last 12 months</h2><div id="ch-rent"></div></div></div>
+  <div id="rcpt-doc" class="rcpt" hidden></div>
+</section>
+<!-- INVENTORY -->
+<section class="view wide" id="v-inv">
+  <div class="stack"><div class="panel"><h2 data-t="iv_h">Home inventory &amp; warranties</h2><p class="sub" data-t="iv_s">Everything in your home with its price and warranty – reminders before a warranty ends, a ready list for insurance claims</p>
+    <div class="row3"><div class="field"><label for="iv-q" data-t="iv_q">Search</label><input id="iv-q" type="search"></div><div class="field"><label for="iv-room" data-t="iv_room">Room</label><select id="iv-room"></select></div><div class="field" style="align-self:end"><button class="btn solid" id="iv-add" data-t="iv_add">+ Add item</button></div></div>
+    <div id="iv-list"></div></div></div>
+  <div class="stack"><div class="tiles" id="iv-tiles"></div><div class="panel"><h2 data-t="iv_soon">Warranties ending soon</h2><ul class="alerts" id="iv-soon"></ul></div>
+    <div class="panel"><h2 data-t="iv_byroom">Value by room</h2><div id="ch-inv"></div></div></div>
+</section>
+<!-- YEAR IN REVIEW -->
+<section class="view" id="v-yir">
+  <div class="stack"><div class="panel"><h2 data-t="yr_h">Your year in review</h2><p class="sub" data-t="yr_s">A shareable story of your home-loan year</p>
+    <div class="row2"><div class="field"><label for="yr-y" data-t="ll_yr">Year</label><select id="yr-y"></select></div><div class="field"><label for="yr-theme" data-t="yr_theme">Style</label><select id="yr-theme"><option value="night" data-t="yr_night">Night</option><option value="sun" data-t="yr_sun">Sunrise</option><option value="mint" data-t="yr_mint">Mint</option></select></div></div>
+    <p><button class="btn solid" id="yr-share" data-t="yr_share">Share picture</button> <button class="btn" id="yr-save" data-t="yr_save">Save picture</button> <span class="hint" id="yr-msg"></span></p></div>
+    <ul class="facts" id="yr-list"></ul></div>
+  <div class="stack"><div class="panel yrwrap"><canvas id="yr-cv" width="1080" height="1350" aria-label="Year in review"></canvas></div></div>
+</section>
+<!-- GOOD DAYS -->
+<section class="view wide" id="v-days">
+  <div class="stack"><div class="panel"><h2 data-t="gd_h">Good-day calendar</h2><p class="sub" data-t="gd_s">Public holidays, Buddhist holy days and your key dates – pick a transfer, moving or house-blessing day</p>
+    <div class="row3"><div class="field"><label for="gd-for" data-t="gd_for">I am choosing a day for</label><select id="gd-for"><option value="transfer" data-t="gd_tr">Transfer at the Land Office</option><option value="move" data-t="gd_mv">Moving in</option><option value="bless" data-t="gd_bl">House blessing (ทำบุญขึ้นบ้านใหม่)</option></select></div>
+    <div class="field" style="align-self:end"><div class="pair"><button class="btn" id="gd-prev" aria-label="Previous month">‹</button><b id="gd-mlabel" class="gdm"></b><button class="btn" id="gd-next" aria-label="Next month">›</button></div></div></div>
+    <div id="gd-grid" class="gdgrid"></div><div class="legend" id="gd-leg"></div></div></div>
+  <div class="stack"><div class="panel"><h2 id="gd-dh"></h2><div id="gd-day"></div></div><div class="panel"><h2 data-t="gd_best">Best days this month</h2><ul class="facts" id="gd-best"></ul><p class="hint" data-t="gd_n">Holidays from the Bank of Thailand’s 2027 list (government offices mostly match). Many families also ask a monk or astrologer for an auspicious time – this calendar does not pick one.</p></div></div>
+</section>
+<!-- NEGOTIATION -->
+<section class="view" id="v-nego">
+  <div class="stack"><div class="panel"><h2 data-t="ng_h">Negotiation coach</h2><p class="sub" data-t="ng_s">How much to offer, how far to go, and what to say</p>
+    <div class="field"><label for="ng-home" data-t="ng_home">Home</label><select id="ng-home"></select></div>
+    <div class="row3"><div class="field"><label for="ng-ask" data-t="ng_ask">Asking price (THB)</label><input id="ng-ask" type="number" min="0" step="10000"></div>
+    <div class="field"><label for="ng-size" data-t="ng_size">Size (m²)</label><input id="ng-size" type="number" min="0" step="1"></div>
+    <div class="field"><label for="ng-ppm" data-t="ng_ppm">Similar homes nearby (THB per m²)</label><input id="ng-ppm" type="number" min="0" step="1000"></div></div>
+    <div class="row3"><div class="field"><label for="ng-seller" data-t="ng_seller">Seller</label><select id="ng-seller"><option value="owner" data-t="ng_owner">Owner (resale)</option><option value="dev" data-t="ng_dev">Developer (new)</option><option value="npa" data-t="ng_npa">Bank / NPA</option></select></div>
+    <div class="field"><label for="ng-days" data-t="ng_days">Days on the market</label><input id="ng-days" type="number" min="0" step="10"></div>
+    <div class="field"><label for="ng-cond" data-t="ng_cond">Condition</label><select id="ng-cond"><option value="new" data-t="ng_new">New / like new</option><option value="good" data-t="ng_good">Good</option><option value="work" data-t="ng_work">Needs work</option></select></div></div>
+    <div class="row2"><div class="field"><label for="ng-max" data-t="ng_max">The most I can pay (THB)</label><input id="ng-max" type="number" min="0" step="10000"></div><div class="field"><label for="ng-fix" data-t="ng_fix">Repairs needed (THB)</label><input id="ng-fix" type="number" min="0" step="1000"></div></div></div></div>
+  <div class="stack"><div id="ng-banner" class="banner"></div><div class="ladder" id="ng-ladder"></div>
+    <div class="panel"><h2 data-t="ng_asks">Also ask for</h2><ul class="checks" id="ng-extra"></ul></div>
+    <div class="panel"><h2 data-t="ng_script">What to say</h2><div class="chips" id="ng-lang"></div><div id="ng-scripts"></div><p id="ng-ai-p"><button class="btn" id="ng-ai" data-t="ng_ai">✨ Write a message for me</button> <span class="hint" id="ng-msg"></span></p></div></div>
+</section>
+<!-- MONTHLY REPORT -->
+<section class="view" id="v-monthly">
+  <div class="stack"><div class="panel"><h2 data-t="mo_h">Monthly report card</h2><p class="sub" data-t="mo_s">Last month at a glance – ready on the 1st of every month</p>
+    <div class="row2"><div class="field"><label for="mr-m" data-t="bl_month">Month</label><input id="mr-m" type="month"></div><div class="field" style="align-self:end"><button class="btn solid" id="mr-pdf" data-t="mr_pdf">Save as PDF</button></div></div></div></div>
+  <div class="stack"><div id="mr-doc" class="mrdoc"></div></div>
+</section>
+<dialog id="ivdlg" class="dlg" aria-labelledby="iv-dh"><h2 id="iv-dh" data-t="iv_item">Item</h2>
+  <div class="row2"><div class="field"><label for="iv-n" data-t="iv_n">Name</label><input id="iv-n" maxlength="60"></div><div class="field"><label for="iv-r" data-t="iv_room">Room</label><input id="iv-r" maxlength="30" list="iv-rooms"><datalist id="iv-rooms"></datalist></div></div>
+  <div class="row3"><div class="field"><label for="iv-p" data-t="iv_p">Price (THB)</label><input id="iv-p" type="number" min="0" step="100"></div><div class="field"><label for="iv-d" data-t="iv_d">Bought on</label><input id="iv-d" type="date"></div><div class="field"><label for="iv-w" data-t="iv_w">Warranty (months)</label><input id="iv-w" type="number" min="0" max="240" step="1"></div></div>
+  <div class="row2"><div class="field"><label for="iv-s" data-t="iv_sn">Brand, model or serial</label><input id="iv-s" maxlength="80"></div><div class="field"><label for="iv-st" data-t="iv_st">Shop</label><input id="iv-st" maxlength="60"></div></div>
+  <p><label class="btn"><span data-t="iv_ph">📷 Add photo or receipt</span><input id="iv-file" type="file" accept="image/*,application/pdf" multiple hidden></label></p><div id="iv-photos" class="thumbs"></div>
+  <p class="dlgbtns"><button class="btn" id="iv-del" data-t="bl_del">Delete</button> <button class="btn" id="iv-cancel" data-t="cancel">Cancel</button> <button class="btn solid" id="iv-save" data-t="iv_save">Save</button></p></dialog>
+<dialog id="qsdlg" class="dlg qs" aria-labelledby="qs-h"><h2 id="qs-h" data-t="qs_h">Quick setup</h2><p class="sub" data-t="qs_s">Six answers and your plan is ready.</p>
+  <div class="row2"><div class="field"><label for="qs-price" data-t="qs_price">Home price (THB)</label><input id="qs-price" type="number" min="0" step="10000"></div><div class="field"><label for="qs-down" data-t="qs_down">Down payment (THB)</label><input id="qs-down" type="number" min="0" step="10000"></div></div>
+  <div class="row2"><div class="field"><label for="qs-inc" data-t="qs_inc">Your monthly income after tax (THB)</label><input id="qs-inc" type="number" min="0" step="1000"></div><div class="field"><label for="qs-debts" data-t="qs_debts">Other debt payments per month (THB)</label><input id="qs-debts" type="number" min="0" step="500"></div></div>
+  <div class="row3"><div class="field"><label for="qs-bank" data-t="qs_bank">Bank</label><select id="qs-bank"></select></div><div class="field"><label for="qs-years" data-t="qs_years">Years</label><input id="qs-years" type="number" min="1" max="40"></div><div class="field"><label for="qs-start" data-t="qs_start">First payment</label><input id="qs-start" type="month"></div></div>
+  <div id="qs-res" class="banner" aria-live="polite"></div>
+  <p class="dlgbtns"><button class="btn" id="qs-more" data-t="qs_more">Detailed setup (5 steps)</button> <button class="btn" id="qs-later" data-t="qs_later">Later</button> <button class="btn solid" id="qs-go" data-t="qs_go">Show my plan</button></p></dialog>
+<dialog id="rpdlg" class="dlg" aria-labelledby="rp9-h"><h2 id="rp9-h" data-t="sf_report">Report a problem</h2>
+  <div class="field"><label for="rp9-what" data-t="sf_what">What happened? What did you expect?</label><textarea id="rp9-what" rows="4" maxlength="1500"></textarea></div>
+  <label class="chk"><input type="checkbox" id="rp9-tech" checked> <span data-t="sf_tech">Add technical details (app version, phone, screen, recent errors – no money amounts or names)</span></label>
+  <pre class="rp9pre" id="rp9-pre"></pre>
+  <p class="dlgbtns"><button class="btn" data-close data-t="cancel">Cancel</button> <a class="btn" id="rp9-wa" target="_blank" rel="noopener">WhatsApp</a> <a class="btn solid" id="rp9-mail">Email</a></p></dialog>
+<div id="errtoast" class="errtoast" role="alert" hidden><span data-t="sf_toast">Something went wrong on this screen.</span> <button class="btn" id="et-report" data-t="sf_report">Report a problem</button> <button class="x" id="et-x" aria-label="Close">×</button></div>
+<!-- BACKUP -->
+<section class="view" id="v-backup">
+  <div class="panel"><h2 data-t="bk_h">Backup & restore</h2><p class="sub" data-t="bk_s">Everything in one file: all loans, payments, savings, documents photos, settings</p>
+    <p><button class="btn solid" id="bk-save" data-t="bk_save">⬇ Save backup file</button> <label class="btn"><span data-t="bk_load">⬆ Restore from file</span><input id="bk-file" type="file" accept=".json,application/json" hidden></label></p>
+    <div id="bk-drive" hidden><div class="secthead">Google Drive</div><p><button class="btn solid" id="bk-dsave" data-t="bk_dsave">Back up to Google Drive</button> <button class="btn" id="bk-dload" data-t="bk_dload">Restore latest from Drive</button></p></div>
+    <p class="hint" id="bk-msg"></p>
+    <p class="hint" data-t="bk_n">To move to another phone or computer: save the file, send it to yourself (LINE, e-mail, Google Drive) and restore it there. Restoring replaces what is on this device. Keep the file private – it contains your financial details.</p>
+    <p class="hint" id="bk-last"></p></div>
+  <div class="panel"><h2 data-t="sf_auto">Automatic backups on this device</h2><p class="sub" data-t="sf_auto_s">The app keeps a copy of your data from each of the last 7 days you used it. Use one if something went wrong.</p><ul class="alerts" id="sf-snaps"></ul><p class="hint" id="sf-msg"></p></div>
+</section>
+<!-- PROGRESS -->
+<section class="view" id="v-progress">
+  <div class="stack"><div class="panel"><h2 data-t="pg_h">Your progress</h2><div class="ringwrap"><div id="pg-ring"></div><div id="pg-ring-t"></div></div>
+    <div class="tiles" id="pg-tiles"></div></div>
+    <div class="panel"><h2 data-t="pg_card">Progress card</h2><p class="sub" data-t="pg_card_s">A picture of your progress to share with family</p>
+      <canvas id="pg-canvas" width="1080" height="1080" style="width:100%;max-width:420px;border-radius:14px;display:block;margin:0 auto"></canvas>
+      <p style="text-align:center;margin-top:10px"><button class="btn solid" id="pg-share" data-t="pg_share">Share</button> <button class="btn" id="pg-save" data-t="pg_save">Save picture</button></p></div></div>
+  <div class="panel"><h2 data-t="pg_badges">Achievements</h2><p class="sub" id="pg-count"></p><div class="badges" id="pg-badges"></div>
+    <p class="hint" data-t="pg_n">Log real payments in the Tracker to unlock payment badges.</p></div>
+</section>
+<!-- MY LOANS -->
+<section class="view wide" id="v-loans">
+  <div class="panel"><h2 data-t="ln_h">My loans</h2><p class="sub" data-t="ln_s">Keep several homes or loans side by side. The one marked “open” is the one every tab shows.</p>
+    <div class="tiles" id="ln-tiles"></div>
+    <div class="scroll" style="margin-top:12px"><table class="num" id="lntbl"></table></div>
+    <p style="margin-top:12px"><button class="btn solid" id="ln-add" data-t="ln_add">+ Add a loan</button> <button class="btn" id="ln-copy" data-t="ln_copy">Copy the open loan</button></p>
+    <p class="hint" data-t="ln_n">Monthly is this month's payment, or the first one for loans that haven't started. Combined debt-to-income uses the income on the open loan's Affordability tab.</p></div>
+  <div class="panel"><h2 data-t="ln_c">Balances over time</h2><div id="ch-loans"></div><div class="legend" id="ln-legend"></div></div>
+</section>
+<!-- REPORT -->
+<section class="view wide" id="v-report">
+  <div class="panel noprint"><h2 data-t="rp_h">Bank-ready report</h2><p class="sub" data-t="rp_s">A tidy, multi-page report of your plan to print or save as PDF and bring to the bank</p>
+    <p><button class="btn solid" id="rp-print" data-t="rp_print">Print / save as PDF</button> <a class="btn" href="#summary" data-t="rp_back">Back</a></p></div>
+  <div id="report" class="report"></div>
+</section>
+<!-- SUMMARY -->
+<section class="view wide" id="v-summary">
+  <div class="panel"><h2 data-t="sum_h">Your home-loan summary</h2><p class="sub" data-t="sum_s">Copy it into a message to your family or loan officer</p>
+    <dl class="kv num" id="sum-kv" style="max-width:640px"></dl>
+    <p style="margin-top:14px"><a class="btn solid" href="#report" data-t="rp_open">Bank-ready PDF report</a> <button class="btn" id="sum-say" data-t="sum_say" hidden>🔊 Read aloud</button> <button class="btn" id="copy" data-t="copy">Copy summary</button> <span class="hint" id="copied"></span></p>
+    <p class="hint" data-t="sum_n">Estimates from your own inputs; bank rates and fees change. Not financial advice – confirm with your bank before signing.</p></div>
+</section>
+</main>
+<dialog id="setdlg" class="dlg" aria-labelledby="set-h">
+  <h2 id="set-h" data-t="st_h">Settings</h2>
+  <div class="secthead" data-t="th_mode">Appearance</div>
+  <div class="seg" role="group" aria-label="Appearance"><button data-theme="system" data-t="th_sys">System</button><button data-theme="light" data-t="th_light">Light</button><button data-theme="dark" data-t="th_dark">Dark</button></div>
+  <div class="secthead" data-t="th_col">Colour</div>
+  <div class="swatches" id="swatches"></div>
+  <div class="secthead" data-t="cur_h">Currency of the loan</div>
+  <select id="curr" class="langsel" aria-label="Currency"></select>
+  <p class="hint" id="cur-n"></p>
+  <div class="secthead" data-t="rt_h">Bank rates</div>
+  <p class="hint" id="rt-info"></p>
+  <div class="secthead" data-t="ab_h">About</div>
+  <div class="about"><img src="data:image/png;base64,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" alt="" width="64" height="64"><div><div class="ab-name">Home Loan Planner</div><div class="hint" id="ver-info"></div><div class="ab-by"><span data-t="dev_by">Developed by</span> <b>Henry Poudel</b></div></div></div>
+  <a class="abrow" id="ab-mail" href="mailto:hennrywebworm@gmail.com?subject=Home%20Loan%20Planner"><span class="ic" aria-hidden="true">✉️</span><span><b data-t="ab_mail">Email</b><small>hennrywebworm@gmail.com</small></span></a>
+  <button class="abrow" id="ab-report" type="button"><span class="ic" aria-hidden="true">🐞</span><span><b data-t="sf_report">Report a problem</b><small data-t="sf_report_s">Tell Henry what went wrong</small></span></button>
+  <a class="abrow" id="ab-wa" href="https://wa.me/66874075116" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span><span><b>WhatsApp</b><small>+66 87 407 5116</small></span></a>
+  <p><button class="btn" id="ver-check" data-t="ver_check" hidden>Check for updates</button></p>
+  <p style="text-align:right;margin-top:16px"><button class="btn solid" data-close data-t="close">Close</button></p>
+</dialog>
+<dialog id="wizdlg" class="dlg wide" aria-labelledby="wz-h">
+  <div class="wzhead"><h2 id="wz-h" data-t="wz_h">Let's set up your loan</h2><span class="hint" id="wz-step"></span></div>
+  <div class="prog"><b id="wz-prog"></b></div>
+  <div id="wz-body"></div>
+  <p class="wznav"><button class="btn" id="wz-skip" data-t="wz_skip">Skip</button><span class="spacer"></span><button class="btn" id="wz-back" data-t="wz_back">Back</button> <button class="btn solid" id="wz-next" data-t="wz_next">Next</button></p>
+</dialog>
+<dialog id="vdlg" class="dlg wide" aria-label="Document">
+  <div id="v-body"></div>
+  <p class="wznav"><button class="btn" id="v-del" data-t="vt_del">Delete</button><span class="spacer"></span><button class="btn" id="v-dl" data-t="vt_dl">Download</button> <button class="btn solid" data-close data-t="close">Close</button></p>
+</dialog>
+<input type="file" id="vault-in" accept="image/*,application/pdf" multiple hidden>
+<footer class="dev"><span data-t="dev_by">Developed by</span> <b>Henry Poudel</b> · <a href="mailto:hennrywebworm@gmail.com?subject=Home%20Loan%20Planner">hennrywebworm@gmail.com</a> · <a href="https://wa.me/66874075116" target="_blank" rel="noopener" aria-label="WhatsApp +66 87 407 5116">WhatsApp +66 87 407 5116</a></footer>
+<footer data-t="foot" style="padding-top:0">Your inputs stay in this browser only. The full Excel planner has more pages and 8 languages.</footer>
+
+<!--@scripts-->
+</body>
+</html>
