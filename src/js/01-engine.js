@@ -183,3 +183,16 @@ function sellCosts(o){
   const transfer=(o.appraisal||o.price||0)*(o.feeCut?.0001:.02)*(o.share==null?.5:o.share), agent=(o.price||0)*(o.agent||0), pen=(o.owe||0)*(o.pen||0);
   const costs=sbt+stamp+wht+transfer+agent+pen; return {sbt,stamp,wht,transfer,agent,pen,costs,net:(o.price||0)-costs-(o.owe||0)};
 }
+
+/* Sun position (NOAA approximation). lat/lon in degrees, date = JS Date in local time with tz hours offset.
+   Returns elevation and azimuth in degrees (azimuth from north, clockwise). */
+function sunPos(lat,lon,date,tz){
+  const rad=Math.PI/180, d0=Date.UTC(date.getFullYear(),0,1), doy=Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-d0)/864e5)+1;
+  const hr=date.getHours()+date.getMinutes()/60, g=2*Math.PI/365*(doy-1+(hr-12)/24);
+  const eot=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const decl=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const tst=hr*60+eot+4*lon-60*tz, ha=(tst/4-180)*rad, la=lat*rad;
+  const cz=Math.sin(la)*Math.sin(decl)+Math.cos(la)*Math.cos(decl)*Math.cos(ha), zen=Math.acos(Math.max(-1,Math.min(1,cz)));
+  let az=Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(la)-Math.tan(decl)*Math.cos(la))/rad+180; az=(az+360)%360;
+  return {el:90-zen/rad,az};
+}

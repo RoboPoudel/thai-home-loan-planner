@@ -1,7 +1,7 @@
 // Checks the planner's calculation engine against figures from the Excel planner and an independent Python model.
 const fs = require('fs'), path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
-eval(html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1] + ';Object.assign(globalThis,{schedule,bankSteps,pit,investVsPrepay,refiCompare,rentVsBuy,trackerReplay,normalizePlan,savingsPlan,dsrBooster,landTax,runningCosts,extraForTarget,debtPlan,rentalCalc,sellerWHT,sellCosts});');
+eval(html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1] + ';Object.assign(globalThis,{schedule,bankSteps,pit,investVsPrepay,refiCompare,rentVsBuy,trackerReplay,normalizePlan,savingsPlan,dsrBooster,landTax,runningCosts,extraForTarget,debtPlan,rentalCalc,sellerWHT,sellCosts,sunPos});');
 let fail = 0;
 const eq = (name, got, want, tol = 0.5) => { const ok = Math.abs(got - want) <= tol; if (!ok) fail++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: ${got} (expected ${want})`); };
 const r = Math.round;
@@ -42,4 +42,8 @@ const sc2 = sellCosts({ price: 10e6, appraisal: 9e6, years: 6, reg: false, share
 const sc3 = sellCosts({ price: 4e6, appraisal: 3.5e6, years: 2, reg: true, share: .5 }); eq('house registration 1 year waives SBT', sc3.sbt, 0);
 eq('WHT capped at 20% of price', r(sellCosts({ price: 1e5, appraisal: 9e6, years: 1 }).wht), 20000);
 eq('MRTA rate discount lowers interest', schedule(Object.assign({}, varp, { disc: .0025, discY: 3 })).tint < schedule(varp).tint ? 1 : 0, 1);
+const sJun = sunPos(13.75, 100.5, new Date(2026, 5, 21, 12, 0), 7), sDec = sunPos(13.75, 100.5, new Date(2026, 11, 21, 12, 0), 7);
+eq('June noon sun in Bangkok is high in the north', Math.round(sJun.el) >= 78 && (sJun.az > 300 || sJun.az < 60) ? 1 : 0, 1);
+eq('December noon sun in Bangkok is in the south, ~53 deg up', Math.abs(sDec.el - 52.8) < 2 && Math.abs(sDec.az - 180) < 25 ? 1 : 0, 1);
+eq('afternoon sun is in the west', sunPos(13.75, 100.5, new Date(2026, 2, 21, 16, 0), 7).az > 240 ? 1 : 0, 1);
 if (fail) { console.error(fail + ' check(s) failed'); process.exit(1); } else console.log('all checks passed');

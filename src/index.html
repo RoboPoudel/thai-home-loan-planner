@@ -826,12 +826,13 @@
     <div class="panel"><h2 data-t="bl_h">Bills &amp; utilities</h2><p class="sub" data-t="bl_s">Electricity, water, internet, common fee… one list, with reminders and a fair split</p>
       <div class="row3"><div class="field"><label for="bl-month" data-t="bl_month">Month</label><input id="bl-month" type="month"></div></div>
       <div id="bl-list"></div>
-      <p><button class="btn" id="bl-add" data-t="bl_add">+ Add a bill</button> <button class="btn" id="bl-std" data-t="bl_std">Add the usual ones</button></p></div>
+      <p><button class="btn" id="bl-add" data-t="bl_add">+ Add a bill</button> <button class="btn" id="bl-std" data-t="bl_std">Add the usual ones</button> <label class="btn" id="bl-scan-l"><span data-t="bs_scan">📷 Scan a bill</span><input id="bl-scan" type="file" accept="image/*" hidden></label></p><p class="hint" id="bl-smsg"></p></div>
     <div class="panel"><h2 data-t="bl_who">Who shares the bills</h2><p class="sub" data-t="bl_whos">Give each person a share – 1 each splits equally</p><div id="bl-people"></div><p><button class="btn" id="bl-padd" data-t="bl_padd">+ Add person</button></p></div>
   </div>
   <div class="stack"><div class="tiles" id="bl-tiles"></div>
     <div class="panel"><h2 data-t="bl_split">Each person’s share this month</h2><div class="scroll" id="bl-splitt"></div></div>
-    <div class="panel"><h2 data-t="bl_hist">Last 12 months</h2><div id="ch-bills"></div></div></div>
+    <div class="panel"><h2 data-t="bl_hist">Last 12 months</h2><div id="ch-bills"></div></div>
+    <div class="panel" id="bl-use-p" hidden><h2 data-t="bs_use">Units used</h2><div class="row2"><div class="field"><label for="bl-use-b" data-t="bs_which">Bill</label><select id="bl-use-b"></select></div></div><div id="ch-busage"></div><p class="hint" id="bl-use-n"></p></div></div>
 </section>
 <!-- INSTALL -->
 <section class="view" id="v-install">
@@ -943,6 +944,74 @@
   <pre class="rp9pre" id="rp9-pre"></pre>
   <p class="dlgbtns"><button class="btn" data-close data-t="cancel">Cancel</button> <a class="btn" id="rp9-wa" target="_blank" rel="noopener">WhatsApp</a> <a class="btn solid" id="rp9-mail">Email</a></p></dialog>
 <div id="errtoast" class="errtoast" role="alert" hidden><span data-t="sf_toast">Something went wrong on this screen.</span> <button class="btn" id="et-report" data-t="sf_report">Report a problem</button> <button class="x" id="et-x" aria-label="Close">×</button></div>
+<!-- RATE ALERTS -->
+<section class="view" id="v-ralert">
+  <div class="stack"><div class="panel"><h2 data-t="ra_h">Rate alerts</h2><p class="sub" data-t="ra_s">Get told when your bank changes its rate or another bank becomes clearly cheaper</p>
+    <label class="chk"><input type="checkbox" id="ra-on" checked> <span data-t="ra_on">Alert me</span></label>
+    <div class="row2"><div class="field"><label for="ra-min" data-t="ra_min">Only when a switch saves at least (THB over 3 years)</label><input id="ra-min" type="number" min="0" step="5000" value="30000"></div>
+    <div class="field"><label for="ra-cost" data-t="ra_cost">Cost of switching banks (THB)</label><input id="ra-cost" type="number" min="0" step="1000"></div></div>
+    <p class="hint" data-t="ra_n">Rates are checked each time the app opens (updated monthly from the banks’ published promotions). Ask your own bank for a retention rate before you switch.</p></div></div>
+  <div class="stack"><div id="ra-banner" class="banner"></div><div class="tiles" id="ra-tiles"></div>
+    <div class="panel"><h2 data-t="ra_best">Cheapest banks for you now</h2><div class="scroll" id="ra-best"></div></div>
+    <div class="panel"><h2 data-t="ra_hist">Rate changes we noticed</h2><ul class="alerts" id="ra-hist"></ul></div></div>
+</section>
+<!-- FLOOR PLAN -->
+<section class="view wide" id="v-floor">
+  <div class="stack"><div class="panel"><h2 data-t="fp_h">Floor plan planner</h2><p class="sub" data-t="fp_s">Draw a room to size and drag furniture in to see if it fits – before you buy or move</p>
+    <div class="row3"><div class="field"><label for="fp-room" data-t="fp_room">Room</label><select id="fp-room"></select></div>
+    <div class="field"><label for="fp-w" data-t="fp_w">Width (m)</label><input id="fp-w" type="number" min="1" max="20" step="0.1"></div>
+    <div class="field"><label for="fp-l" data-t="fp_l">Length (m)</label><input id="fp-l" type="number" min="1" max="20" step="0.1"></div></div>
+    <p><button class="btn" id="fp-addroom" data-t="fp_addroom">+ New room</button> <button class="btn" id="fp-delroom" data-t="fp_delroom">Delete room</button></p>
+    <div class="secthead" data-t="fp_add">Add furniture</div><div class="fpcat" id="fp-cat"></div>
+    <p class="hint" data-t="fp_tip">Drag to move. Tap a piece, then ↻ to turn it or × to remove it. Red means it overlaps or sticks out.</p></div></div>
+  <div class="stack"><div class="panel"><div class="fptools"><b id="fp-title"></b><span><button class="btn" id="fp-rot" disabled aria-label="Turn">↻</button> <button class="btn" id="fp-del" disabled aria-label="Remove">×</button></span></div><div id="fp-svg" class="fpsvg"></div><div class="tiles" id="fp-tiles"></div></div></div>
+</section>
+<!-- SUN & COMPASS -->
+<section class="view" id="v-sun">
+  <div class="stack"><div class="panel"><h2 data-t="su_h">Sun &amp; compass</h2><p class="sub" data-t="su_s">Which way the home faces, and which side gets the hot afternoon sun through the year</p>
+    <div class="row2"><div class="field"><label for="su-dir" id="su-dir-l" data-t="su_dir">The front of the home faces</label><input id="su-dir" type="range" min="0" max="359" step="1" value="180" style="width:100%"></div>
+    <div class="field" style="align-self:end"><button class="btn" id="su-compass" data-t="su_compass">🧭 Use the phone’s compass</button></div></div>
+    <p class="hint" id="su-cmsg" data-t="su_ctip">Stand at the front door facing out and hold the phone flat.</p>
+    <div class="row2"><div class="field"><label for="su-month" data-t="su_month">Month</label><select id="su-month"></select></div><div class="field"><label for="su-lat" data-t="su_lat">Latitude</label><input id="su-lat" type="number" step="0.01" value="13.75"></div></div></div>
+    <div class="panel"><h2 data-t="su_tips">Keep it cool</h2><ul class="facts" id="su-tips"></ul></div></div>
+  <div class="stack"><div id="su-banner" class="banner"></div><div class="panel"><div id="su-svg" class="susvg"></div></div>
+    <div class="panel"><h2 data-t="su_sides">Direct sun on each side</h2><div class="scroll" id="su-table"></div></div></div>
+</section>
+<!-- CHALLENGES -->
+<section class="view" id="v-chal">
+  <div class="stack"><div class="tiles" id="ch-tiles"></div>
+    <div class="panel"><h2 data-t="ch_h">This month’s challenges</h2><p class="sub" data-t="ch_s">Small goals that pay your home off sooner</p><div id="ch-list"></div><div class="secthead" data-t="ch_pick">Add a challenge</div><div class="chips" id="ch-add"></div></div></div>
+  <div class="stack"><div class="panel"><h2 data-t="ch_race">Race against your plan</h2><div id="ch-race"></div></div>
+    <div class="panel"><h2 data-t="ch_badges">Badges</h2><div class="badges9" id="ch-badges"></div></div></div>
+</section>
+<!-- COUNTDOWN -->
+<section class="view" id="v-countdown">
+  <div class="stack"><div class="panel cdbig"><p class="cdk" data-t="cd_to">Debt-free in</p><div class="cdnum" id="cd-num"></div><p class="cdd" id="cd-date"></p><div class="meter big"><i id="cd-bar"></i></div><p class="hint" id="cd-pct"></p>
+    <p><button class="btn solid" id="cd-share" data-t="yr_share">Share picture</button> <button class="btn" id="cd-faster" data-t="cd_faster">How to get there faster</button></p></div></div>
+  <div class="stack"><div class="panel"><h2 data-t="cd_ms">Milestones</h2><ul class="mslist" id="cd-ms"></ul></div><canvas id="cd-cv" width="1080" height="1350" hidden></canvas></div>
+</section>
+<!-- JOURNAL -->
+<section class="view" id="v-journal">
+  <div class="stack"><div class="panel"><h2 data-t="jo_h">Home journal</h2><p class="sub" data-t="jo_s">The story of your home in photos – from the first viewing to moving in and every change after</p>
+    <p><button class="btn solid" id="jr-add" data-t="jr_add">+ Add a moment</button> <button class="btn" id="jr-story" data-t="jr_story">Make a story picture</button> <span class="hint" id="jr-msg"></span></p>
+    <div id="jr-sug"></div></div>
+    <div class="timeline9" id="jr-list"></div></div>
+  <div class="stack"><div class="panel yrwrap"><canvas id="jr-cv" width="1080" height="1920" aria-label="Story"></canvas></div></div>
+</section>
+<!-- CHORES -->
+<section class="view wide" id="v-chores">
+  <div class="stack"><div class="panel"><h2 data-t="cr_h">Household tasks</h2><p class="sub" data-t="cr_s">Share the jobs around the home – the roster rotates by itself</p>
+    <div id="cr-tasks"></div><p><button class="btn" id="cr-add" data-t="cr_add">+ Add a task</button> <button class="btn" id="cr-std" data-t="cr_std">Add common tasks</button> <button class="btn" id="cr-care" data-t="cr_care">Add home-care jobs</button></p></div>
+    <div class="panel"><h2 data-t="cr_who">Who helps</h2><div id="cr-people"></div><p><button class="btn" id="cr-padd" data-t="bl_padd">+ Add person</button></p></div></div>
+  <div class="stack"><div class="panel"><div class="fptools"><h2 id="cr-wk" style="margin:0"></h2><span><button class="btn" id="cr-prev" aria-label="Previous week">‹</button> <button class="btn" id="cr-next" aria-label="Next week">›</button></span></div><div class="scroll" id="cr-roster"></div></div>
+    <div class="panel"><h2 data-t="cr_score">This month</h2><div id="cr-score"></div></div></div>
+</section>
+<dialog id="jrdlg" class="dlg" aria-labelledby="jr-dh"><h2 id="jr-dh" data-t="jr_moment">Moment</h2>
+  <div class="row2"><div class="field"><label for="jr-d" data-t="jr_date">Date</label><input id="jr-d" type="date"></div><div class="field"><label for="jr-k" data-t="jr_kind">What happened</label><select id="jr-k"></select></div></div>
+  <div class="field"><label for="jr-t" data-t="jr_title">Title</label><input id="jr-t" maxlength="60"></div>
+  <div class="field"><label for="jr-n" data-t="jr_note">Notes</label><textarea id="jr-n" rows="3" maxlength="600"></textarea></div>
+  <p><label class="btn"><span data-t="jr_ph">📷 Add photos</span><input id="jr-file" type="file" accept="image/*" multiple hidden></label></p><div id="jr-photos" class="thumbs"></div>
+  <p class="dlgbtns"><button class="btn" id="jr-del" data-t="bl_del">Delete</button> <button class="btn" id="jr-cancel" data-t="cancel">Cancel</button> <button class="btn solid" id="jr-save" data-t="iv_save">Save</button></p></dialog>
 <!-- BACKUP -->
 <section class="view" id="v-backup">
   <div class="panel"><h2 data-t="bk_h">Backup & restore</h2><p class="sub" data-t="bk_s">Everything in one file: all loans, payments, savings, documents photos, settings</p>
