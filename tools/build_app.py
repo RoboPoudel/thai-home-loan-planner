@@ -8,7 +8,7 @@
 
 Run from the repo root:  python3 tools/build_app.py   (add --check to only verify app/index.html is current)
 """
-import base64, gzip, json, pathlib, sys
+import base64, gzip, json, pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 src = root / "src"
@@ -39,7 +39,9 @@ if __name__ == "__main__":
     out = build()
     target = root / "app" / "index.html"
     if "--check" in sys.argv:
-        if target.read_text(encoding="utf-8") != out:
+        # gzip output differs between zlib versions, so packed blobs are compared by name only
+        norm = lambda h: re.sub(r'(window\.__\w+_GZ=)"[A-Za-z0-9+/=]*"', r'\1""', h)
+        if norm(target.read_text(encoding="utf-8")) != norm(out):
             sys.exit("app/index.html is out of date - run: python3 tools/build_app.py")
         print("app/index.html is up to date")
     else:
