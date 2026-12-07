@@ -65,6 +65,21 @@ public class MainActivity extends AppCompatActivity {
                 boolean ok = Boolean.TRUE.equals(res.get(android.Manifest.permission.ACCESS_FINE_LOCATION)) || Boolean.TRUE.equals(res.get(android.Manifest.permission.ACCESS_COARSE_LOCATION));
                 if (geoCallback != null) { geoCallback.invoke(geoOrigin, ok, false); geoCallback = null; }
             });
+    // automatic backup: a file the user chose (e.g. in Google Drive) that the app may rewrite later
+    private final ActivityResultLauncher<Intent> backupPicker =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), r -> {
+                Uri u = r.getData() == null ? null : r.getData().getData();
+                String name = "";
+                if (u != null) {
+                    try {
+                        getContentResolver().takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                        getSharedPreferences("backup", MODE_PRIVATE).edit().putString("uri", u.toString()).apply();
+                        name = targetLabel();
+                    } catch (Exception e) { name = ""; }
+                }
+                web.evaluateJavascript("window.__bkPicked&&window.__bkPicked(" + JSONObject.quote(name) + ")", null);
+            });
+    private String pendingApk;
     private final ActivityResultLauncher<String> pickFile =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (fileCallback != null) {
@@ -145,7 +160,118 @@ public class MainActivity extends AppCompatActivity {
         });
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
-        else web.loadUrl("https://" + HOST + "/assets/index.html#home");
+        else web.loadUrl("https://" + HOST + "/assets/index.html#" + startHash(getIntent()));
+    }
+
+    private static String startHash(Intent i) {
+        String h = i == null ? null : i.getStringExtra("hash");
+        return h != null && h.matches("[a-z0-9]{1,20}") ? h : "home";
+    }
+
+    /** A widget was tapped while the app is open: go to its tool. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent != null && intent.getStringExtra("hash") != null)
+            web.evaluateJavascript("location.hash='#" + startHash(intent) + "'", null);
+    }
+
+    /** Back from "Install unknown apps" settings: install the update that was waiting. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (pendingApk != null && (Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls())) {
+            String p = pendingApk; pendingApk = null; launchInstaller(new File(p));
+        }
+    }
+
+    private String targetLabel() {
+        String u = getSharedPreferences("backup", MODE_PRIVATE).getString("uri", null);
+        if (u == null) return "";
+        Uri uri = Uri.parse(u);
+        String name = uri.getLastPathSegment();
+        try (android.database.Cursor c = getContentResolver().query(uri, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) name = c.getString(0);
+        } catch (Exception ignored) { }
+        String where = uri.getAuthority() != null && uri.getAuthority().contains("google.android.apps.docs") ? "Google Drive" : "";
+        return name + (where.isEmpty() ? "" : " · " + where);
+    }
+
+    private void jsCall(String fn, String arg) {
+        runOnUiThread(() -> web.evaluateJavascript("window." + fn + "&&window." + fn + "(" + arg + ")", null));
+    }
+
+    /** Self-update: download the APK from the GitHub release, check it is signed like this app, then open the installer. */
+    private void downloadUpdate(String url, String ver) {
+        new Thread(() -> {
+            File dir = new File(getCacheDir(), "updates");
+            //noinspection ResultOfMethodCallIgnored
+            dir.mkdirs();
+            File[] old = dir.listFiles();
+            if (old != null) for (File f : old) //noinspection ResultOfMethodCallIgnored
+                f.delete();
+            File out = new File(dir, "HomeLoanPlanner-" + ver.replaceAll("[^0-9.]", "") + ".apk");
+            try {
+                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                c.setInstanceFollowRedirects(true);
+                c.setConnectTimeout(20000); c.setReadTimeout(30000);
+                int code = c.getResponseCode();
+                if (code >= 300 && code < 400) { // https -> https redirect to GitHub's file host
+                    String loc = c.getHeaderField("Location"); c.disconnect();
+                    c = (java.net.HttpURLConnection) new java.net.URL(loc).openConnection();
+                    c.setConnectTimeout(20000); c.setReadTimeout(30000); code = c.getResponseCode();
+                }
+                if (code != 200) throw new Exception("HTTP " + code);
+                long total = c.getContentLengthLong(), got = 0; int lastPct = -1;
+                try (java.io.InputStream in = c.getInputStream(); FileOutputStream os = new FileOutputStream(out)) {
+                    byte[] buf = new byte[65536]; int n;
+                    while ((n = in.read(buf)) > 0) {
+                        os.write(buf, 0, n); got += n;
+                        if (total > 0) { int pct = (int) (got * 100 / total); if (pct != lastPct) { lastPct = pct; jsCall("__updProg", String.valueOf(pct)); } }
+                    }
+                }
+                if (!sameSigner(out)) { jsCall("__updDone", "'sig'"); return; }
+                if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                    pendingApk = out.getAbsolutePath();
+                    jsCall("__updDone", "'perm'");
+                    runOnUiThread(() -> {
+                        try { startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); }
+                        catch (Exception ignored) { }
+                    });
+                    return;
+                }
+                jsCall("__updDone", "'ok'");
+                runOnUiThread(() -> launchInstaller(out));
+            } catch (Exception e) {
+                jsCall("__updDone", "'net'");
+            }
+        }).start();
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean sameSigner(File apk) {
+        try {
+            android.content.pm.PackageManager pm = getPackageManager();
+            if (Build.VERSION.SDK_INT >= 28) {
+                android.content.pm.PackageInfo a = pm.getPackageArchiveInfo(apk.getPath(), android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES);
+                android.content.pm.PackageInfo me = pm.getPackageInfo(getPackageName(), android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES);
+                if (a == null || a.signingInfo == null || !getPackageName().equals(a.packageName)) return false;
+                return java.util.Arrays.equals(a.signingInfo.getApkContentsSigners()[0].toByteArray(), me.signingInfo.getApkContentsSigners()[0].toByteArray());
+            } else {
+                android.content.pm.PackageInfo a = pm.getPackageArchiveInfo(apk.getPath(), android.content.pm.PackageManager.GET_SIGNATURES);
+                android.content.pm.PackageInfo me = pm.getPackageInfo(getPackageName(), android.content.pm.PackageManager.GET_SIGNATURES);
+                if (a == null || a.signatures == null || !getPackageName().equals(a.packageName)) return false;
+                return java.util.Arrays.equals(a.signatures[0].toByteArray(), me.signatures[0].toByteArray());
+            }
+        } catch (Exception e) { return false; }
+    }
+
+    private void launchInstaller(File apk) {
+        try {
+            Uri u = androidx.core.content.FileProvider.getUriForFile(this, getPackageName() + ".files", apk);
+            startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(u, "application/vnd.android.package-archive")
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Exception e) { jsCall("__updDone", "'net'"); }
     }
 
     @Override
@@ -240,6 +366,65 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public boolean pinWidget() { return LoanWidget.pin(MainActivity.this); }
+
+        /** kind: "loan", "countdown" or "today" */
+        @JavascriptInterface
+        public boolean pinWidgetKind(String kind) {
+            Class<?> c = "countdown".equals(kind) ? CountdownWidget.class : "today".equals(kind) ? TodayWidget.class : LoanWidget.class;
+            return LoanWidget.pin(MainActivity.this, c);
+        }
+
+        @JavascriptInterface
+        public String appVersion() {
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
+        }
+
+        /** Only GitHub release downloads of this app's own repository are accepted. */
+        @JavascriptInterface
+        public boolean installUpdate(String url, String ver) {
+            if (url == null || !url.startsWith("https://github.com/RoboPoudel/thai-home-loan-planner/releases/download/")) return false;
+            downloadUpdate(url, ver == null ? "" : ver);
+            return true;
+        }
+
+        /** Automatic backup: let the user choose (or create) the backup file, e.g. in Google Drive. */
+        @JavascriptInterface
+        public void pickBackupFile(String name) {
+            runOnUiThread(() -> {
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("application/octet-stream")
+                        .putExtra(Intent.EXTRA_TITLE, name == null || name.isEmpty() ? "Home Loan Planner backup.hlpbak" : name);
+                try { backupPicker.launch(i); } catch (Exception e) { jsCall("__bkPicked", "''"); }
+            });
+        }
+
+        @JavascriptInterface
+        public String backupTarget() { return targetLabel(); }
+
+        @JavascriptInterface
+        public void clearBackupTarget() {
+            String u = getSharedPreferences("backup", MODE_PRIVATE).getString("uri", null);
+            if (u != null) try { getContentResolver().releasePersistableUriPermission(Uri.parse(u), Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION); } catch (Exception ignored) { }
+            getSharedPreferences("backup", MODE_PRIVATE).edit().remove("uri").apply();
+        }
+
+        /** Rewrites the chosen backup file; the result goes to window.__bkWritten(true|false). */
+        @JavascriptInterface
+        public void writeBackup(String base64) {
+            final String u = getSharedPreferences("backup", MODE_PRIVATE).getString("uri", null);
+            new Thread(() -> {
+                boolean ok = false;
+                if (u != null) {
+                    byte[] data = Base64.decode(base64, Base64.DEFAULT);
+                    for (String mode : new String[]{"wt", "w"}) { // some providers (Google Drive) only accept "w"
+                        try (OutputStream os = getContentResolver().openOutputStream(Uri.parse(u), mode)) {
+                            if (os != null) { os.write(data); ok = true; break; }
+                        } catch (Exception ignored) { }
+                    }
+                }
+                jsCall("__bkWritten", String.valueOf(ok));
+            }).start();
+        }
 
         @JavascriptInterface
         public void cancelReminders() { Reminders.cancel(MainActivity.this); }

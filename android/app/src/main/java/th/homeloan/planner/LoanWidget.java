@@ -18,6 +18,8 @@ public class LoanWidget extends AppWidgetProvider {
     static void save(Context ctx, String json) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("data", json).apply();
         refresh(ctx);
+        CountdownWidget.refresh(ctx);
+        TodayWidget.refresh(ctx);
     }
 
     static void refresh(Context ctx) {
@@ -26,11 +28,28 @@ public class LoanWidget extends AppWidgetProvider {
         if (ids.length > 0) update(ctx, m, ids);
     }
 
-    static boolean pin(Context ctx) {
+    static boolean pin(Context ctx) { return pin(ctx, LoanWidget.class); }
+
+    static boolean pin(Context ctx, Class<?> cls) {
         if (Build.VERSION.SDK_INT < 26) return false;
         AppWidgetManager m = ctx.getSystemService(AppWidgetManager.class);
         if (m == null || !m.isRequestPinAppWidgetSupported()) return false;
-        return m.requestPinAppWidget(new ComponentName(ctx, LoanWidget.class), null, null);
+        return m.requestPinAppWidget(new ComponentName(ctx, cls), null, null);
+    }
+
+    static JSONObject data(Context ctx) {
+        try {
+            String s = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("data", null);
+            return s == null ? null : new JSONObject(s);
+        } catch (Exception e) { return null; }
+    }
+
+    /** Tapping a widget opens the app on one tool (the page's #hash). */
+    static PendingIntent open(Context ctx, String hash, int code) {
+        Intent i = new Intent(ctx, MainActivity.class).setAction(Intent.ACTION_MAIN)
+                .putExtra("hash", hash)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        return PendingIntent.getActivity(ctx, code, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     @Override
@@ -65,9 +84,7 @@ public class LoanWidget extends AppWidgetProvider {
                 v.setTextViewText(R.id.wg_paid, o.optString("paidTxt") + "  ·  " + o.optString("free"));
             }
         } catch (Exception ignored) { }
-        Intent open = new Intent(ctx, MainActivity.class).setAction(Intent.ACTION_MAIN)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        v.setOnClickPendingIntent(R.id.wg_root, PendingIntent.getActivity(ctx, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        v.setOnClickPendingIntent(R.id.wg_root, open(ctx, "tracker", 1));
         for (int id : ids) m.updateAppWidget(id, v);
     }
 }
