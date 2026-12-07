@@ -198,4 +198,4 @@ document.addEventListener('click',async e=>{ const t=e.target.closest('button,a'
 });
 (function(){ V6IN.forEach(id=>{ const v=store.get('v6_'+id); if(v!=null&&$(id)) $(id).value=v; }); V6CK.forEach(id=>{ const v=store.get('v6_'+id); if(v!=null&&$(id)) $(id).checked=!!v; });
   if(store.get('v6_mv-fgn')==null&&/^[WN]$/.test($('atype').value)) $('mv-fgn').checked=true;
-  applyLang(); route(); })();
+  uiInit(); })();

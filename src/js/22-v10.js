@@ -249,5 +249,5 @@ document.addEventListener('click',e=>{ const t=e.target.closest('button,a')||e.t
   if(t.dataset&&t.dataset.ngcopy){ navigator.clipboard&&navigator.clipboard.writeText(t.dataset.ngcopy).then(()=>{ t.textContent='✓'; }).catch(()=>{}); return; }
   if(t.id==='ng-ai'){ ngAI(); return; } if(t.id==='mr-pdf'){ mrPdf(); return; } },true);
 (function(){ V10IN.concat(V10SEL).forEach(id=>{ const v=store.get('v10_'+id); if(v!=null&&$(id)) $(id).value=v; });
-  applyLang(); route(); })();
+  uiInit(); })();
 

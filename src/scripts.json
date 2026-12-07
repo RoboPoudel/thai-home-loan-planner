@@ -17,6 +17,10 @@
   "id": null
  },
  {
+  "file": "js/05-boot.js",
+  "id": "boot"
+ },
+ {
   "file": "i18n/I18N2",
   "id": "i18n2",
   "var": "I18N2"
@@ -123,5 +127,27 @@
  {
   "file": "js/24-safety.js",
   "id": "safety"
+ },
+ {
+  "file": "vendor/qrcode.min.js",
+  "id": "qrcode"
+ },
+ {
+  "file": "vendor/jsqr.min.js",
+  "id": "jsqr",
+  "pack": "__JSQR_GZ"
+ },
+ {
+  "file": "i18n/I18N14",
+  "id": "i18n14",
+  "var": "I18N14"
+ },
+ {
+  "file": "js/26-v13.js",
+  "id": "v13"
+ },
+ {
+  "file": "js/99-boot.js",
+  "id": "ready"
  }
 ]

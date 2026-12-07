@@ -330,5 +330,5 @@ document.addEventListener('click',e=>{ const t=e.target.closest('button,a,label'
 $('va-q').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); vaAsk($('va-q').value); $('va-q').value=''; } });
 (function(){ V9IN.concat(V9SEL).forEach(id=>{ const v=store.get('v9_'+id); if(v!=null&&$(id)) $(id).value=v; });
   if(!store.get('v9_fo-who')) $('fo-who').value=$('thai').value==='no'?'foreign':'thai';
-  applyLang(); route(); ncRender(); setInterval(ncRender,60000); })();
+  uiInit(); ncRender(); setInterval(ncRender,60000); })();
 

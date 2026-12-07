@@ -159,5 +159,5 @@ document.addEventListener('click',e=>{ const t=e.target.closest('button,a,li')||
   if(t.id==='xl-btn'){ xlExport(); return; } });
 $('srchdlg').addEventListener('click',e=>{ if(e.target===$('srchdlg')) $('srchdlg').close(); });
 (function(){ ['ol-chg','ol-pt','ol-fix'].forEach(id=>{ const v=store.get('v8_'+id); if(v!=null) $(id).value=v; }); if(store.get('simple')) { document.body.classList.add('simple'); $('set-simple').checked=true; }
-  applyLang(); route(); })();
+  uiInit(); })();
 

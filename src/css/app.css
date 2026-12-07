@@ -431,3 +431,57 @@ tr.warnrow td{background:color-mix(in srgb,var(--warn) 14%,transparent)}tr.best 
 .rc{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 6px;font:inherit;font-size:.8rem;cursor:pointer;min-height:32px;width:100%}.rc.done{background:var(--good);color:#fff;border-color:var(--good)}
 .pp{margin:4px 0}.hmcount{display:grid;grid-template-columns:36px 1fr 90px;gap:10px;align-items:center;text-decoration:none;color:var(--ink)}.hmcount .e{font-size:1.6rem}.hmcount small{display:block;color:var(--muted)}.hmcount .mini{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.hmcount .mini i{display:block;height:100%;background:var(--good)}
 @media (max-width:520px){.chc{grid-template-columns:28px 1fr auto}.chc .btn{grid-column:2/4}.hmcount{grid-template-columns:32px 1fr 60px}}
+/* ===== v13 design refresh =====
+   palette: ink #14213D · brand #2E5BE6 · paid green #12A46B · saffron #F2A93B (next step / attention) · sky #F2F5FB
+   one memorable thing: the home on the Home screen fills with green as the loan is paid; everything else stays quiet */
+:root{--bg:#F2F5FB;--ink:#14213D;--line:#DFE5F1;--paid:#12A46B;--saffron:#F2A93B;--r:16px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0C1322;--surface:#141D31;--line:#243049;--paid:#34D399;--saffron:#F5B95C}}
+:root[data-theme="dark"]{--bg:#0C1322;--surface:#141D31;--line:#243049;--paid:#34D399;--saffron:#F5B95C}
+body{font-size:15.5px;-webkit-font-smoothing:antialiased}
+.panel{border-radius:var(--r);padding:20px}
+.panel h2{font-size:17px;font-weight:600;letter-spacing:-.005em;margin-bottom:4px}
+.tile{border:0;border-top:0;background:var(--accent-soft);border-radius:14px;padding:12px 14px}
+.tile.good{background:var(--good-soft)}
+.tile .k{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:500}
+.tile .v{font-size:22px;letter-spacing:-.01em}
+.btn{border-radius:10px;padding:8px 14px;font-weight:600;min-height:38px;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.solid:hover{background:color-mix(in srgb,var(--accent) 86%,#000)}
+.field input,.field select{border-radius:10px;border:1px solid var(--line);border-bottom:2px solid var(--accent);background:color-mix(in srgb,var(--accent-soft) 60%,var(--surface));padding:10px 12px}
+.field input:focus,.field select:focus{background:var(--surface)}
+.alerts li{border-radius:12px;border-left-width:4px}
+.alerts li.info{border-left-color:var(--saffron)}
+/* home hero: a house that fills up as the loan is paid */
+.hero{border-radius:24px;padding:22px 22px 20px;background:linear-gradient(160deg,#2E5BE6 0%,#1B3FB0 55%,#14213D 100%);align-items:flex-end;overflow:hidden}
+.hero h2.big{font-size:30px;letter-spacing:-.02em;line-height:1.15}
+.hm-house{position:relative;width:150px;flex:none;margin:-6px -4px -8px 0}
+.hm-house svg{display:block;width:100%;height:auto;overflow:visible}
+.hm-house .wall{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.75);stroke-width:3;stroke-linejoin:round}
+.hm-house .fill{fill:var(--paid)}
+.hm-house .lvl{fill:none;stroke:#A7F3D0;stroke-width:2}
+.hm-house .door{fill:rgba(255,255,255,.85)}
+.hm-house .pct{fill:#fff;font-family:var(--display);font-weight:700;font-size:26px}
+.hm-house .pl{fill:rgba(255,255,255,.85);font-size:11px}
+.hm-house .rise{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){.hm-house .rise{transition:none}.view.on{animation:none}}
+.hero .hm-next{margin:10px 0 0;color:#DCE6FF;font-size:13.5px}
+.hero .hm-next b{color:#fff}
+.quick a,.quick button{border-radius:12px}
+nav.groups a{transition:background .15s}
+/* v13 components */
+.toast13{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:60;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:12px;font-size:14px;max-width:min(92vw,460px);transition:opacity .2s,transform .2s}
+.toast13.on{opacity:1;transform:translate(-50%,0)}
+.f2m{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.f2m:last-child{border-bottom:0}
+.f2m b{display:block}.f2m small{color:var(--muted)}.f2m em{font-style:normal;font-size:12.5px;color:var(--muted)}.f2m select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--surface);color:var(--ink)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-family:var(--display)}
+.f2log{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}.f2log li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center}.f2log small{display:block;color:var(--muted);font-size:12px}
+.f2qr{max-width:300px;margin:10px auto;background:#fff;padding:8px;border-radius:12px}.f2qr svg{display:block;width:100%;height:auto}
+.hpchips{margin:6px 0 4px}.hpchips button{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer;min-height:38px}
+.va .vaans{white-space:pre-line}
+.wglist{display:grid;gap:10px;margin:12px 0}.wgopt{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:10px;font:inherit;cursor:pointer}.wgopt:hover{border-color:var(--accent)}
+.wgopt small{display:block;color:var(--muted)}.wgprev{display:grid;align-content:center;height:64px;border-radius:14px;padding:6px 10px;color:#fff}.wgprev b{font-size:10.5px;font-weight:600;opacity:.85}.wgprev i{font-style:normal;font-family:var(--display);font-weight:700;font-size:20px}
+.wgblue{background:linear-gradient(315deg,#1A3A9E,#2E5BE6)}.wggreen{background:linear-gradient(315deg,#064E3B,#0F766E)}.wglight{background:#F8FAFF;color:#1A2B5F;border:1px solid #D6DEF5}
+.upnotes{margin-top:6px;font-size:13px}.upnotes summary{cursor:pointer}.upmsg{margin:6px 0 0;font-size:13px}
+#hm-ring[hidden],#hm-ring-t[hidden]{display:none!important}
+.hero{flex-wrap:nowrap}.hero>div:first-child{min-width:0;flex:1}
+@media (max-width:520px){.hero{padding:18px 16px 16px;gap:10px;flex-direction:row!important;align-items:flex-end!important}.hero h2.big{font-size:25px}.hm-house{width:108px;margin:0 -4px -6px 0}.hm-house .pct{font-size:28px}}

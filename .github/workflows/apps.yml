@@ -103,17 +103,35 @@ jobs:
         with:
           path: out
           merge-multiple: true
+      - name: Stable download names and release notes
+        run: |
+          cd out
+          cp "HomeLoanPlanner-${VERSION_NAME}.apk" HomeLoanPlanner.apk
+          cp "HomeLoanPlanner-Watch-${VERSION_NAME}.apk" HomeLoanPlanner-Watch.apk
+          for f in *-setup.exe; do [ "$f" != "HomeLoanPlanner-setup.exe" ] && cp "$f" HomeLoanPlanner-setup.exe; done
+          for f in *-portable.exe; do [ "$f" != "HomeLoanPlanner-portable.exe" ] && cp "$f" HomeLoanPlanner-portable.exe; done
+          ls -la
+      - uses: actions/checkout@v4
+        with:
+          path: src
+          sparse-checkout: docs
+      - name: Write the release notes
+        run: |
+          { cat src/docs/WHATSNEW.md; echo; echo '---'; echo
+            echo '**Easiest:** open https://robopoudel.github.io/thai-home-loan-planner/download.html on your phone or computer.'
+            echo
+            echo '**Android:** download `HomeLoanPlanner.apk`, open it on your phone and allow installing from this source. Next time the app tells you about updates and installs them itself.'
+            echo '**Wear OS watch:** `HomeLoanPlanner-Watch.apk` – install it on the watch (Wear OS 3+) with the phone app on the paired phone.'
+            echo '**Windows:** `HomeLoanPlanner-setup.exe` installs it with a Start-menu shortcut and updates itself; `HomeLoanPlanner-portable.exe` runs without installing. Windows SmartScreen may warn because the app is not code-signed – choose *More info → Run anyway*.'
+            echo '**iPhone / web:** https://robopoudel.github.io/thai-home-loan-planner/ (Share → Add to Home Screen).'
+            echo
+            echo 'Developed by Henry Poudel · hennrywebworm@gmail.com · WhatsApp +66 87 407 5116 (https://wa.me/66874075116)'
+          } > notes.md
+          rm -rf src
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSION_NAME }}
           name: Home Loan Planner ${{ env.VERSION_NAME }}
           make_latest: 'true'
-          body: |
-            **Android:** download the `.apk`, open it on your phone and allow installing from this source.
-            **Wear OS watch:** `HomeLoanPlanner-Watch-….apk` – install it on the watch (Wear OS 3+) with the phone app on the paired phone; open the phone app once and your next payment, balance and bills appear on the watch, plus a watch-face complication.
-            **Google Play:** `-play.aab` is the bundle to upload in Play Console (only built when the signing secrets are set).
-            **Windows:** `-setup.exe` installs it with a Start-menu shortcut and updates itself; `-portable.exe` runs without installing and tells you when a new version is out. Windows SmartScreen may warn because the app isn't code-signed – choose *More info → Run anyway*.
-            Developed by Henry Poudel · hennrywebworm@gmail.com · WhatsApp +66 87 407 5116 (https://wa.me/66874075116)
-
-            **Web / iPhone:** https://robopoudel.github.io/thai-home-loan-planner/ (Share → Add to Home Screen).
+          body_path: notes.md
           files: out/*

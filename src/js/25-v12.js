@@ -244,4 +244,4 @@ document.addEventListener('click',e=>{ const t=e.target.closest('button,a')||e.t
   if(t.dataset&&t.dataset.crpdel){ CHP=chPeople().map(x=>({...x})); CHP.splice(+t.dataset.crpdel,1); store.set('chpeople',CHP); renderChores(); return; }
   if(t.id==='cr-prev'||t.id==='cr-next'){ CRW+=t.id==='cr-prev'?-1:1; renderChores(); return; }
   if(t.dataset&&t.dataset.crd){ const k=t.dataset.crd; if(CHD[k]) delete CHD[k]; else CHD[k]=1; store.set('chdone',CHD); renderChores(); ncRender(); return; } },true);
-(function(){ V12IN.forEach(id=>{ const v=store.get('v12_'+id); if(v!=null&&$(id)) $(id).value=v; }); if(store.get('v12_ra-on')==='false') $('ra-on').checked=false; applyLang(); route(); })();
+(function(){ V12IN.forEach(id=>{ const v=store.get('v12_'+id); if(v!=null&&$(id)) $(id).value=v; }); if(store.get('v12_ra-on')==='false') $('ra-on').checked=false; uiInit(); })();

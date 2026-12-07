@@ -51,4 +51,4 @@ document.addEventListener('click',e=>{ const t=e.target.closest('button')||e.tar
   if(t.id==='qs-go'){ qsSave(); return; } if(t.id==='qs-later'){ store.set('wizdone',1); $('qsdlg').close(); return; }
   if(t.id==='qs-more'){ $('qsdlg').close(); WZ=0; wzRender(); $('wizdlg').showModal(); return; }
   if(t.id==='wiz-open'&&!e.shiftKey){ e.preventDefault(); e.stopImmediatePropagation(); qsOpen(); return; } },true);
-(function(){ applyLang(); route(); })();
+(function(){ uiInit(); })();

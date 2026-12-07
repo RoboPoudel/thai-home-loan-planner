@@ -226,5 +226,5 @@ document.addEventListener('click',async e=>{ const t=e.target;
   v3Currency();
   V3IDS.forEach(id=>{ const v=store.get('v3_'+id); if(v!=null&&$(id)) $(id).value=v; });
   if(!$('sv-by').value){ const d=new Date($('tdate').value||Date.now()); if(!isNaN(d)) $('sv-by').value=d.toISOString().slice(0,7); }
-  applyLang(); voiceInit();
+  uiInit(); voiceInit();
 })();

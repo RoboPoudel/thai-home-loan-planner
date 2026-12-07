@@ -203,7 +203,7 @@ async function checkUpdate(manual){
   if(window.APP_STORE==='play') return;
   if(!IS_APP||!APPV||APPV==='web') return; if(window.desktop&&window.desktop.autoUpdates&&!manual) return;
   try{ const r=await fetch('https://api.github.com/repos/RoboPoudel/thai-home-loan-planner/releases/latest',{cache:'no-store'}); const j=await r.json();
-    const tag=j.tag_name||''; if(newer(tag,APPV)){ const want=window.AndroidBridge?/\.apk$/:(window.desktop&&window.desktop.isPortable?/portable\.exe$/:/setup\.exe$/);
+    const tag=j.tag_name||''; if(newer(tag,APPV)){ const want=window.AndroidBridge?/^HomeLoanPlanner-[\d.]+\.apk$/:(window.desktop&&window.desktop.isPortable?/portable\.exe$/:/setup\.exe$/);
       const a=(j.assets||[]).find(x=>want.test(x.name)), url=a?a.browser_download_url:j.html_url;
       $('upd').hidden=false; $('upd').innerHTML=`<span>${esc(T('ver_new').replace('{v}',tag.replace(/^v/,'')))}</span> <a class="btn solid" href="${esc(url)}" target="_blank" rel="noopener">${esc(T('ver_get'))}</a>`+(window.desktop&&window.desktop.autoUpdates?` <span class="hint">${esc(T('ver_auto'))}</span>`:'');
       if(manual) $('ver-info').textContent=T('ver_new').replace('{v}',tag.replace(/^v/,'')); }
@@ -290,7 +290,7 @@ document.addEventListener('input',e=>{ if(e.target.id==='payday'){ store.set('pa
   // first run: adopt the inputs already on screen as the first loan
   const c=curLoan(); if(!c.inp){ saveLoans(); } else if(LOANS.length>1||c.id!=='main'){ ACT=c.act||ACT; DOCDONE=c.docs||DOCDONE; }
   const bd=document.createElement('p'); bd.className='hint'; bd.id='banks-asof'; const bn=document.querySelector('[data-t="banks_n"]'); if(bn) bn.after(bd);
-  applyTheme(); applyLang();
+  applyTheme(); uiInit();
   vaultOpen().then(db=>{ VDB=db; if(!db){ } else vaultLoad(); });
   loadRates();
   setTimeout(()=>checkUpdate(false),2500);

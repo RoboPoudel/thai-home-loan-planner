@@ -231,5 +231,5 @@ document.addEventListener('click',async e=>{ const t=e.target.closest('button,a,
 (async function(){ V7IN.forEach(id=>{ const v=store.get('v7_'+id); if(v!=null&&$(id)) $(id).value=v; }); V7CK.forEach(id=>{ const v=store.get('v7_'+id); if(v!=null&&$(id)) $(id).checked=!!v; });
   if(store.get('v7_sc-thai')==null&&/^[WN]$/.test($('atype').value)) $('sc-thai').checked=false;
   const m=location.hash.match(/^#import=([A-Za-z0-9_-]+)/); if(m){ $('fs-in').value=m[1]; history.replaceState(null,'',location.pathname+location.search+'#sync'); }
-  applyLang(); route(); if(LK) showLock();
+  uiInit(); if(LK) showLock();
   if(window.claude&&window.claude.use){ try{ FSDB=await window.claude.use('db'); }catch(e){} if(FSDB){ fsListen(); if(curView()==='sync') renderSync(); } } })();

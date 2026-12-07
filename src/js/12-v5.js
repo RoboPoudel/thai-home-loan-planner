@@ -247,4 +247,4 @@ document.addEventListener('click',async e=>{ const t=e.target.closest('button,a,
   if(t.id==='sl-log'){ const sum={}; SLR.filter(r=>r.ok&&r.sel&&r.k>=1).forEach(r=>{ sum[r.k]=(sum[r.k]||0)+r.amt; }); const ks=Object.keys(sum); ks.forEach(k=>{ ACT[k]=Math.round(sum[k]*100)/100; }); saveAct(); renderMore(); $('sl-msg').textContent=T('sl_logged').replace('{n}',ks.length); renderSlip(); return; }
 });
 document.addEventListener('keydown',e=>{ const a=e.target.closest&&e.target.closest('article[data-hh]'); if(a&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); hhOpen(a.dataset.hh); } });
-(function(){ V5IN.forEach(id=>{ const v=store.get('v5_'+id); if(v!=null&&$(id)) $(id).value=v; }); if(window.claude&&window.claude.use) $("lt-ai").hidden=false; applyLang(); route(); })();
+(function(){ V5IN.forEach(id=>{ const v=store.get('v5_'+id); if(v!=null&&$(id)) $(id).value=v; }); if(window.claude&&window.claude.use) $("lt-ai").hidden=false; uiInit(); })();

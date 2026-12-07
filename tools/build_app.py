@@ -4,10 +4,11 @@
     src/css/app.css      all styles
     src/js/NN-name.js    app code, loaded in the order given by src/scripts.json
     src/i18n/I18Nx/<lang>.json   translations for each layer (one file per language)
+    src/vendor/*.js      third-party code (licences next to it); "pack" entries are stored gzipped
 
 Run from the repo root:  python3 tools/build_app.py   (add --check to only verify app/index.html is current)
 """
-import json, pathlib, sys
+import base64, gzip, json, pathlib, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 src = root / "src"
@@ -18,7 +19,11 @@ def build():
     css = (src / "css" / "app.css").read_text(encoding="utf-8")
     parts = []
     for item in json.loads((src / "scripts.json").read_text(encoding="utf-8")):
-        if item.get("var"):
+        if item.get("pack"):
+            # rarely used code (e.g. the QR scanner): stored gzipped, unpacked only when needed
+            raw = (src / item["file"]).read_bytes()
+            body = "window.%s=%s;" % (item["pack"], json.dumps(base64.b64encode(gzip.compress(raw, 9, mtime=0)).decode()))
+        elif item.get("var"):
             d = src / item["file"]
             data = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted(d.glob("*.json"))}
             body = "window.%s=%s;" % (item["var"], json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))

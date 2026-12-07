@@ -196,7 +196,7 @@ document.addEventListener('click',async e=>{ const t=e.target.closest('button,a'
   if(window.APP_STORE==='play'){ const ins=$('ins'); if(ins) new MutationObserver(()=>{ ins.querySelectorAll('.bc').forEach(c=>{ const l=c.querySelector('a'); if(l&&l.getAttribute('href')===APP_LINKS.releases) c.remove(); }); }).observe(ins,{childList:true}); }
   ['size','emerg'].forEach(k=>{ const v=store.get('v4_fb-'+k); if(v!=null) $('fb-'+k).value=v; });
   if(!location.hash||location.hash==='#') history.replaceState(null,'',location.pathname+location.search+'#home');
-  route(); applyLang();
+  uiInit();
   setTimeout(()=>{ const sp=$('splash'); if(sp){ sp.classList.add('out'); setTimeout(()=>sp.remove(),500); } },1300);
   if(window.claude&&window.claude.use){ try{ MCP=await window.claude.use('mcp'); }catch(e){} $('bk-drive').hidden=!MCP; }
 })();

@@ -6,7 +6,7 @@
 <title>Home Loan Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 <!--@css app.css-->
 </style>
@@ -375,8 +375,8 @@
 </section>
 <!-- HOME -->
 <section class="view wide" id="v-home">
-  <div class="hero panel"><div><p class="sub" id="hm-hello"></p><h2 class="big" id="hm-loan"></h2></div>
-    <div class="hm-ring"><div id="hm-ring"></div><div id="hm-ring-t"></div></div></div>
+  <div class="hero panel"><div><p class="sub" id="hm-hello"></p><h2 class="big" id="hm-loan"></h2><p class="hm-next" id="hm-next"></p></div>
+    <div class="hm-house" id="hm-house"></div><div id="hm-ring" hidden></div><div id="hm-ring-t" hidden></div></div>
   <div class="tiles" id="hm-tiles"></div>
   <div class="panel"><h2 data-t="al_h">Needs your attention</h2><ul class="alerts" id="alerts"></ul></div>
   <div class="panel"><h2 data-t="hm_quick">Quick actions</h2><div class="quick" id="quick"></div></div>
@@ -613,7 +613,14 @@
     <div class="field" style="margin-top:12px"><label for="fs-in" data-t="fs_in">Import a code or link</label><textarea id="fs-in" rows="3"></textarea></div>
     <p><button class="btn" id="fs-imp" data-t="fs_imp">Import</button> <span class="hint" id="fs-msg"></span></p>
     <p class="hint" data-t="fs_n">The link contains your plan’s numbers (not document photos). Send it only to people you trust. Importing replaces the plan on that device – it keeps its own language, PIN and photos.</p></div>
-  <div class="stack"><div class="panel"><h2 data-t="fs_who">What is shared</h2><ul class="hint" id="fs-what" style="padding-left:18px"></ul></div></div>
+  <div class="stack">
+    <div class="panel" id="fs-fam" hidden><h2 data-t="f2_fam">Family on this plan</h2><p class="sub" data-t="f2_fam_s">Everyone who opened the shared planner. The owner chooses who can change the plan.</p>
+      <div id="f2-members"></div><p class="hint" id="f2-role"></p></div>
+    <div class="panel" id="fs-act" hidden><h2 data-t="f2_act">Recent changes</h2><ul class="f2log" id="f2-log"></ul></div>
+    <div class="panel"><h2 data-t="f2_qr">Phone to phone with a QR code</h2><p class="sub" data-t="f2_qr_s">In the same room? Show the code on one phone and scan it with the other – no internet needed.</p>
+      <p><button class="btn solid" id="f2-show" data-t="f2_show">Show my plan as a QR code</button> <label class="btn"><span data-t="f2_scan">📷 Scan a code</span><input id="f2-scan" type="file" accept="image/*" capture="environment" hidden></label></p>
+      <div class="f2qr" id="f2-qr" hidden></div><p class="hint" id="f2-msg"></p></div>
+    <div class="panel"><h2 data-t="fs_who">What is shared</h2><ul class="hint" id="fs-what" style="padding-left:18px"></ul></div></div>
 </section>
 <!-- APP LOCK -->
 <section class="view" id="v-lock">
@@ -839,15 +846,28 @@
   <div class="stack"><div class="panel"><h2 data-t="in9_h">Install the app</h2><p class="sub" data-t="in9_s">Put Home Loan Planner on your phone or computer – it works offline</p>
     <div id="in9-now" class="banner"></div><p><button class="btn solid" id="in9-btn" hidden data-t="in9_btn">⬇ Install now</button></p>
     <div class="chips" id="in9-tabs" role="tablist"></div><div id="in9-steps"></div></div></div>
-  <div class="stack"><div class="panel"><h2 data-t="in9_links">Downloads</h2><div id="in9-links" class="dllinks"></div><p class="hint" data-t="in9_n">Your data stays on each device. To move it, use Backup &amp; restore or a plan link.</p></div></div>
+  <div class="stack"><div class="panel"><h2 data-t="sa_h">Share the app</h2><p class="sub" data-t="sa_s">Let family scan this to download Home Loan Planner – no app store needed</p>
+    <div class="f2qr" id="sh-qr"></div><p class="hint" style="text-align:center"><a id="sh-link" href="https://robopoudel.github.io/thai-home-loan-planner/download.html" target="_blank" rel="noopener">robopoudel.github.io/thai-home-loan-planner/download</a></p>
+    <p style="text-align:center"><button class="btn solid" id="sh-share" data-t="sh_share">Share the link</button></p></div>
+    <div class="panel"><h2 data-t="in9_links">Downloads</h2><div id="in9-links" class="dllinks"></div><p class="hint" data-t="in9_n">Your data stays on each device. To move it, use Backup &amp; restore or a plan link.</p></div></div>
 </section>
+<dialog id="wgdlg" class="dlg" aria-labelledby="wg-h">
+  <h2 id="wg-h" data-t="wg2_h">Add a widget to your home screen</h2><p class="sub" data-t="wg2_s">See your loan without opening the app. Tap one, then confirm on your phone.</p>
+  <div class="wglist">
+    <button class="wgopt" data-wg="loan"><span class="wgprev wgblue"><b data-t="wg2_loan_t">Next payment</b><i>22,717</i></span><span><b data-t="wg2_loan">Next payment</b><small data-t="wg2_loan_s">Amount, date and how much is paid</small></span></button>
+    <button class="wgopt" data-wg="countdown"><span class="wgprev wggreen"><b data-t="cd_to">Debt-free in</b><i>165</i></span><span><b data-t="wg2_cd">Debt-free countdown</b><small data-t="wg2_cd_s">Months to go, counting down every day</small></span></button>
+    <button class="wgopt" data-wg="today"><span class="wgprev wglight"><b data-t="wg2_td_t">Today</b><i>🧹 💡</i></span><span><b data-t="wg2_td">Today at home</b><small data-t="wg2_td_s">Today’s household tasks and bills due</small></span></button>
+  </div>
+  <p class="hint" id="wg-msg"></p><p class="dlgbtns"><button class="btn" data-close data-t="close">Close</button></p>
+</dialog>
 <dialog id="vadlg" class="dlg va" aria-labelledby="va-h">
-  <h2 id="va-h" data-t="va_h">Voice assistant</h2>
+  <h2 id="va-h" data-t="hp_h">✦ Ask about this screen</h2><p class="hint" id="va-scr"></p>
+  <div class="chips hpchips" id="hp-chips"></div>
   <button class="vamic" id="va-mic" aria-label="Speak">🎤</button>
   <p class="vaheard" id="va-heard" aria-live="polite"></p><p class="vaans" id="va-ans" aria-live="polite"></p>
   <div class="ask"><input id="va-q" type="text" data-tp="va_ph" placeholder="Or type: how much do I still owe?" aria-label="Question"><button class="btn solid" id="va-go" data-t="va_go">Ask</button></div>
   <div class="chips" id="va-ex"></div>
-  <p class="hint" id="va-msg"></p><p class="dlgbtns"><button class="btn" id="va-undo" hidden data-t="va_undo">Undo</button> <button class="btn" id="va-close" data-t="close">Close</button></p>
+  <p class="hint" id="va-msg"></p><p class="dlgbtns"><button class="btn" id="hp-read" hidden data-t="hp_read">🔊 Read aloud</button> <button class="btn" id="hp-more" data-t="hp_more">Open the full advisor</button> <button class="btn" id="va-undo" hidden data-t="va_undo">Undo</button> <button class="btn" id="va-close" data-t="close">Close</button></p>
 </dialog>
 <dialog id="ncdlg" class="dlg" aria-labelledby="nc-h"><h2 id="nc-h" data-t="nc_h">Notifications</h2><ul class="alerts" id="nc-list"></ul>
   <p class="dlgbtns"><button class="btn" id="nc-read" data-t="nc_read">Mark all as read</button> <button class="btn" id="nc-close" data-t="close">Close</button></p></dialog>
@@ -1020,6 +1040,13 @@
     <p class="hint" id="bk-msg"></p>
     <p class="hint" data-t="bk_n">To move to another phone or computer: save the file, send it to yourself (LINE, e-mail, Google Drive) and restore it there. Restoring replaces what is on this device. Keep the file private – it contains your financial details.</p>
     <p class="hint" id="bk-last"></p></div>
+  <div class="panel" id="ab2"><h2 data-t="ab2_h">Automatic backup to Google Drive</h2><p class="sub" data-t="ab2_s">The app saves a fresh copy by itself, so a lost or broken phone doesn’t lose your plan</p>
+    <div class="banner" id="ab2-state"></div>
+    <p><button class="btn solid" id="ab2-pick" data-t="ab2_pick">Choose where to save</button> <button class="btn" id="ab2-now" data-t="ab2_now" hidden>Back up now</button> <button class="btn" id="ab2-stop" data-t="ab2_stop" hidden>Stop</button></p>
+    <div class="row2"><div class="field"><label for="ab2-every" data-t="ab2_every">How often</label><select id="ab2-every"><option value="1" data-t="ab2_daily">Every day I use the app</option><option value="7" data-t="ab2_weekly">Every week</option></select></div>
+      <div class="field"><label for="ab2-pw" data-t="ab2_pw">Password for the backup (optional)</label><input id="ab2-pw" type="password" autocomplete="new-password" data-tp="ab2_pw_ph" placeholder="Leave empty for no password"></div></div>
+    <p><button class="btn" id="ab2-setpw" data-t="ab2_setpw">Use this password</button> <span class="hint" id="ab2-msg"></span></p>
+    <p class="hint" id="ab2-how"></p></div>
   <div class="panel"><h2 data-t="sf_auto">Automatic backups on this device</h2><p class="sub" data-t="sf_auto_s">The app keeps a copy of your data from each of the last 7 days you used it. Use one if something went wrong.</p><ul class="alerts" id="sf-snaps"></ul><p class="hint" id="sf-msg"></p></div>
 </section>
 <!-- PROGRESS -->

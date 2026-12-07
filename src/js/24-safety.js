@@ -33,4 +33,4 @@ document.addEventListener('click',e=>{ const t=e.target.closest('button,a')||e.t
   if(t.id==='ab-report'||t.id==='et-report'){ $('errtoast').hidden=true; rpOpen(); return; } if(t.id==='et-x'){ $('errtoast').hidden=true; return; }
   if(t.dataset&&t.dataset.snap){ snapRestore(t.dataset.snap,true).then(ok=>{ if(ok){ $('sf-msg').textContent=T('sf_done'); setTimeout(()=>location.reload(),600); } }); return; } },true);
 (async function(){ if(location.hash==='#restore-auto'){ history.replaceState(null,'','#home'); if(await snapRestore(null,false)){ location.reload(); return; } }
-  setTimeout(()=>snapSave(false),4000); setInterval(()=>snapSave(true),15*60*1000); applyLang(); route(); })();
+  setTimeout(()=>snapSave(false),4000); setInterval(()=>snapSave(true),15*60*1000); uiInit(); })();
